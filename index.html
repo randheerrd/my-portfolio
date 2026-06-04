@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experienced UI/UX Designer profile with a versatile skill set encompassing illustration, branding, design system, micro-animation, and information design.">
+    <title>randheerrd | Randheer Kumar - Product Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .nav-title {
+            font-size: 13px;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .nav-menu span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: #1a1a1a;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 40px 80px;
+            max-width: 1200px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 400;
+            line-height: 1.15;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: #1a1a1a;
+        }
+
+        .hero-current {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .hero-current a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Section Label */
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #999;
+            padding: 0 40px;
+            margin-bottom: 20px;
+        }
+
+        /* Works Table */
+        .works-section {
+            padding: 60px 0 80px;
+        }
+
+        .works-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .works-table thead th {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #bbb;
+            padding: 8px 40px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .works-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .works-table tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .works-table tbody td {
+            padding: 18px 40px;
+            font-size: 14px;
+            color: #1a1a1a;
+        }
+
+        .works-table td.num {
+            color: #ccc;
+            font-size: 12px;
+            width: 60px;
+        }
+
+        .works-table td.project {
+            font-weight: 400;
+        }
+
+        .works-table td.role,
+        .works-table td.year {
+            color: #888;
+        }
+
+        /* Two-column sections */
+        .info-section {
+            padding: 60px 40px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+        }
+
+        .info-section h2 {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 32px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:first-of-type {
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .info-row .company {
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .info-row .role-text {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 60px 40px 80px;
+        }
+
+        .projects-section h2 {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 32px;
+        }
+
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .project-card {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 24px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .project-card:first-child {
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .project-thumb {
+            width: 180px;
+            height: 110px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #111;
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .project-info p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .project-tags span::before {
+            content: '• ';
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 40px;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: #bbb;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            color: #888;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: color 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Divider */
+        .section-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 24px;
+            }
+
+            .hero {
+                padding: 120px 24px 60px;
+            }
+
+            .section-label {
+                padding: 0 24px;
+            }
+
+            .works-table thead th,
+            .works-table tbody td {
+                padding: 14px 24px;
+            }
+
+            .works-table th.role,
+            .works-table td.role,
+            .works-table th.year,
+            .works-table td.year {
+                display: none;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+                gap: 40px;
+            }
+
+            .projects-section {
+                padding: 40px 24px;
+            }
+
+            .project-card {
+                flex-direction: column;
+            }
+
+            .project-thumb {
+                width: 100%;
+                height: 180px;
+            }
+
+            footer {
+                padding: 32px 24px;
+                flex-direction: column;
+                gap: 24px;
+                align-items: flex-start;
+            }
+
+            .section-divider {
+                margin: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div>
+            <div class="nav-name">Randheer Kumar</div>
+            <div class="nav-title">Product Designer</div>
+        </div>
+        <div class="nav-menu" aria-label="Menu">
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Hi, I'm Randheer Kumar, a Product Designer who transforms complex ideas into intuitive, high-impact digital experiences.</h1>
+        <p class="hero-current">Currently designing at <a href="#">Synaptic</a>, Gurgaon</p>
+    </section>
+
+    <!-- Selected Works -->
+    <section class="works-section">
+        <div class="section-label">Selected Works</div>
+        <table class="works-table">
+            <thead>
+                <tr>
+                    <th class="num">#</th>
+                    <th>Project</th>
+                    <th class="role">Role</th>
+                    <th class="year">Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="num">01</td>
+                    <td class="project">AI-Document Extraction</td>
+                    <td class="role">UI/UX Design, Product Manager</td>
+                    <td class="year">2025</td>
+                </tr>
+                <tr>
+                    <td class="num">02</td>
+                    <td class="project">Automated Data Collection 🔒</td>
+                    <td class="role">UI/UX Design</td>
+                    <td class="year">2024</td>
+                </tr>
+                <tr>
+                    <td class="num">03</td>
+                    <td class="project">Chat-AI</td>
+                    <td class="role">UI/UX Design</td>
+                    <td class="year">2024</td>
+                </tr>
+                <tr>
+                    <td class="num">04</td>
+                    <td class="project">Mobile App-Jeevansathi</td>
+                    <td class="role">UI/UX Design</td>
+                    <td class="year">2020</td>
+                </tr>
+                <tr>
+                    <td class="num">05</td>
+                    <td class="project">Illustration-Jeevansathi</td>
+                    <td class="role">Visual Design</td>
+                    <td class="year">2020</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Experience & Education -->
+    <div style="display: flex; gap: 0; padding: 60px 40px 20px;">
+        <!-- Experience -->
+        <div style="flex: 1; padding-right: 60px; border-right: 1px solid #f0f0f0;">
+            <h2 style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#999;margin-bottom:32px;">Experience</h2>
+            <div class="info-row">
+                <span class="company">Synaptic</span>
+                <span class="role-text">Staff Product Designer</span>
+            </div>
+            <div class="info-row">
+                <span class="company">Rizzle</span>
+                <span class="role-text">Product Designer</span>
+            </div>
+            <div class="info-row">
+                <span class="company">InfoEdge</span>
+                <span class="role-text">UI/UX Designer</span>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div style="flex: 1; padding-left: 60px;">
+            <h2 style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#999;margin-bottom:32px;">Education</h2>
+            <div class="info-row">
+                <span class="company">B.Des</span>
+                <span class="role-text">NIFT-National Institute of Fashion Technology</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider" style="margin-top: 40px;"></div>
+
+    <!-- My Projects -->
+    <section class="projects-section">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-thumb">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;">
+                        <span style="color:#f0a500;font-size:12px;font-weight:600;">TokenlyPro</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Tokenly Pro</h3>
+                    <p>TokenlyPro is the marketplace where sellers list excess Grok, OpenAI, Anthropic, and Gemini capacity and buyers pick up prepaid access through a single proxy key.</p>
+                    <div class="project-tags">
+                        <span>Claude</span>
+                        <span>VS Code</span>
+                        <span>Vercel</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-thumb">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d1117,#161b22);display:flex;align-items:center;justify-content:center;">
+                        <span style="color:#58a6ff;font-size:11px;font-weight:500;text-align:center;padding:8px;">Machine<br>Info Core</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Machine Info Core</h3>
+                    <p>An all-in-one car and bike info app where you can check power figures, listen to engine sounds, and explore other important specifications, built with no-code.</p>
+                    <div class="project-tags">
+                        <span>Gemini</span>
+                        <span>ChatGPT</span>
+                        <span>Google AI-Studio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-copy">©2026 Randheer Kumar</div>
+        <div class="footer-links">
+            <a href="mailto:">Email</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
+        </div>
+    </footer>
+
+</body>
+</html>
