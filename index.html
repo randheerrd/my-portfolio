@@ -42,7 +42,10 @@
       width: 100%;
       z-index: 100;
       pointer-events: none;
+      transform: translateY(-100%);
+      transition: transform 0.3s ease;
     }
+    .nav.visible { transform: translateY(0); }
     .nav-logo {
       position: absolute;
       top: 24px; left: 32px;
@@ -71,23 +74,48 @@
     .nav-burger.open span:first-child { transform: translateY(6.5px) rotate(45deg); }
     .nav-burger.open span:last-child  { transform: translateY(-6.5px) rotate(-45deg); }
 
-    /* ─── Menu overlay ───────── */
+    /* ─── Menu popover ───────── */
     .menu {
       position: fixed; inset: 0;
-      background: var(--bg);
+      background: rgba(0, 0, 0, 0.3);
       z-index: 99;
-      display: flex; flex-direction: column;
-      padding: 96px 32px 40px;
+      display: flex; align-items: flex-start; justify-content: flex-end;
+      padding: 24px;
       opacity: 0; pointer-events: none;
       transition: opacity .25s;
     }
     .menu.open { opacity: 1; pointer-events: all; }
-    .menu a {
-      font-size: 28px; color: var(--primary);
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
+    .menu-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px;
+      width: 300px;
+      display: flex; flex-direction: column;
+      gap: 16px;
+      position: relative;
     }
-    .menu a:first-child { border-top: 1px solid var(--border); }
+    .menu-close {
+      position: absolute; top: 20px; right: 20px;
+      background: none; border: none; font-size: 24px;
+      color: var(--primary); cursor: pointer; padding: 0;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    .menu a {
+      font-size: 14px; color: var(--primary);
+      padding: 8px 0;
+      border: none;
+    }
+    .menu-cv {
+      background: var(--primary); color: var(--bg);
+      border: none; padding: 12px 16px;
+      font-size: 14px; font-weight: 400;
+      cursor: pointer; border-radius: 4px;
+      margin-top: 8px;
+      text-align: center;
+    }
 
     /* ─── Page ───────────────── */
     .page { padding: 0 32px 40px; }
@@ -196,19 +224,19 @@
     .divider { margin: 32px -32px 0; height: 1px; background: var(--border); }
 
     /* ─── Info sections (exp/edu) */
-    .info-section { padding: 32px 0 32px; }
+    .info-section { padding: 60px 0 32px; }
     .info-section .label { padding-bottom: 16px; }
 
     /* No borders — rows are plain text with vertical spacing */
     .info-row {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 40px;
+      display: flex; align-items: baseline; gap: 40px;
     }
     .info-row + .info-row { margin-top: 16px; }
     .info-co   { font-size: 14px; color: var(--primary); }
     .info-role { font-size: 14px; color: var(--muted); }
 
     /* ─── Projects ─────────────── */
-    .projects { padding: 32px 0 32px; }
+    .projects { padding: 60px 0 32px; }
     .projects .label { padding-bottom: 16px; }
 
     /* Horizontal card: image left 220×120, text right — no borders, Framer uses gap */
@@ -219,7 +247,7 @@
     .proj-card + .proj-card { margin-top: 28px; }
 
     .proj-thumb {
-      width: 460px; height: 250px;
+      width: 220px; height: 120px;
       flex-shrink: 0; overflow: hidden;
       background: #111; position: relative;
       border-radius: 4px;
@@ -261,6 +289,8 @@
     /* ─── Tablet (810–1199px) ─── */
     @media (max-width: 1199px) {
       .hero-text { font-size: 18px; }
+      .info-section { padding: 50px 0 32px; }
+      .projects { padding: 50px 0 32px; }
     }
 
     /* ─── Mobile (≤809px) ─────── */
@@ -268,6 +298,10 @@
       .page { padding: 0 16px 80px; }
       .nav-logo { left: 16px; }
       .nav-burger { right: 16px; }
+
+      .menu-box { width: calc(100vw - 48px); max-width: 300px; }
+      .menu { padding: 16px; }
+      .menu-close { top: 16px; right: 16px; }
       .hero { padding-top: 156px; }
       .hero-text { font-size: 18px; max-width: 100%; }
 
@@ -280,8 +314,10 @@
 
       .divider { margin: 0 -16px; }
 
+      .info-section { padding: 40px 0 32px; }
+      .projects { padding: 40px 0 32px; }
       .proj-card { flex-direction: column; }
-      .proj-thumb { width: 100%; height: 180px; }
+      .proj-thumb { width: 100%; height: 120px; }
     }
   </style>
 </head>
@@ -300,10 +336,14 @@
 
 <!-- ─── Mobile menu ──────────────── -->
 <div class="menu" id="js-menu" aria-hidden="true">
-  <a href="./">Home</a>
-  <a href="./about.html">About</a>
-  <a href="./playground.html">Playground</a>
-  <a href="mailto:randheerkumar149@gmail.com">Email</a>
+  <div class="menu-box">
+    <button class="menu-close" id="js-menu-close" aria-label="Close menu">×</button>
+    <a href="./">Home</a>
+    <a href="./about.html">About</a>
+    <a href="#works">Work</a>
+    <a href="./playground.html">Playground</a>
+    <button class="menu-cv" onclick="window.location.href='#'">Download CV</button>
+  </div>
 </div>
 
 <!-- ─── Page ─────────────────────── -->
@@ -558,12 +598,48 @@
   });
 }());
 
+/* ─── Smart Header (show on scroll down, hide on scroll up) ─── */
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+
+  var lastScrollY = 0;
+  var scrollDirection = 'up';
+  var hideTimer = null;
+
+  window.addEventListener('scroll', function () {
+    var currentScrollY = window.scrollY;
+
+    if (currentScrollY > lastScrollY) {
+      scrollDirection = 'down';
+      nav.classList.add('visible');
+      clearTimeout(hideTimer);
+    } else {
+      scrollDirection = 'up';
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        nav.classList.remove('visible');
+      }, 1000);
+    }
+
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+}());
 
 /* ─── Hamburger ──────────────────────────────────────────────── */
 (function () {
   var burger = document.getElementById('js-burger');
   var menu   = document.getElementById('js-menu');
+  var closeBtn = document.getElementById('js-menu-close');
   if (!burger || !menu) return;
+
+  function closeMenu() {
+    burger.classList.remove('open');
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
 
   burger.addEventListener('click', function () {
     var open = burger.classList.toggle('open');
@@ -573,11 +649,13 @@
     document.body.style.overflow = open ? 'hidden' : '';
   });
 
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeMenu);
+  }
+
   menu.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', function () {
-      burger.classList.remove('open');
-      menu.classList.remove('open');
-      document.body.style.overflow = '';
+      closeMenu();
     });
   });
 }());
