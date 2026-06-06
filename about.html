@@ -111,11 +111,59 @@
       margin-bottom: 32px;
     }
 
-    .exp-item { padding: 20px 0; border-top: 1px solid var(--color-divider); }
-    .exp-item:first-of-type { padding-top: 0; border-top: none; }
-    .exp-item__row { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
-    .exp-item__co   { font-size: 14px; font-weight: 500; color: var(--color-text); line-height: 1.35; }
-    .exp-item__role { font-size: 14px; font-weight: 400; color: var(--color-muted); line-height: 1.35; }
+    /* ─── exp-item accordion ──── */
+    .exp-item {
+      border-top: 1px solid var(--color-divider);
+      cursor: pointer;
+      transition: border-color 0.25s ease;
+    }
+    .exp-item:first-of-type { border-top: none; }
+    .exp-item:hover { border-color: rgba(0,0,0,0.18); }
+    .exp-item.is-open { border-color: rgba(0,0,0,0.25); }
+
+    .exp-item__header {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px 0;
+    }
+    .exp-item:first-of-type .exp-item__header { padding-top: 0; }
+
+    .exp-logo {
+      width: 64px; height: 64px; flex-shrink: 0;
+      border-radius: 8px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .exp-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .exp-logo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 500; color: #fff; letter-spacing: 0.02em;
+    }
+
+    .exp-item__info { flex: 1; min-width: 0; }
+    .exp-item__title { font-size: 16px; font-weight: 500; color: var(--color-text); line-height: 1.35; }
+    .exp-item__co-name { font-size: 14px; color: var(--color-muted); line-height: 1.35; margin-top: 4px; }
+
+    .exp-item__date {
+      font-size: 14px; color: var(--color-muted); line-height: 1.35;
+      flex-shrink: 0; white-space: nowrap; padding-top: 2px;
+    }
+
+    /* Expand / collapse */
+    .exp-item__body {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.28s ease;
+    }
+    .exp-item.is-open .exp-item__body {
+      max-height: 400px;
+      opacity: 1;
+    }
+    .exp-item__desc {
+      font-size: 14px; line-height: 1.7; color: var(--color-muted);
+      padding-bottom: 24px;
+    }
 
     .about-photo { width: 440px; flex-shrink: 0; aspect-ratio: 1 / 1; overflow: hidden; }
     .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%); }
@@ -159,7 +207,8 @@
       .about-main { gap: 64px; padding-top: 110px; }
       .hero__title { font-size: 40px; }
       .hero__bio { font-size: 18px; }
-      .exp-item__row { grid-template-columns: 1fr; gap: 4px; }
+      .exp-item__date { font-size: 12px; }
+      .exp-logo { width: 48px; height: 48px; border-radius: 6px; }
       .info-row { flex-direction: column; gap: 8px; }
       .info-row__label { width: auto; }
       footer { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }
@@ -218,44 +267,100 @@
         <span class="section-label">Experience</span>
 
         <div class="exp-item">
-          <div class="exp-item__row">
-            <div class="exp-item__co">Synaptic</div>
-            <div class="exp-item__role">Staff Product Designer</div>
+          <div class="exp-item__header">
+            <div class="exp-logo">
+              <div class="exp-logo-placeholder" style="background:#111111;">
+                <img src="https://framerusercontent.com/images/OmPzSunsHKOJ0cg2GHdFQ2StOg.png" alt="Synaptic" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+              </div>
+            </div>
+            <div class="exp-item__info">
+              <div class="exp-item__title">Staff Product Designer</div>
+              <div class="exp-item__co-name">Synaptic</div>
+            </div>
+            <div class="exp-item__date">OCT'21–NOW</div>
+          </div>
+          <div class="exp-item__body">
+            <p class="exp-item__desc">Enhancing user experiences for the Synaptic Web App, a platform dedicated to investment research and also built the Synaptic mobile app from the ground up, allowing users to search and review companies from their mobile devices. I conceptualised and implemented numerous features and managed the Tuxedo Design System V2. Currently developing PortfolioIQ, a tool for portfolio management for VCs, and overseeing the visual design team and marketing design efforts.</p>
           </div>
         </div>
 
         <div class="exp-item">
-          <div class="exp-item__row">
-            <div class="exp-item__co">Rizzle</div>
-            <div class="exp-item__role">Product Designer</div>
+          <div class="exp-item__header">
+            <div class="exp-logo">
+              <div class="exp-logo-placeholder" style="background:#E83C5A;">Rz</div>
+            </div>
+            <div class="exp-item__info">
+              <div class="exp-item__title">Product Designer</div>
+              <div class="exp-item__co-name">Rizzle</div>
+            </div>
+            <div class="exp-item__date">FEB'21–SEP'21</div>
+          </div>
+          <div class="exp-item__body">
+            <p class="exp-item__desc">Improved the user experience for Android and iOS apps by enhancing the reward system, profile section, search, and text post editing flow. I also designed new features like Filmi, Nexus, and Titan, which enable seamless video creation without manual editing.</p>
           </div>
         </div>
 
         <div class="exp-item">
-          <div class="exp-item__row">
-            <div class="exp-item__co">InfoEdge</div>
-            <div class="exp-item__role">UI/UX Designer</div>
+          <div class="exp-item__header">
+            <div class="exp-logo">
+              <div class="exp-logo-placeholder" style="background:#1A1A1A;">ie</div>
+            </div>
+            <div class="exp-item__info">
+              <div class="exp-item__title">UI/UX Designer</div>
+              <div class="exp-item__co-name">Infoedge–Naukri/Jeevansathi</div>
+            </div>
+            <div class="exp-item__date">JUN'19–FEB'21</div>
+          </div>
+          <div class="exp-item__body">
+            <p class="exp-item__desc">Created dynamic animations and visual effects for marketing campaigns, product demos, and brand storytelling. Developed engaging motion designs that enhanced user interaction and improved content engagement across digital platforms.</p>
           </div>
         </div>
 
         <div class="exp-item">
-          <div class="exp-item__row">
-            <div class="exp-item__co">Duet Design Studio</div>
-            <div class="exp-item__role">Visual Designer</div>
+          <div class="exp-item__header">
+            <div class="exp-logo">
+              <div class="exp-logo-placeholder" style="background:#3D3D2E;">DU<br>ET</div>
+            </div>
+            <div class="exp-item__info">
+              <div class="exp-item__title">Visual Designer–Internship II</div>
+              <div class="exp-item__co-name">Duet Design Studio</div>
+            </div>
+            <div class="exp-item__date">JAN'19–APR'19</div>
+          </div>
+          <div class="exp-item__body">
+            <p class="exp-item__desc">Worked on website-tiltthisway.com visuals, branding (Eleven Course) and social media posts for MOOIBOX.</p>
           </div>
         </div>
 
         <div class="exp-item">
-          <div class="exp-item__row">
-            <div class="exp-item__co">Phool.co</div>
-            <div class="exp-item__role">Visual Design</div>
+          <div class="exp-item__header">
+            <div class="exp-logo">
+              <div class="exp-logo-placeholder" style="background:#1C1C1C;">Ph</div>
+            </div>
+            <div class="exp-item__info">
+              <div class="exp-item__title">Visual Design–Internship I</div>
+              <div class="exp-item__co-name">Phool.co</div>
+            </div>
+            <div class="exp-item__date">MAY'18–JUN'18</div>
+          </div>
+          <div class="exp-item__body">
+            <p class="exp-item__desc">Experience includes product photography and social media posts, also worked on visual design for the website, packaging, and more.</p>
           </div>
         </div>
 
         <div class="exp-item">
-          <div class="exp-item__row">
-            <div class="exp-item__co">Haath ka Bana</div>
-            <div class="exp-item__role">Visual Designer</div>
+          <div class="exp-item__header">
+            <div class="exp-logo">
+              <div class="exp-logo-placeholder" style="background:#E87520;">Hk</div>
+            </div>
+            <div class="exp-item__info">
+              <div class="exp-item__title">Visual Designer–Freelance</div>
+              <div class="exp-item__co-name">Haath ka Bana</div>
+            </div>
+            <div class="exp-item__date">MAY'17–APR'19</div>
+          </div>
+          <div class="exp-item__body">
+            <p class="exp-item__desc">Worked on the brochure design, exhibition design, and the illustration for Haath Ka Bana. This experience also included product photography and a small team management.</p>
           </div>
         </div>
       </div>
@@ -318,6 +423,13 @@
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
     var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(el,i){el.style.transitionDelay=(i%6*50)+'ms';io.observe(el);});
+  }());
+  (function(){
+    document.querySelectorAll('.exp-item').forEach(function(item){
+      item.addEventListener('click',function(){
+        this.classList.toggle('is-open');
+      });
+    });
   }());
   </script>
 </body>
