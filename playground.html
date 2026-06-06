@@ -329,6 +329,12 @@
 
 <script>
 (function(){
+  var grid=document.getElementById('js-grid');
+  var items=Array.from(grid.querySelectorAll('.pg-item'));
+  for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));grid.appendChild(items[j]);items.splice(j,1);}
+}());
+
+(function(){
   var lb=document.getElementById('js-lightbox');
   var lbImg=document.getElementById('js-lb-img');
   var lbClose=document.getElementById('js-lb-close');
