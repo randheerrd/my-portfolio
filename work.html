@@ -135,7 +135,7 @@
     .page { max-width: 960px; margin: 0 auto; padding: 0 32px 40px; }
 
     /* ─── Page header ──────────── */
-    .page-header { padding-top: 164px; margin-bottom: 60px; }
+    .page-header { padding-top: 164px; margin-bottom: 0; }
     .page-title { font-size: 48px; line-height: 1.2; font-weight: 500; margin-bottom: 60px; }
 
     /* ─── Work table ──────────── */
@@ -143,30 +143,31 @@
       width: 100%;
       margin-bottom: 80px;
     }
+    /* Header — matches Framer flex structure */
     .work-table-header {
-      display: grid;
-      grid-template-columns: 40px 1.5fr 1.2fr 0.5fr;
-      gap: 40px;
-      padding: 0 0 20px;
-      font-size: 12px; text-transform: uppercase; color: var(--secondary);
-      font-weight: 400; line-height: 1.2;
+      display: flex;
+      padding: 12px 0;
+      font-size: 12px; line-height: 1.2; text-transform: uppercase;
+      color: var(--secondary); font-weight: 400;
     }
-    .work-table-header-col:last-child { text-align: right; }
+    .wth-left  { width: 54%; max-width: 550px; display: flex; gap: 8px; }
+    .wth-right { flex: 1 0 0; display: flex; justify-content: space-between; }
 
+    /* Row — flex, 64px gap, top border, 24px vertical padding */
     .work-table-row {
-      display: grid;
-      grid-template-columns: 40px 1.5fr 1.2fr 0.5fr;
-      gap: 40px;
-      padding: 28px 0;
+      display: flex; align-items: center; gap: 64px;
+      padding: 24px 0;
       border-top: 1px solid var(--border);
-      align-items: center;
     }
-    .work-table-row:first-of-type { border-top: 1px solid var(--border); }
+    .work-table-row:hover { background: rgba(0,0,0,.02); }
 
-    .work-table-num { font-size: 14px; color: var(--secondary); }
-    .work-table-project { font-size: 16px; color: var(--primary); }
-    .work-table-role { font-size: 16px; color: var(--secondary); }
-    .work-table-rating { font-size: 15px; letter-spacing: -1px; text-align: right; }
+    .wtr-left  { flex: 1 0 0; max-width: 536px; display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .wtr-right { flex: 1 0 0; display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .wtr-left .num      { font-size: 14px; line-height: 1.35; color: var(--secondary); flex: none; }
+    .wtr-left .project  { font-size: 14px; line-height: 1.35; color: var(--primary); flex: 1 0 0; }
+    .wtr-right .role    { font-size: 14px; line-height: 1.35; color: var(--secondary); flex: 1 0 0; }
+    .wtr-right .rating  { font-size: 14px; line-height: 1.35; letter-spacing: -1px; flex: none; }
 
     /* ─── Fun projects ───────── */
     .fun-projects { padding: 60px 0 32px; }
@@ -210,9 +211,8 @@
 
     /* ─── Tablet (810–1199px) ─── */
     @media (max-width: 1199px) {
-      .page-title { font-size: 36px; }
-      .work-table-header { grid-template-columns: 30px 1.5fr 1fr 0.5fr; gap: 32px; }
-      .work-table-row { grid-template-columns: 30px 1.5fr 1fr 0.5fr; gap: 32px; }
+      .page-title { font-size: 46px; }
+      .work-table-row { gap: 40px; }
     }
 
     /* ─── Mobile (≤809px) ─────── */
@@ -224,12 +224,11 @@
       .menu-box { width: calc(100vw - 48px); max-width: 300px; }
       .menu { padding: 16px; }
       .page-header { padding-top: 156px; margin-bottom: 40px; }
-      .page-title { font-size: 32px; margin-bottom: 24px; }
+      .page-title { font-size: 40px; margin-bottom: 40px; }
 
-      .work-table-header { grid-template-columns: 24px 1fr 60px; gap: 16px; font-size: 10px; }
-      .work-table-header-col:nth-child(3) { display: none; }
-      .work-table-row { grid-template-columns: 24px 1fr 60px; gap: 16px; padding: 20px 0; }
-      .work-table-role { display: none; }
+      .work-table-header .wth-left { width: auto; flex: 1 0 0; }
+      .work-table-row { gap: 24px; }
+      .work-table-row .role { display: none; }
 
       .project-card { flex-direction: column; margin-bottom: 32px; }
       .project-thumb { width: 100%; height: 120px; }
@@ -273,45 +272,33 @@
   <!-- Work table -->
   <div class="work-table">
     <div class="work-table-header">
-      <div class="work-table-header-col">#</div>
-      <div class="work-table-header-col">PROJECT</div>
-      <div class="work-table-header-col">ROLE</div>
-      <div class="work-table-header-col">YEAR</div>
+      <div class="wth-left"><span>#</span><span>PROJECT</span></div>
+      <div class="wth-right"><span>ROLE</span><span>YEAR</span></div>
     </div>
 
     <a class="work-table-row reveal" href="./works/ai-document-extraction.html">
-      <div class="work-table-num">01</div>
-      <div class="work-table-project">AI-Document Extraction</div>
-      <div class="work-table-role">UI/UX Design, Product Manager</div>
-      <div class="work-table-rating">🔥🔥🔥🔥</div>
+      <div class="wtr-left"><span class="num">01</span><span class="project">AI-Document Extraction</span></div>
+      <div class="wtr-right"><span class="role">UI/UX Design, Product Manager</span><span class="rating">🔥🔥🔥🔥</span></div>
     </a>
 
     <a class="work-table-row reveal" href="./works/automated-data-collection.html">
-      <div class="work-table-num">02</div>
-      <div class="work-table-project">Automated Data Collection 📌</div>
-      <div class="work-table-role">UI/UX Design</div>
-      <div class="work-table-rating">🔥🔥🔥🔥🔥</div>
+      <div class="wtr-left"><span class="num">02</span><span class="project">Automated Data Collection 📌</span></div>
+      <div class="wtr-right"><span class="role">UI/UX Design</span><span class="rating">🔥🔥🔥🔥🔥</span></div>
     </a>
 
     <a class="work-table-row reveal" href="./works/chat-ai.html">
-      <div class="work-table-num">03</div>
-      <div class="work-table-project">Chat-AI</div>
-      <div class="work-table-role">UI/UX Design</div>
-      <div class="work-table-rating">🔥🔥🔥🔥🔥</div>
+      <div class="wtr-left"><span class="num">03</span><span class="project">Chat-AI</span></div>
+      <div class="wtr-right"><span class="role">UI/UX Design</span><span class="rating">🔥🔥🔥🔥🔥</span></div>
     </a>
 
     <a class="work-table-row reveal" href="./works/mobile-app-jeevansathi.html">
-      <div class="work-table-num">04</div>
-      <div class="work-table-project">Mobile App-Jeevansathi</div>
-      <div class="work-table-role">UI/UX Design</div>
-      <div class="work-table-rating">🔥🔥🔥🔥</div>
+      <div class="wtr-left"><span class="num">04</span><span class="project">Mobile App-Jeevansathi</span></div>
+      <div class="wtr-right"><span class="role">UI/UX Design</span><span class="rating">🔥🔥🔥🔥</span></div>
     </a>
 
     <a class="work-table-row reveal" href="./works/illustration-for-jeevansathi.html">
-      <div class="work-table-num">05</div>
-      <div class="work-table-project">Illustration-Jeevansathi</div>
-      <div class="work-table-role">Visual Design</div>
-      <div class="work-table-rating">🔥🔥🔥</div>
+      <div class="wtr-left"><span class="num">05</span><span class="project">Illustration-Jeevansathi</span></div>
+      <div class="wtr-right"><span class="role">Visual Design</span><span class="rating">🔥🔥🔥</span></div>
     </a>
   </div>
 
