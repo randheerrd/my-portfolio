@@ -52,98 +52,73 @@
     .body-12-uppercase { font-size: 12px; line-height: 1.2; font-weight: 400; text-transform: uppercase; }
 
     /* ─── Nav ────────────────── */
-    .nav {
+    .site-nav {
       position: fixed;
-      top: 0; left: 0;
-      width: 100%;
-      z-index: 100;
-      pointer-events: none;
-      transform: translateY(-100%);
-      transition: transform 0.3s ease;
-    }
-    .nav.visible { transform: translateY(0); }
-    .nav-logo {
-      position: absolute;
-      top: 24px; left: 32px;
+      top: 24px; left: 32px; right: 32px;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      pointer-events: all;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 100;
     }
-    .nav-name   { font-size: 14px; color: var(--primary);   line-height: 1.2; }
-    .nav-sub    { font-size: 14px; color: var(--secondary);  line-height: 1.2; }
+    .nav-logo { display: flex; flex-direction: column; gap: 2px; }
+    .nav-logo__name { font-size: 14px; font-weight: 400; color: var(--primary); line-height: 1.35; }
+    .nav-logo__role { font-size: 14px; font-weight: 400; color: var(--secondary); line-height: 1.35; }
 
-    .nav-burger {
-      position: absolute;
-      top: 24px; right: 32px;
-      background: none; border: none; cursor: pointer;
-      width: 24px; height: 24px;
-      padding: 0;
+    /* ─── Hamburger ────────────── */
+    .hamburger-btn {
+      width: 54px; height: 54px;
+      background: transparent; border: none; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      pointer-events: all;
+      padding: 0; position: relative; flex-shrink: 0;
     }
-    .nav-burger span {
-      position: absolute;
-      display: block;
-      width: 22px; height: 2px;
+    .hamburger-icon { width: 24px; height: 24px; position: relative; }
+    .bar {
+      position: absolute; left: 3px; width: 18px; height: 2px;
       background: var(--primary);
-      transition: transform .3s ease, opacity .3s ease;
+      transform-origin: center center;
+      transition: top 0.35s cubic-bezier(0.77, 0, 0.18, 1),
+                  transform 0.35s cubic-bezier(0.77, 0, 0.18, 1),
+                  opacity 0.2s ease;
     }
-    .nav-burger span:first-child { top: 8px; }
-    .nav-burger span:last-child { bottom: 8px; }
-    /* When the menu card is open it has its own close X, so hide the page hamburger */
-    .nav-burger.open { opacity: 0; pointer-events: none; }
+    .bar--top { top: 7px; }
+    .bar--bot { top: 15px; }
+    .hamburger-btn.is-open .bar--top { top: 11px; transform: rotate(45deg); }
+    .hamburger-btn.is-open .bar--bot { top: 11px; transform: rotate(-45deg); }
 
-    /* ─── Menu popover ───────── */
-    .menu {
-      position: fixed; inset: 0;
-      background: rgba(0, 0, 0, 0.3);
-      z-index: 99;
-      display: flex; align-items: flex-start; justify-content: flex-end;
-      padding: 24px;
-      opacity: 0; pointer-events: none;
-      transition: opacity .25s;
+    /* ─── Menu panel ────────────── */
+    .menu-panel {
+      position: absolute;
+      top: 24px; right: 0;
+      width: 240px;
+      background: #fff;
+      overflow: hidden;
+      z-index: 10;
+      display: flex; flex-direction: column; gap: 60px;
+      padding: 16px;
+      max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0;
+      pointer-events: none;
+      transition: max-height 0.4s cubic-bezier(0.77, 0, 0.18, 1),
+                  opacity 0.3s ease,
+                  padding 0.4s cubic-bezier(0.77, 0, 0.18, 1);
     }
-    .menu.open { opacity: 1; pointer-events: all; }
-    .menu-box {
-      background: var(--bg);
-      border: 1px solid var(--border-nav);
-      border-radius: 6px;
-      padding: 24px;
-      width: 300px;
-      display: flex; flex-direction: column;
-      gap: 0;
-      position: relative;
-      box-shadow: 0 12px 32px rgba(0,0,0,.08);
-      transform-origin: top right;
-      transform: scale(.96) translateY(-6px);
-      opacity: 0;
-      transition: transform .22s ease, opacity .22s ease;
+    .menu-panel.is-open { max-height: 320px; opacity: 1; padding: 16px; pointer-events: all; }
+    .menu-nav { display: flex; flex-direction: column; gap: 10px; }
+    .menu-nav__link {
+      display: flex; align-items: center; height: 32px;
+      font-size: 12px; font-weight: 400; color: var(--primary); line-height: 1;
+      transition: opacity 0.15s ease;
     }
-    .menu.open .menu-box { transform: none; opacity: 1; }
-    .menu-close {
-      position: absolute; top: 22px; right: 22px;
-      width: 24px; height: 24px; padding: 0;
-      background: none; border: none; cursor: pointer;
+    .menu-nav__link:hover { opacity: 0.5; }
+    .menu-cta {
       display: flex; align-items: center; justify-content: center;
-    }
-    .menu-close svg { width: 16px; height: 16px; }
-    .menu a {
-      font-size: 20px; line-height: 1.2; color: var(--primary);
-      padding: 10px 0;
-      border: none;
-      display: block;
-    }
-    .menu a:first-child { padding-right: 32px; }
-    .menu-cv {
-      background: var(--primary); color: var(--bg);
-      border: none; padding: 14px 16px;
+      width: 100%; height: 39px; padding: 10px;
+      background: var(--primary); color: #fff;
+      font-family: 'Switzer', sans-serif;
       font-size: 16px; font-weight: 400; line-height: 1.2;
-      cursor: pointer; border-radius: 6px;
-      margin-top: 48px;
-      width: 100%;
-      text-align: center;
+      border: none; border-radius: 0; cursor: pointer; text-align: center;
+      transition: opacity 0.2s ease; text-decoration: none;
     }
+    .menu-cta:hover { opacity: 0.8; }
 
     /* ─── Page ───────────────── */
     .page { max-width: 960px; margin: 0 auto; padding: 0 32px 40px; }
@@ -231,11 +206,8 @@
     /* ─── Mobile (≤809px) ─────── */
     @media (max-width: 809px) {
       .page { padding: 0 16px 80px; }
-      .nav-logo { left: 16px; }
-      .nav-burger { right: 16px; }
-
-      .menu-box { width: calc(100vw - 48px); max-width: 300px; }
-      .menu { padding: 16px; }
+      .site-nav { left: 16px; right: 16px; }
+      .menu-panel { width: calc(100vw - 32px); max-width: 240px; }
       .page-header { padding-top: 156px; margin-bottom: 40px; }
       .page-title { font-size: 40px; margin-bottom: 40px; }
 
@@ -253,29 +225,27 @@
 <body>
 
 <!-- ─── Nav ─────────────────────── -->
-<nav class="nav">
-  <a class="nav-logo" href="./">
-    <span class="nav-name">Randheer Kumar</span>
-    <span class="nav-sub">Product Designer</span>
+<nav class="site-nav">
+  <a href="./" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
   </a>
-  <button class="nav-burger" id="js-burger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span>
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menuPanel">
+    <div class="hamburger-icon" aria-hidden="true">
+      <div class="bar bar--top"></div>
+      <div class="bar bar--bot"></div>
+    </div>
   </button>
-</nav>
-
-<!-- ─── Mobile menu ──────────────── -->
-<div class="menu" id="js-menu" aria-hidden="true">
-  <div class="menu-box">
-    <button class="menu-close" id="js-menu-close" aria-label="Close menu">
-      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L15 15M15 1L1 15" stroke="#121212" stroke-width="1.5"/></svg>
-    </button>
-    <a href="./">Home</a>
-    <a href="./about.html">About</a>
-    <a href="./work.html">Work</a>
-    <a href="./playground.html">Playground</a>
-    <button class="menu-cv" onclick="window.location.href='#'">Download CV</button>
+  <div class="menu-panel" id="menuPanel">
+    <nav class="menu-nav">
+      <a href="./" class="menu-nav__link">Home</a>
+      <a href="./about.html" class="menu-nav__link">About</a>
+      <a href="./work.html" class="menu-nav__link active">Work</a>
+      <a href="./playground.html" class="menu-nav__link">Playground</a>
+    </nav>
+    <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
   </div>
-</div>
+</nav>
 
 <!-- ─── Page ─────────────────────── -->
 <main class="page">
@@ -377,73 +347,33 @@
   });
 }());
 
-/* ─── Smart Header (show on scroll down, hide on scroll up) ─── */
-(function () {
-  var nav = document.querySelector('.nav');
-  if (!nav) return;
-
-  var lastScrollY = 0;
-  var hideTimer = null;
-  var ticking = false;
-
-  function updateNav() {
-    var currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY) {
-      nav.classList.add('visible');
-      clearTimeout(hideTimer);
-    } else if (currentScrollY < lastScrollY) {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () {
-        nav.classList.remove('visible');
-      }, 1000);
-    }
-    lastScrollY = currentScrollY;
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', function () {
-    if (!ticking) {
-      requestAnimationFrame(updateNav);
-      ticking = true;
-    }
-  }, { passive: true });
-}());
-
 /* ─── Hamburger ──────────────────────────────────────────────── */
 (function () {
-  var burger = document.getElementById('js-burger');
-  var menu   = document.getElementById('js-menu');
-  if (!burger || !menu) return;
-
-  function closeMenu() {
-    burger.classList.remove('open');
-    menu.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+  var btn   = document.getElementById('hamburgerBtn');
+  var panel = document.getElementById('menuPanel');
+  if (!btn || !panel) return;
+  var isOpen = false;
+  function openMenu() {
+    isOpen = true;
+    btn.classList.add('is-open');
+    panel.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('keydown', onKeydown);
+    document.addEventListener('pointerdown', onOutsideClick);
   }
-
-  burger.addEventListener('click', function () {
-    var open = burger.classList.toggle('open');
-    menu.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-hidden', String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-
-  menu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      closeMenu();
-    });
-  });
-
-  var closeBtn = document.getElementById('js-menu-close');
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-
-  // close when clicking the dimmed backdrop (outside the card)
-  menu.addEventListener('click', function (e) {
-    if (e.target === menu) closeMenu();
-  });
+  function closeMenu() {
+    isOpen = false;
+    btn.classList.remove('is-open');
+    panel.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('keydown', onKeydown);
+    document.removeEventListener('pointerdown', onOutsideClick);
+  }
+  btn.addEventListener('click', function () { isOpen ? closeMenu() : openMenu(); });
+  function onKeydown(e) { if (e.key === 'Escape') closeMenu(); }
+  function onOutsideClick(e) {
+    if (!btn.contains(e.target) && !panel.contains(e.target)) closeMenu();
+  }
 }());
 </script>
 </body>

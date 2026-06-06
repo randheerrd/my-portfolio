@@ -3,213 +3,219 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <meta name="description" content="AI Document Extraction — Case Study by Randheer Kumar">
-  <title>AI Document Extraction — Randheer Kumar</title>
+  <meta name="description" content="AI-Document Extraction — Case Study by Randheer Kumar">
+  <title>AI-Document Extraction — Randheer Kumar</title>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
   <style>
-    .hero-subtitle { font-size: 16px; color: var(--t2); max-width: 540px; line-height: 1.72; margin-top: 20px; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 28px 0; }
-    .stat-item { padding: 28px 0; }
-    .stat-item + .stat-item { padding-left: 28px; border-left: 1px solid var(--line); }
-    .stat-num { font-size: 2.4rem; color: var(--t1); line-height: 1; margin-bottom: 7px; }
-    .stat-label { font-size: 11px; color: var(--t3); line-height: 1.5; }
-    .grid-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 28px 0; overflow: hidden; }
-    .list-item { background: var(--bg); padding: 20px 22px; display: flex; gap: 18px; align-items: flex-start; transition: background .14s; }
-    .list-item:hover { background: var(--bg2); }
-    .list-num { font-size: 10px; color: var(--t3); min-width: 18px; padding-top: 3px; }
-    .list-body h4 { font-size: 13px; font-weight: 500; color: var(--t1); margin-bottom: 4px; }
-    .list-body p { font-size: 12px; color: var(--t2); line-height: 1.65; font-weight: 300; margin: 0; }
-    .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 28px 0; overflow: hidden; }
-    .research-card { padding: 20px 22px; background: var(--bg); display: flex; flex-direction: column; text-decoration: none; transition: background .14s; }
-    .research-card:hover { background: var(--bg2); }
-    .rc-source { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); margin-bottom: 5px; }
-    .rc-title { font-size: 13px; font-weight: 500; color: var(--t1); line-height: 1.4; margin-bottom: 6px; }
-    .rc-desc { font-size: 12px; color: var(--t2); line-height: 1.65; font-weight: 300; }
-    .rc-tag { font-size: 9px; border: 1px solid var(--line2); padding: 2px 8px; border-radius: 20px; color: var(--t3); display: inline-block; margin-top: 10px; }
-    .timeline { display: flex; flex-direction: column; position: relative; margin: 28px 0; }
-    .timeline::before { content:''; position: absolute; left: 10px; top: 16px; bottom: 16px; width: 1px; background: var(--line); }
-    .timeline-item { display: flex; gap: 18px; padding-bottom: 22px; position: relative; }
-    .timeline-dot { width: 21px; min-width: 21px; height: 21px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line2); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--t3); position: relative; z-index: 1; }
-    .timeline-dot.done { background: var(--t1); color: var(--bg); border-color: var(--t1); }
-    .timeline-body { padding-top: 2px; }
-    .timeline-body h4 { font-size: 13px; font-weight: 500; color: var(--t1); margin-bottom: 4px; }
-    .timeline-body p { font-size: 12px; color: var(--t2); line-height: 1.65; font-weight: 300; margin: 0; }
-    .constraint-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 28px 0; }
-    .constraint-box { background: var(--bg); padding: 22px 24px; }
-    .constraint-label { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
-    .constraint-num { font-size: 2.1rem; color: var(--t1); line-height: 1; margin-bottom: 10px; }
-    .constraint-desc { font-size: 12px; color: var(--t2); line-height: 1.65; font-weight: 300; }
-    .outcome-box { border: 1px solid rgba(100,180,130,.3); background: rgba(100,180,130,.06); padding: 36px 40px; margin: 28px 0; }
-    .outcome-title { font-size: 1.5rem; font-weight: 400; color: var(--t1); line-height: 1.3; margin-bottom: 8px; }
-    .outcome-sub { font-size: 13px; color: var(--t2); font-weight: 300; }
-    .outcome-stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid rgba(100,180,130,.2); margin-top: 28px; padding-top: 24px; gap: 0; }
-    .outcome-stat { padding-right: 20px; }
-    .outcome-stat + .outcome-stat { border-left: 1px solid rgba(100,180,130,.2); padding-left: 20px; padding-right: 0; }
-    .outcome-num { font-size: 2rem; color: #64b482; line-height: 1; display: block; margin-bottom: 5px; }
-    .outcome-label { font-size: 11px; color: var(--t3); display: block; line-height: 1.5; }
-    .meta-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-top: 40px; }
-    .meta-info { display: flex; flex-direction: column; gap: 24px; }
-    .meta-item { }
-    .meta-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t3); margin-bottom: 6px; }
-    .meta-value { font-size: 13px; color: var(--t1); font-weight: 400; line-height: 1.5; }
+    /* ── Hero ── */
+    .doc-hero { padding: 164px 0 48px; }
+    .doc-title { font-size: 48px; font-weight: 500; color: var(--color-text-primary); line-height: 1.1; letter-spacing: -0.02em; max-width: 700px; }
+    .doc-sub { font-size: 16px; color: var(--color-text-secondary); line-height: 1.7; margin-top: 20px; max-width: 560px; }
+    .doc-sub2 { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-top: 6px; max-width: 480px; font-style: italic; }
+
+    /* ── Meta grid ── */
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px; padding: 36px 0 48px;
+      border-top: 1px solid var(--color-border);
+    }
+    .meta-lbl { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 8px; }
+    .meta-val { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+
+    /* ── Section blocks ── */
+    .sblk { padding: 56px 0 0; }
+    .sblk-head { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 20px; }
+    .sblk-body { font-size: 14px; color: var(--color-text-secondary); line-height: 1.8; max-width: 640px; }
+    .sblk-body p + p { margin-top: 16px; }
+    .sblk-body strong { color: var(--color-text-primary); font-weight: 500; }
+
+    /* ── Numbered list (problems / insights) ── */
+    .num-list { display: flex; flex-direction: column; gap: 28px; margin-top: 28px; max-width: 640px; }
+    .num-item { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
+    .num-n { font-size: 11px; color: var(--color-text-secondary); padding-top: 3px; line-height: 1; }
+    .num-body h4 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; line-height: 1.4; }
+    .num-body p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.8; margin: 0; }
+
+    /* ── Quote ── */
+    .quote-blk { padding: 56px 0; }
+    .quote-blk p { font-size: 22px; font-style: italic; color: var(--color-text-primary); line-height: 1.55; max-width: 620px; }
+
+    /* ── Research cards ── */
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .ref-card { padding: 20px 22px; background: var(--color-white); display: flex; flex-direction: column; text-decoration: none; transition: background .14s; }
+    .ref-card:hover { background: #f8f8f8; }
+    .ref-source { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 6px; }
+    .ref-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; margin-bottom: 8px; }
+    .ref-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; flex: 1; }
+    .ref-tag { font-size: 9px; border: 1px solid var(--color-border); padding: 2px 8px; border-radius: 20px; color: var(--color-text-secondary); display: inline-block; margin-top: 12px; align-self: flex-start; }
+
+    /* ── Mockup images ── */
+    .img-blk { margin-top: 48px; }
+    .img-blk img { width: 100%; display: block; border-radius: 8px; }
+    .img-blk--dark { margin-top: 48px; background: #0a0a0a; border-radius: 8px; overflow: hidden; }
+    .img-blk--dark img { border-radius: 0; width: 100%; display: block; }
+
+    /* ── Mobile ── */
     @media (max-width: 809px) {
-      .stats-row { grid-template-columns: 1fr; }
-      .stat-item + .stat-item { border-left: none; border-top: 1px solid var(--line); padding-left: 0; }
-      .research-grid { grid-template-columns: 1fr; }
-      .constraint-grid { grid-template-columns: 1fr; }
-      .outcome-stats { grid-template-columns: 1fr; }
-      .outcome-stat + .outcome-stat { border-left: none; border-top: 1px solid rgba(100,180,130,.2); padding-left: 0; margin-top: 16px; padding-top: 16px; }
-      .meta-header { flex-direction: column; gap: 32px; }
+      .doc-hero { padding-top: 100px; }
+      .doc-title { font-size: 32px; }
+      .meta-grid { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 36px; }
+      .num-item { grid-template-columns: 18px 1fr; gap: 10px; }
+      .quote-blk p { font-size: 18px; }
+      .ref-grid { grid-template-columns: 1fr; }
+      .img-blk, .img-blk--dark { margin-top: 32px; }
+      .sblk { padding-top: 40px; }
     }
   </style>
 </head>
 <body>
 
-<nav class="nav">
-  <a class="nav-logo" href="../">
-    <span class="nav-name">Randheer Kumar</span>
-    <span class="nav-sub">Product Designer</span>
+<nav class="site-nav">
+  <a href="../" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
   </a>
-  <button class="nav-burger" id="js-burger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span>
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menuPanel">
+    <div class="hamburger-icon" aria-hidden="true">
+      <div class="bar bar--top"></div>
+      <div class="bar bar--bot"></div>
+    </div>
   </button>
+  <div class="menu-panel" id="menuPanel">
+    <nav class="menu-nav">
+      <a href="../" class="menu-nav__link">Home</a>
+      <a href="../about.html" class="menu-nav__link">About</a>
+      <a href="../work.html" class="menu-nav__link active">Work</a>
+      <a href="../playground.html" class="menu-nav__link">Playground</a>
+    </nav>
+    <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
+  </div>
 </nav>
-
-<div class="menu" id="js-menu" aria-hidden="true">
-  <a href="../">Home</a>
-  <a href="../work.html">Work</a>
-  <a href="../about.html">About</a>
-  <a href="../playground.html">Playground</a>
-  <a href="mailto:randheerkumar149@gmail.com">Email</a>
-</div>
 
 <main class="page">
 
-  <header class="case-header reveal" style="display: flex; justify-content: space-between; align-items: flex-start;">
-    <div style="flex: 1;">
-      <h1 class="case-title" style="font-size: 46px; font-weight: 500;">AI Document Extraction</h1>
-      <p style="font-size: 15px; line-height: 1.35; margin-top: 24px; max-width: 640px; color: var(--secondary);">Designing a fast, transparent, and trustworthy extraction experience for small VC teams. A story of bringing clarity and confidence to an imperfect AI system.</p>
-    </div>
-    <div class="case-meta" style="margin-top: 0; display: flex; flex-direction: column; gap: 24px;">
-      <div class="case-meta-item">
-        <div class="meta-label">CLIENT:</div>
-        <div class="meta-val">PORTFOLIOIQ</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">YEAR:</div>
-        <div class="meta-val">2024</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">ROLE:</div>
-        <div class="meta-val">LEAD PRODUCT DESIGNER<br>PRODUCT MANAGER</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">SHIPPED IN:</div>
-        <div class="meta-val">10 DAYS</div>
-      </div>
-    </div>
+  <!-- ── Hero ── -->
+  <header class="doc-hero reveal">
+    <h1 class="doc-title">AI-Document Extraction</h1>
+    <p class="doc-sub">Designing a fast, transparent, and trustworthy extraction experience for small VC teams, without waiting for the AI to be perfect.</p>
+    <p class="doc-sub2">A story of bringing clarity and confidence to an imperfect AI system.</p>
   </header>
 
-  <!-- INTRODUCTION -->
-  <div class="section reveal">
-    <div class="section-label">Introduction</div>
-    <div class="section-body">
-      <p>VC teams receive financial updates every month: PDFs, spreadsheets, email attachments. Yet analysts only need a handful of key metrics to track company performance. Extracting these manually takes hours, and existing AI tools often hallucinate or produce unverified data.</p>
-      <p style="color: var(--primary);">My challenge was to design a lightweight, reliable extraction experience that users could trust, despite imperfect AI accuracy. I led the UX for this project end-to-end, working directly with data science, engineering, and the founding team. We shipped V1 in 10 days.</p>
+  <!-- ── Meta grid ── -->
+  <div class="meta-grid reveal">
+    <div>
+      <div class="meta-lbl">Client</div>
+      <div class="meta-val">PortfolioIQ</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Date</div>
+      <div class="meta-val">2024</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Role</div>
+      <div class="meta-val">UI/UX Designer<br>Creative direction<br>Product Manager</div>
     </div>
   </div>
 
-  <!-- STATS -->
-  <div class="section reveal">
-    <div class="stats-row">
-      <div class="stat-item">
-        <div class="stat-num">2–4h</div>
-        <div class="stat-label">per analyst, per cycle, purely on data entry</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">80+</div>
-        <div class="stat-label">portfolio companies. same problem, multiplied</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">0</div>
-        <div class="stat-label">strategic value generated from this work</div>
-      </div>
+  <!-- ── Introduction ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Introduction</h2>
+    <div class="sblk-body">
+      <p>Every VC firm I talked to had the same problem. Portfolio companies send financial updates every month — PDFs, spreadsheets, forwarded emails. Each one formatted differently, using different names for the same numbers. And every cycle, an analyst opens each one, finds the right metrics, and manually keys them into a tracker.</p>
+      <p>That's 2–4 hours per analyst, per cycle. Across 30, 50, 80 portfolio companies. No one thinks of it as a cost because it's just... the job. But it's one of the most expensive things a small VC firm does, and it produces zero strategic value.</p>
+      <p>The obvious answer is AI extraction. The real answer: extraction models fail constantly on the kind of documents VCs actually receive. And when they fail, they often don't say so — they give you a confident number with no citation, and you have no way to know if it's right. That's not automation. That's a trap.</p>
+      <p><strong>My challenge was to design a lightweight, reliable extraction experience that users could trust, despite imperfect AI accuracy. I led the UX for this project and helped ship the first version in 10 days.</strong></p>
     </div>
   </div>
 
-  <!-- PROBLEM SECTION -->
-  <div class="section reveal">
-    <div class="section-label">Problem</div>
-    <div class="section-body">
+  <!-- Image: main browser mockup -->
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/1PrLpCGNBjUwEswyHMzzRwupyOI.png"
+         alt="Document extraction tool in browser" loading="eager">
+  </div>
+
+  <!-- ── Problem ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Problem</h2>
+    <div class="sblk-body">
       <p>Small VCs didn't want a full-fledged extraction service. They wanted something simple, fast, and affordable. Manual extraction took too long. Existing tools extracted too much. And users didn't trust AI-generated numbers without transparency or control.</p>
-      <p style="color: var(--primary);">The real problem had three layers. Getting this wrong would have meant building something fast but unusable.</p>
+      <p>The real problem had three layers — and getting this wrong would have meant building something fast but unusable.</p>
     </div>
-  </div>
-
-  <!-- PROBLEM LAYERS -->
-  <div class="section reveal">
-    <div class="grid-list">
-      <div class="list-item">
-        <div class="list-num">1</div>
-        <div class="list-body">
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">1</div>
+        <div class="num-body">
           <h4>The trust gap</h4>
-          <p>Analysts couldn't verify AI output without re-doing the extraction manually. If checking takes as long as doing, automation provides zero value. This wasn't an attitude problem; it was a design problem. AI tools offered no transparency into where a number came from.</p>
+          <p>Analysts couldn't verify AI output without re-doing the extraction manually. If checking takes as long as doing, automation provides zero value. This wasn't an attitude problem — it was a design problem. AI tools offered no transparency into where a number came from.</p>
         </div>
       </div>
-      <div class="list-item">
-        <div class="list-num">2</div>
-        <div class="list-body">
+      <div class="num-item">
+        <div class="num-n">2</div>
+        <div class="num-body">
           <h4>The taxonomy mess</h4>
           <p>"Revenue" might be "Net Revenue," "ARR (Net)," or just a column header with no label. Any rigid schema breaks immediately on a real portfolio. The system had to handle semantic variety without manual reconfiguration for every document.</p>
         </div>
       </div>
-      <div class="list-item">
-        <div class="list-num">3</div>
-        <div class="list-body">
+      <div class="num-item">
+        <div class="num-n">3</div>
+        <div class="num-body">
           <h4>The noise problem</h4>
-          <p>Existing tools extracted 60+ fields and dumped everything on the analyst. More output isn't better; it creates cognitive overhead and makes review slower than the original manual work.</p>
+          <p>Existing tools extracted 60+ fields and dumped everything on the analyst. More output isn't better — it creates cognitive overhead and makes review slower than the original manual work.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- RESEARCH & CONTEXT -->
-  <div class="section reveal">
-    <div class="section-label">Research & Context</div>
-    <div class="section-body">
-      <p>I had days, not weeks. The founding team had already done deep customer development. I ran targeted follow-ups with two analysts and one senior associate. I was listening specifically for where people described distrust, workarounds, and anxiety. Not what they said they wanted.</p>
-    </div>
+  <!-- Image: extraction table detail -->
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/a3KlKoQGYOxTBNBX2RaojmtjfK0.png"
+         alt="Extraction table UI detail">
   </div>
 
-  <!-- RESEARCH INSIGHTS -->
-  <div class="section reveal">
-    <div class="grid-list">
-      <div class="list-item">
-        <div class="list-num">01</div>
-        <div class="list-body">
+  <!-- ── Quote ── -->
+  <div class="quote-blk reveal">
+    <p>"Design a transparent, trustworthy extraction experience — despite inconsistent documents and imperfect AI accuracy."</p>
+  </div>
+
+  <!-- Image: document list UI -->
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/1c5yfaBVxQJJxC3W8aKu9Aep0.png"
+         alt="Document list UI">
+  </div>
+
+  <!-- ── Research & Context ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Research &amp; Context</h2>
+    <div class="sblk-body">
+      <p>I had days, not weeks. The founding team had already done deep customer development. I ran targeted follow-ups with two analysts and one senior associate. I was listening specifically for where people described distrust, workarounds, and anxiety. Not what they said they wanted.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
           <h4>Analysts never trusted automated output on first sight</h4>
           <p>Default behavior was always to re-verify. Trust had to be built into the interaction model, not just claimed in UI copy.</p>
         </div>
       </div>
-      <div class="list-item">
-        <div class="list-num">02</div>
-        <div class="list-body">
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
           <h4>Messy documents weren't edge cases, they were the norm</h4>
           <p>Quarterly board decks, snapshot emails, CSV exports from accounting software. All required different reading strategies, every cycle.</p>
         </div>
       </div>
-      <div class="list-item">
-        <div class="list-num">03</div>
-        <div class="list-body">
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
           <h4>Wrong numbers had real reputational consequences</h4>
           <p>Bad data in a fund review meant professional risk. Users would rather do it manually than risk being wrong in front of LPs.</p>
         </div>
       </div>
-      <div class="list-item">
-        <div class="list-num">04</div>
-        <div class="list-body">
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
           <h4>Control matters more than accuracy</h4>
           <p>Users who could see, inspect, and correct output reported higher confidence, even when raw model accuracy was below 50%. Transparency was doing the heavy lifting.</p>
         </div>
@@ -217,173 +223,87 @@
     </div>
   </div>
 
-  <!-- RESEARCH CARDS -->
-  <div class="section reveal" style="padding-top: 0;">
-    <p class="section-body" style="margin-bottom: 32px;">Research that shaped the design direction:</p>
-    <div class="research-grid">
-      <a class="research-card" href="https://hbr.org/2019/07/building-the-ai-powered-organization" target="_blank">
-        <div class="rc-source">Harvard Business Review</div>
-        <div class="rc-title">Building the AI-Powered Organization</div>
-        <div class="rc-desc">Why human-in-the-loop systems outperform fully automated ones in high-stakes decisions, especially early in model maturity. The case for keeping humans in the loop isn't about distrust; it's about building the trust that makes automation sustainable.</div>
-        <span class="rc-tag">2019</span>
+  <!-- Image: dark research frame -->
+  <div class="img-blk--dark reveal">
+    <img src="https://framerusercontent.com/images/n7oRZ58Zy1s2VMWR0o29BKTyliw.png"
+         alt="Research session">
+  </div>
+
+  <!-- ── Research that shaped the design ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Research that shaped the design direction</h2>
+    <div class="sblk-body">
+      <p>Four sources that directly informed the design decisions — on AI transparency, human-in-the-loop systems, and how trust is built (or broken) in AI-powered workflows.</p>
+    </div>
+    <div class="ref-grid">
+      <a class="ref-card" href="https://hbr.org/2019/07/building-the-ai-powered-organization" target="_blank" rel="noopener">
+        <div class="ref-source">Harvard Business Review</div>
+        <div class="ref-title">Building the AI-Powered Organization</div>
+        <div class="ref-desc">Why human-in-the-loop systems outperform fully automated ones in high-stakes decisions, especially early in model maturity. The case for keeping humans in the loop isn't about distrust; it's about building the trust that makes automation sustainable.</div>
+        <span class="ref-tag">2019</span>
       </a>
-      <a class="research-card" href="https://pair.withgoogle.com/guidebook/" target="_blank">
-        <div class="rc-source">Google PAIR</div>
-        <div class="rc-title">People + AI Guidebook</div>
-        <div class="rc-desc">Foundational design patterns for AI products. Useful on how to handle uncertainty, communicate confidence levels, and calibrate user trust without over-promising. Referenced heavily in the status taxonomy design.</div>
-        <span class="rc-tag">Guidebook</span>
+      <a class="ref-card" href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">
+        <div class="ref-source">Google PAIR</div>
+        <div class="ref-title">People + AI Guidebook</div>
+        <div class="ref-desc">Foundational design patterns for AI products. Useful on how to handle uncertainty, communicate confidence levels, and calibrate user trust without over-promising. Referenced heavily in the status taxonomy design.</div>
+        <span class="ref-tag">Guidebook</span>
       </a>
-      <a class="research-card" href="https://www.nngroup.com/articles/ai-ux-principles/" target="_blank">
-        <div class="rc-source">Nielsen Norman Group</div>
-        <div class="rc-title">UX for AI: Designing When AI Gets It Wrong</div>
-        <div class="rc-desc">Practical guidance on designing for AI failure states: error handling, transparency, and maintaining user trust when models underperform. Directly shaped how we designed low-confidence and partial extraction states.</div>
-        <span class="rc-tag">UX Research</span>
+      <a class="ref-card" href="https://www.nngroup.com/articles/ai-ux-principles/" target="_blank" rel="noopener">
+        <div class="ref-source">Nielsen Norman Group</div>
+        <div class="ref-title">UX for AI: Designing When AI Gets It Wrong</div>
+        <div class="ref-desc">Practical guidance on designing for AI failure states: error handling, transparency, and maintaining user trust when models underperform. Directly shaped how we designed low-confidence and partial extraction states.</div>
+        <span class="ref-tag">UX Research</span>
       </a>
-      <a class="research-card" href="https://dl.acm.org/doi/10.1145/3290605.3300530" target="_blank">
-        <div class="rc-source">ACM CHI 2019</div>
-        <div class="rc-title">Human Decisions and Machine Predictions</div>
-        <div class="rc-desc">Research on how humans calibrate trust with algorithmic systems. Key finding: showing model reasoning significantly improves both accuracy and user acceptance, even when the model is wrong.</div>
-        <span class="rc-tag">Research Paper</span>
+      <a class="ref-card" href="https://dl.acm.org/doi/10.1145/3290605.3300530" target="_blank" rel="noopener">
+        <div class="ref-source">ACM CHI 2019</div>
+        <div class="ref-title">Human Decisions and Machine Predictions</div>
+        <div class="ref-desc">Research on how humans calibrate trust with algorithmic systems. Key finding: showing model reasoning significantly improves both accuracy and user acceptance, even when the model is wrong.</div>
+        <span class="ref-tag">Research Paper</span>
       </a>
     </div>
   </div>
 
-  <!-- CONSTRAINTS -->
-  <div class="section reveal">
-    <div class="section-label">Constraints</div>
-    <div class="section-body">
+  <!-- Image: dark upload screen -->
+  <div class="img-blk--dark reveal">
+    <img src="https://framerusercontent.com/images/GnEyXBnwmS8TzLsB0HqTwgotPKs.png"
+         alt="Document upload screen">
+  </div>
+
+  <!-- Image: knowledge card grid -->
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/WokcHGbFOzXTMy9pBxRIskgXyE.png"
+         alt="Extraction workflow">
+  </div>
+
+  <!-- Image: additional UI -->
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/el8VG4t1XYppU9RHiheBn0gLjU.png"
+         alt="Review interface">
+  </div>
+
+  <!-- ── Research & Context (constraints) ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Research &amp; Context</h2>
+    <div class="sblk-body">
       <p>The extraction model performed at only 29% initially, improving to ~60% after training. We had a ten-day deadline, 100+ non-standardized metrics, and no product manager. Design worked directly with data science, engineering, and founders to define scope.</p>
-      <p style="color: var(--primary);">These constraints led us to design a human-in-the-loop system, where the user always remained in control.</p>
+      <p>These constraints led us to design a human-in-the-loop system, where the user always remained in control.</p>
     </div>
   </div>
 
-  <!-- CONSTRAINTS BOXES -->
-  <div class="section reveal" style="padding-top: 0;">
-    <div class="constraint-grid">
-      <div class="constraint-box">
-        <div class="constraint-label">Starting model accuracy</div>
-        <div class="constraint-num">29%</div>
-        <div class="constraint-desc">Post-training it reached ~60%. Neither number is good enough for full automation. This defined the strategy: human-assisted extraction, not autonomous extraction. The AI reduces the work; the human validates the output.</div>
-      </div>
-      <div class="constraint-box">
-        <div class="constraint-label">Delivery deadline</div>
-        <div class="constraint-num">10 days</div>
-        <div class="constraint-desc">The most clarifying constraint on the project. No time for the ideal system, only the useful one. Every feature conversation became: does this help the analyst extract and verify faster? If not, it's not V1.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DESIGN PROCESS -->
-  <div class="section reveal">
-    <div class="section-label">Design Process</div>
-    <div class="section-body">
-      <p>Before any wireframes, I wrote the extraction flow out in plain language. This is something I always do on AI features. The edge cases are where the product lives, and you can't find them by staring at screens.</p>
-    </div>
-  </div>
-
-  <!-- TIMELINE -->
-  <div class="section reveal" style="padding-top: 0;">
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot done">1</div>
-        <div class="timeline-body">
-          <h4>Write the flow before touching design tools</h4>
-          <p>Mapped the 11-step current-state workflow. Identified the three highest-friction moments. These became the design targets before anything was sketched.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot done">2</div>
-        <div class="timeline-body">
-          <h4>Wireframe the high-risk interactions first</h4>
-          <p>Metric configuration, the extraction review interface, and failure states. Not the happy path. These were where the product would live or die.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot done">3</div>
-        <div class="timeline-body">
-          <h4>Design the status taxonomy as a data governance layer</h4>
-          <p>Four states: In Progress, Extracted, Verified, Failed. Extracted vs Verified was the key distinction. It separated AI output from human-validated data at the system level.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot done">4</div>
-        <div class="timeline-body">
-          <h4>Design correction as a core interaction, not an edge case</h4>
-          <p>Structured correction fields. Under 5 seconds per field. No modal, no form. Every correction becomes training signal, not just a value override.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot">5</div>
-        <div class="timeline-body">
-          <h4>Stress test on 200+ real documents before launch</h4>
-          <p>Unpredictable failures, like plausible-but-wrong values with high confidence, were the most critical to design around. Average review time after iteration: under 90 seconds for a 10-metric extraction.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- OUTCOME -->
-  <div class="section reveal">
-    <div class="section-label">Outcome</div>
-    <div class="section-body">
+  <!-- ── Outcome ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Outcome</h2>
+    <div class="sblk-body">
       <p>We shipped V1 in just 10 days, reducing extraction time from 2–4 hours to under 60 seconds. The editability we built into the experience helped compensate for AI imperfections and gave users the control they needed to trust the output.</p>
-      <p style="color: var(--primary);">As a result, the feature quickly became the strongest differentiator in sales demos and helped onboard early customers with confidence. Not because we promised accuracy. Because we designed for honesty.</p>
+      <p>As a result, the feature quickly became the strongest differentiator in sales demos and helped onboard early customers with confidence. Not because we promised accuracy. Because we designed for honesty.</p>
     </div>
   </div>
 
-  <!-- OUTCOME BOX -->
-  <div class="section reveal" style="padding-top: 0;">
-    <div class="outcome-box">
-      <div class="outcome-title">Shipped V1 in 10 days. Became the primary reason early customers signed.</div>
-      <p class="outcome-sub">The design decisions made under constraint ended up being the competitive differentiators, not compromises.</p>
-      <div class="outcome-stats">
-        <div class="outcome-stat">
-          <span class="outcome-num">2–4h</span>
-          <span class="outcome-label">extraction time before, per analyst per cycle</span>
-        </div>
-        <div class="outcome-stat">
-          <span class="outcome-num">&lt;60s</span>
-          <span class="outcome-label">after: complete elimination of the task</span>
-        </div>
-        <div class="outcome-stat">
-          <span class="outcome-num">90s</span>
-          <span class="outcome-label">average review time, 10-metric document</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- RETROSPECTIVE -->
-  <div class="section reveal">
-    <div class="section-label">Retrospective</div>
-    <div class="section-body">
-      <p>Every project teaches something. Three things I'd apply from day one next time.</p>
-    </div>
-  </div>
-
-  <div class="section reveal" style="padding-top: 0;">
-    <div class="grid-list">
-      <div class="list-item">
-        <div class="list-num">01</div>
-        <div class="list-body">
-          <h4>Taxonomy mapping before scoping</h4>
-          <p>The 100+ non-standardized metrics problem didn't fully surface until we were already building. A dedicated mapping exercise with real documents first would have let the configuration UI fit the actual distribution of metric names, not an approximation of it.</p>
-        </div>
-      </div>
-      <div class="list-item">
-        <div class="list-num">02</div>
-        <div class="list-body">
-          <h4>Onboarding alongside the feature</h4>
-          <p>We shipped a powerful tool with a blank search field as the first screen. First-use should have been more opinionated, helping new analysts build a metric template quickly rather than confronting them with an empty input.</p>
-        </div>
-      </div>
-      <div class="list-item">
-        <div class="list-num">03</div>
-        <div class="list-body">
-          <h4>Confidence scores in V1, not V2</h4>
-          <p>We knew users wanted to understand model confidence, not just whether a value was extracted. We cut it for timeline. It was the most-requested feature post-launch. Should have been in scope from day one.</p>
-        </div>
-      </div>
+  <!-- ── Retrospective ── -->
+  <div class="sblk reveal" style="padding-bottom: 56px;">
+    <h2 class="sblk-head">Retrospective</h2>
+    <div class="sblk-body">
+      <p>We validated the feature internally using 200+ real documents. This helped refine table layouts, metric grouping, and review flow. Even with limited model accuracy, users trusted the system because they could inspect and correct everything.</p>
     </div>
   </div>
 
@@ -407,7 +327,7 @@
 
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
-(function(){var burger=document.getElementById('js-burger');var menu=document.getElementById('js-menu');if(!burger||!menu)return;burger.addEventListener('click',function(){var open=burger.classList.toggle('open');menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){burger.classList.remove('open');menu.classList.remove('open');document.body.style.overflow='';});});}());
+(function(){var btn=document.getElementById('hamburgerBtn');var panel=document.getElementById('menuPanel');if(!btn||!panel)return;var isOpen=false;function openMenu(){isOpen=true;btn.classList.add('is-open');panel.classList.add('is-open');btn.setAttribute('aria-expanded','true');document.addEventListener('keydown',onKeydown);document.addEventListener('pointerdown',onOutsideClick);}function closeMenu(){isOpen=false;btn.classList.remove('is-open');panel.classList.remove('is-open');btn.setAttribute('aria-expanded','false');document.removeEventListener('keydown',onKeydown);document.removeEventListener('pointerdown',onOutsideClick);}btn.addEventListener('click',function(){isOpen?closeMenu():openMenu();});function onKeydown(e){if(e.key==='Escape')closeMenu();}function onOutsideClick(e){if(!btn.contains(e.target)&&!panel.contains(e.target))closeMenu();}}());
 </script>
 </body>
 </html>

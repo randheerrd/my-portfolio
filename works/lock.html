@@ -28,22 +28,27 @@
 </head>
 <body>
 
-<nav class="nav">
-  <a class="nav-logo" href="../">
-    <span class="nav-name">Randheer Kumar</span>
-    <span class="nav-sub">Product Designer</span>
+<nav class="site-nav">
+  <a href="../" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
   </a>
-  <button class="nav-burger" id="js-burger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span>
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menuPanel">
+    <div class="hamburger-icon" aria-hidden="true">
+      <div class="bar bar--top"></div>
+      <div class="bar bar--bot"></div>
+    </div>
   </button>
+  <div class="menu-panel" id="menuPanel">
+    <nav class="menu-nav">
+      <a href="../" class="menu-nav__link">Home</a>
+      <a href="../about.html" class="menu-nav__link">About</a>
+      <a href="../work.html" class="menu-nav__link active">Work</a>
+      <a href="../playground.html" class="menu-nav__link">Playground</a>
+    </nav>
+    <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
+  </div>
 </nav>
-
-<div class="menu" id="js-menu" aria-hidden="true">
-  <a href="../">Home</a>
-  <a href="../about.html">About</a>
-  <a href="../playground.html">Playground</a>
-  <a href="mailto:randheerkumar149@gmail.com">Email</a>
-</div>
 
 <main class="page">
   <div class="lock-wrap reveal">
@@ -65,7 +70,7 @@
 
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
-(function(){var burger=document.getElementById('js-burger');var menu=document.getElementById('js-menu');if(!burger||!menu)return;burger.addEventListener('click',function(){var open=burger.classList.toggle('open');menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){burger.classList.remove('open');menu.classList.remove('open');document.body.style.overflow='';});});}());
+(function(){var btn=document.getElementById('hamburgerBtn');var panel=document.getElementById('menuPanel');if(!btn||!panel)return;var isOpen=false;function openMenu(){isOpen=true;btn.classList.add('is-open');panel.classList.add('is-open');btn.setAttribute('aria-expanded','true');document.addEventListener('keydown',onKeydown);document.addEventListener('pointerdown',onOutsideClick);}function closeMenu(){isOpen=false;btn.classList.remove('is-open');panel.classList.remove('is-open');btn.setAttribute('aria-expanded','false');document.removeEventListener('keydown',onKeydown);document.removeEventListener('pointerdown',onOutsideClick);}btn.addEventListener('click',function(){isOpen?closeMenu():openMenu();});function onKeydown(e){if(e.key==='Escape')closeMenu();}function onOutsideClick(e){if(!btn.contains(e.target)&&!panel.contains(e.target))closeMenu();}}());
 </script>
 </body>
 </html>
