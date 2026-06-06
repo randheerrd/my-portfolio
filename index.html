@@ -111,14 +111,6 @@
       gap: 16px;
       position: relative;
     }
-    .menu-close {
-      position: absolute; top: 20px; right: 20px;
-      background: none; border: none; font-size: 24px;
-      color: var(--primary); cursor: pointer; padding: 0;
-      width: 24px; height: 24px;
-      display: flex; align-items: center; justify-content: center;
-      line-height: 1;
-    }
     .menu a {
       font-size: 14px; line-height: 1.4; color: var(--primary);
       padding: 8px 0;
@@ -357,7 +349,6 @@
 <!-- ─── Mobile menu ──────────────── -->
 <div class="menu" id="js-menu" aria-hidden="true">
   <div class="menu-box">
-    <button class="menu-close" id="js-menu-close" aria-label="Close menu">×</button>
     <a href="./">Home</a>
     <a href="./about.html">About</a>
     <a href="#works">Work</a>
@@ -654,7 +645,6 @@
 (function () {
   var burger = document.getElementById('js-burger');
   var menu   = document.getElementById('js-menu');
-  var closeBtn = document.getElementById('js-menu-close');
   if (!burger || !menu) return;
 
   function closeMenu() {
@@ -672,10 +662,6 @@
     menu.setAttribute('aria-hidden', String(!open));
     document.body.style.overflow = open ? 'hidden' : '';
   });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeMenu);
-  }
 
   menu.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', function () {
