@@ -134,7 +134,7 @@
     }
 
     /* ─── Works ──────────────── */
-    .works { margin-top: 72px; padding-bottom: 124px; }
+    .works { margin-top: 72px; padding-bottom: 80px; }
     .works .label { padding-bottom: 8px; }
 
     /* Header row */
@@ -196,19 +196,19 @@
     .divider { margin: 32px -32px 0; height: 1px; background: var(--border); }
 
     /* ─── Info sections (exp/edu) */
-    .info-section { padding: 60px 0 32px; }
+    .info-section { padding: 32px 0 32px; }
     .info-section .label { padding-bottom: 16px; }
 
-    /* No borders — rows are plain text with 4px gap between them */
+    /* No borders — rows are plain text with vertical spacing */
     .info-row {
-      display: flex; justify-content: space-between; align-items: baseline;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 40px;
     }
-    .info-row + .info-row { margin-top: 20px; }
+    .info-row + .info-row { margin-top: 16px; }
     .info-co   { font-size: 14px; color: var(--primary); }
-    .info-role { font-size: 14px; color: var(--muted); text-align: right; }
+    .info-role { font-size: 14px; color: var(--muted); }
 
     /* ─── Projects ─────────────── */
-    .projects { padding: 60px 0 32px; }
+    .projects { padding: 32px 0 32px; }
     .projects .label { padding-bottom: 16px; }
 
     /* Horizontal card: image left 220×120, text right — no borders, Framer uses gap */
@@ -219,7 +219,7 @@
     .proj-card + .proj-card { margin-top: 28px; }
 
     .proj-thumb {
-      width: 360px; height: 200px;
+      width: 460px; height: 250px;
       flex-shrink: 0; overflow: hidden;
       background: #111; position: relative;
       border-radius: 4px;
@@ -398,7 +398,6 @@
   </section>
 
   <!-- ─── Experience ──────────────── -->
-  <div class="divider"></div>
   <section class="info-section" aria-label="Experience">
     <div class="label reveal">EXPERIENCE</div>
     <div class="info-row reveal">
@@ -416,7 +415,6 @@
   </section>
 
   <!-- ─── Education ───────────────── -->
-  <div class="divider"></div>
   <section class="info-section" aria-label="Education">
     <div class="label reveal">EDUCATION</div>
     <div class="info-row reveal">
@@ -426,7 +424,6 @@
   </section>
 
   <!-- ─── My Projects ─────────────── -->
-  <div class="divider"></div>
   <section class="projects" aria-label="My Projects">
     <div class="label reveal">MY PROJECTS</div>
 
