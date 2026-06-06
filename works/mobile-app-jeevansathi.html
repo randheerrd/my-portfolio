@@ -65,19 +65,20 @@
 <main class="page">
 
   <header class="case-header reveal">
-    <h1 class="case-title">Mobile App Redesign</h1>
-    <div class="case-meta">
+    <h1 class="case-title">Jeevansathi iOS Redesign</h1>
+    <p style="font-size: 20px; line-height: 1.4; margin-top: 24px; max-width: 640px;">To design a unified experience that feels simple, intuitive and delightful for everyone</p>
+    <div class="case-meta" style="margin-top: 40px;">
       <div class="case-meta-item">
-        <div class="meta-label">Company</div>
+        <div class="meta-label">Client</div>
         <div class="meta-val">Jeevansathi</div>
       </div>
       <div class="case-meta-item">
-        <div class="meta-label">Role</div>
-        <div class="meta-val">Lead Product Designer</div>
+        <div class="meta-label">Date</div>
+        <div class="meta-val">2020</div>
       </div>
       <div class="case-meta-item">
-        <div class="meta-label">Year</div>
-        <div class="meta-val">2023</div>
+        <div class="meta-label">Role</div>
+        <div class="meta-val">UI/UX Designer</div>
       </div>
     </div>
   </header>
@@ -87,18 +88,42 @@
 
   <!-- Overview Section -->
   <div class="section reveal">
-    <div class="section-label">OVERVIEW</div>
+    <div class="section-label">INTRODUCTION</div>
     <div class="section-body">
-      <p>Jeevansathi is India's leading matrimony platform. We redesigned the iOS mobile app to create a unified, intuitive experience that helps users feel confident in their search while making meaningful connections.</p>
-      <p>The redesign focused on simplifying navigation, improving discoverability, and introducing a modern design system that feels welcoming and accessible across all user demographics.</p>
+      <p>Jeevansathi is one of India's largest matrimonial platforms - but its iOS app had not been meaningfully redesigned in over a decade. Features had been patched in over time, but the foundation was broken. iOS contributed only ~10% of total Daily Active Users, retention sat at 40%, and App Store reviews consistently called the experience outdated and hard to use.</p>
+      <p>Redesigning the Jeevansathi app is imperative to meet the changing needs of users and align with modern aesthetic values. By refreshing the interface, integrating new features, and enhancing accessibility, the redesign ensures that Jeevansathi remains competitive, engaging, and trusted in helping users find their perfect match.</p>
     </div>
   </div>
 
   <!-- Problem Section -->
   <div class="section reveal">
-    <div class="section-label">PROBLEM</div>
+    <div class="section-label">THE PROBLEM</div>
     <div class="section-body">
-      <p>The existing app felt fragmented across multiple features and flows. Users struggled to navigate between profiles, messages, and preferences. The visual design was outdated, making the app feel less trustworthy and engaging compared to modern competitor apps.</p>
+      <p>Despite Jeevansathi's brand recognition, the iOS app had stopped earning user trust. Navigation was buried behind a hamburger menu. Profile cards were inconsistent. UI patterns varied across screens as if built by different teams over different years.</p>
+      <p>The actual user base was more complex than one persona: young professionals searching independently, older adults less familiar with digital interfaces, and parents managing profiles on behalf of their children. None of them were being served well.</p>
+      <p>iOS share of DAU was only ~10%, despite the platform having a comparable user base on Android. The gap wasn't about marketing—it was about experience. Users were landing on a product that felt outdated before they even explored it.</p>
+      <p>The App Store rating sat at 4.1, and when we reviewed the reviews in detail, "outdated design" was the most repeated complaint. Users weren't just rating the features—they were rating how the app made them feel. Modern apps in adjacent categories were setting a higher visual bar, and Jeevansathi wasn't keeping up.</p>
+      <p>Retention was at 40%, which meant 6 in 10 users who downloaded the app never came back after their first session. This wasn't a discovery problem. People were finding the app. They were opening it. And then leaving. The product wasn't giving them a strong enough reason to return — no clear next step, no moment of delight, no sense of progress.</p>
+    </div>
+  </div>
+
+  <!-- Research & Discovery Section -->
+  <div class="section reveal">
+    <div class="section-label">RESEARCH & DISCOVERY</div>
+    <div class="section-body">
+      <p style="font-weight: 500; margin-bottom: 16px;">Understanding our users</p>
+      <p>Research and analyse</p>
+      <p style="margin-top: 16px; font-weight: 500;">Define goals and project distributions</p>
+      <p style="margin-top: 8px;">Ideation and brainstorming</p>
+      <p style="margin-top: 16px; font-weight: 500;">Design and deliver</p>
+    </div>
+  </div>
+
+  <!-- Design Challenge Section -->
+  <div class="section reveal">
+    <div class="section-label">DESIGN CHALLENGE</div>
+    <div class="section-body">
+      <p>Exploring Directions</p>
     </div>
   </div>
 
@@ -116,10 +141,50 @@
     <img src="https://framerusercontent.com/images/Sy4HAbO8Ng5dQucCfbgtf3LNs4.png?width=1220" alt="New design mockups" style="width: 100%; border-radius: 8px; margin-top: 32px;">
   </div>
 
-  <!-- Design Principles Section -->
+  <!-- Key Design Decisions Section -->
+  <div class="section reveal">
+    <div class="section-label">KEY DESIGN DECISIONS</div>
+    <div class="section-body">
+      <p style="font-weight: 500; margin-bottom: 24px;">Rather than starting with a visual direction, we explored a wide range of aesthetics first — some pushed toward dating app styles (Tinder, Bumble), others leaned conservative and trust-first. We even explored extreme directions deliberately, to stress-test our assumptions.</p>
+      <p>This exploration was strategic: by the time we made a direction decision, design, PM, and leadership had seen the full range and understood why we chose what we chose. That shared context eliminated debates later.</p>
+      <p style="margin-top: 16px;"><strong>What we rejected:</strong> Dating app aesthetics were visually exciting but emotionally wrong. Matrimonial decisions are high-stakes and trust-dependent — the experience needed to feel considered, not casual.</p>
+      <p style="margin-top: 8px;"><strong>What we chose:</strong> A modern, clean direction grounded in warmth and clarity. Contemporary enough to feel fresh, restrained enough to feel trustworthy.</p>
+    </div>
+  </div>
+
+  <!-- Decision 1: Bottom Navigation -->
+  <div class="section reveal">
+    <div class="section-label">DECISION 1: BOTTOM NAVIGATION</div>
+    <div class="section-body">
+      <p>The existing app relied entirely on a hamburger menu. Our research showed users visited the same four areas in almost every session: browsing matches, checking activity, searching, and messaging. Burying these behind a single tap added friction to the most frequent actions on the platform.</p>
+      <p style="margin-top: 16px;">We introduced a persistent bottom navigation bar with four labeled tabs: Home, Activity, Search, and Messages. This wasn't trend-following — it was grounded in observed behavior. For a platform where users check in multiple times a day, removing even one tap from every session meaningfully impacts retention.</p>
+      <p style="margin-top: 16px;"><strong>The result:</strong> this single structural change was the primary driver of our retention improvement from 40% to 55%.</p>
+    </div>
+  </div>
+
+  <!-- Building Design Systems Section -->
+  <div class="section reveal">
+    <div class="section-label">BUILDING DESIGN SYSTEMS</div>
+    <div class="section-body">
+      <p>After finalizing the theme based on exploration and goals, we moved on to componentizing the design elements for faster and more consistent output. We built an advanced design system using the atomic design principles.</p>
+      <p style="margin-top: 16px;">This involved defining foundational elements like color palettes and typography, followed by creating molecular-level components such as buttons, input fields, list items, and radio buttons. Using these molecules, we developed functional components like dropdowns, profile cards, navigation bars, and forms. This was my first experience contributing to the creation of a design system, and I later took on the responsibility of managing it.</p>
+    </div>
+  </div>
+
+  <!-- Design Principles Image Section -->
   <div class="principles-section">
     <div class="principles-content reveal">
       <img src="https://framerusercontent.com/images/j5uqBYB2PlKrqVx90O4bXkJCMPU.png?width=3600" alt="Design principles" style="width: 100%; border-radius: 8px;">
+    </div>
+  </div>
+
+  <!-- Decision 3 & 4: Profile Card Section -->
+  <div class="section reveal">
+    <div class="section-label">DECISION 3: REDESIGNING THE PROFILE CARD</div>
+    <div class="section-body">
+      <p>The profile card is the most consequential surface on a matrimonial platform. Every match decision starts here. We treated it accordingly.</p>
+      <p style="margin-top: 16px;">We explored multiple layout directions - photo-dominant, information-dense, swipeable formats — and tested variations with real users across age groups. The tension was consistent: users wanted emotional connection through the photo, but also needed key information immediately to decide. Too much photo felt shallow. Too much data felt clinical.</p>
+      <p style="margin-top: 16px;">One specific insight shaped the final visual treatment: Jeevansathi has an enormous range of profile photo quality. A light card background made lower-quality photos look worse. We shifted to a subtle dark card background, creating visual consistency regardless of photo quality — and giving the product a more premium feel across the board.</p>
     </div>
   </div>
 
@@ -127,6 +192,16 @@
   <div class="section info-arch-section reveal">
     <div class="section-label">INFORMATION ARCHITECTURE</div>
     <img src="https://framerusercontent.com/images/zKJ90Yv0bpYMTo8GuXinWRBf1c.png?width=3600" alt="Information architecture" style="width: 100%; border-radius: 8px; margin-top: 32px;">
+  </div>
+
+  <!-- Decision 4: Micro-interactions Section -->
+  <div class="section reveal">
+    <div class="section-label">DECISION 4: MICRO-INTERACTIONS & GUIDED ANIMATIONS</div>
+    <div class="section-body">
+      <p>One of Jeevansathi's largest and most underserved segments is parents - many less digitally fluent, more likely to abandon when something doesn't respond as expected.</p>
+      <p style="margin-top: 16px;">We introduced micro-interactions on all primary actions - tapping a button, sending an interest, confirming a match—to provide immediate, visible feedback. These are not decorative. They are functional signals: "this worked." For parents and older users, that feedback is essential to building confidence in the app.</p>
+      <p style="margin-top: 16px;">For first-time users of any age, we designed guided animations within empty states. Rather than a blank screen, the app explains what the section is for and how to get started. This reduced early drop-off by giving users a reason to take their first action instead of a reason to leave.</p>
+    </div>
   </div>
 
   <!-- Design System Section -->
@@ -144,10 +219,26 @@
 
   <!-- Results Section -->
   <div class="section results-section reveal">
-    <div class="section-label">RESULTS</div>
+    <div class="section-label">WHAT CHANGED AFTER THE REDESIGN</div>
     <div class="results-body">
-      <p>The redesigned app launched in Q2 2023. User engagement increased by 35% within the first month, with significantly improved task completion rates across key flows.</p>
-      <p>The new design system reduced design-to-development time by 40%, allowing the team to iterate faster and maintain consistency across future updates.</p>
+      <p><strong>DAU Growth:</strong> Contribution of iOS to overall DAU increased by 21%, showing a significant lift in daily engagement after the redesign.</p>
+      <p><strong>Retention Improvement:</strong> Retention rate improved from 40% to 55% within just 40 days, reflecting stronger stickiness and user satisfaction.</p>
+      <p><strong>Ratings Boost:</strong> The iOS app rating jumped from 4.1 to 4.6, driven by the modern design and improved usability. New users especially highlighted the design as a reason for their positive reviews.</p>
+      <p><strong>Positive User Feedback:</strong> Reviews on the App Store praised the cleaner interface, smoother navigation, and the overall improved experience. Many users specifically mentioned the redesign as a "fresh start" for the app.</p>
+      <p><strong>Foundation for Future Revamps:</strong> This redesign set the stage for upcoming improvements in FY 2022–23, including rethinking the browsing experience, adding new monetization features, and introducing Free Chat on Jeevansathi.</p>
+      <p><strong>Increased Trust and Perception:</strong> The polished UI gave the brand a more premium feel, strengthening user trust and aligning the app with modern expectations of dating platforms.</p>
+      <p><strong>Team Enablement:</strong> The new design system not only improved the user experience but also accelerated development speed, making future iterations and feature launches more seamless.</p>
+    </div>
+  </div>
+
+  <!-- Key Takeaways Section -->
+  <div class="section reveal">
+    <div class="section-label">KEY TAKEAWAYS</div>
+    <div class="section-body">
+      <p><strong>Process is not overhead — it is insurance.</strong> The time we spent building the design system before designing screens felt slow at first. It saved us weeks of rework and set up two years of faster product development. Shortcuts at the foundation level compound into problems at every layer above.</p>
+      <p style="margin-top: 16px;"><strong>Quantitative data tells you where the problem is. Qualitative data tells you why.</strong> Our retention and DAU numbers showed us iOS was underperforming. User interviews told us the app made people feel like the company didn't care about them. We needed both to know what to fix and how.</p>
+      <p style="margin-top: 16px;"><strong>On a platform this complex, alignment is a design deliverable.</strong> Getting the visual exploration done early and sharing it openly meant that every decision that followed had genuine buy-in, not reluctant sign-off. When stakeholders understand why a direction was chosen, they defend it. When they don't, they second-guess it at launch.</p>
+      <p style="margin-top: 16px;"><strong>Good design isn't about making things beautiful.</strong> It's about rebuilding trust, solving real problems, and creating experiences people enjoy using again.</p>
     </div>
   </div>
 
