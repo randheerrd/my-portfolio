@@ -11,11 +11,16 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 }
 
 body {
-  font-family: "Switzer", sans-serif;
-  font-feature-settings: 'blwf' on,'cv09' on,'cv03' on,'cv04' on,'cv11' on;
+  font-family: "Switzer", "Switzer Placeholder", sans-serif;
+  font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+  font-variation-settings: normal;
   background: var(--bg);
   color: var(--primary);
-  font-size: 14px; font-weight: 400; line-height: 1.35;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.35;
+  letter-spacing: normal;
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
@@ -45,9 +50,34 @@ img { max-width: 100%; display: block; }
 .case-cover img { width: 100%; height: auto; object-fit: cover; }
 
 .section { padding: 48px 0 0; }
-.section-label { font-size: 14px; text-transform: none; color: var(--primary); padding-bottom: 16px; font-weight: 400; }
-.section-body  { font-size: 15px; line-height: 1.35; color: var(--secondary); max-width: 640px; }
-.section-body p { margin-top: 0; margin-bottom: 0; }
+.section-label {
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: normal;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--primary);
+  padding-bottom: 16px;
+  margin-block-end: 0;
+}
+.section-body {
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: normal;
+  line-height: 1.35;
+  letter-spacing: normal;
+  color: var(--secondary);
+  max-width: 640px;
+}
+.section-body p {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 0;
+  margin-block-end: 0;
+}
 .section-body p + p { margin-top: 20px; }
 
 .img-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
