@@ -118,6 +118,7 @@ body.menu-open .close-icon  { opacity: 1; pointer-events: auto; }
   top: 24px; right: 32px;
   width: 240px;
   background: var(--color-white);
+  border: 1px solid var(--color-border);
   padding: 16px; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between;
   gap: 0; min-height: 280px;

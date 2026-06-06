@@ -55,7 +55,7 @@
     body.menu-open .close-icon { opacity: 1; pointer-events: auto; }
 
     /* ─── Menu panel ────────────── */
-    .menu-panel { position: fixed; top: 24px; right: 32px; width: 240px; background: #fff; padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 999; pointer-events: none; }
+    .menu-panel { position: fixed; top: 24px; right: 32px; width: 240px; background: #fff; border: 1px solid var(--border); padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 999; pointer-events: none; }
     body.menu-open .menu-panel { transform: translateX(0); opacity: 1; pointer-events: auto; }
     .menu-links-row { display: flex; flex-direction: row; align-items: flex-start; gap: 50px; width: 100%; }
     .nav-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
