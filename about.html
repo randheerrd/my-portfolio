@@ -136,24 +136,19 @@
       margin-bottom: 32px;
     }
 
-    .exp-item { padding: 24px 0; }
-    .exp-item:first-of-type { padding-top: 0; }
-    .exp-item__row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .exp-item__left { display: flex; align-items: center; gap: 10px; }
-    .exp-item__logo { width: 40px; height: 40px; flex-shrink: 0; object-fit: contain; border-radius: 4px; }
-    .exp-item__info { display: flex; flex-direction: column; gap: 2px; }
-    .exp-item__title   { font-size: 14px; font-weight: 500; color: var(--color-text); line-height: 1.35; }
-    .exp-item__company { font-size: 14px; font-weight: 400; color: var(--color-sub);  line-height: 1.35; }
-    .exp-item__date    { font-size: 12px; font-weight: 400; color: var(--color-muted); white-space: nowrap; }
-    .exp-divider { width: 100%; height: 1px; background: var(--color-divider); }
+    .exp-item { padding: 20px 0; border-top: 1px solid var(--color-divider); }
+    .exp-item:first-of-type { padding-top: 0; border-top: none; }
+    .exp-item__row { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+    .exp-item__co   { font-size: 14px; font-weight: 500; color: var(--color-text); line-height: 1.35; }
+    .exp-item__role { font-size: 14px; font-weight: 400; color: var(--color-muted); line-height: 1.35; }
 
     .about-photo { width: 440px; flex-shrink: 0; aspect-ratio: 1 / 1; overflow: hidden; }
     .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%); }
 
     /* ─── INFO (Education / Tools / Connect) ─────────────────── */
     .info-section { display: flex; flex-direction: column; gap: 32px; }
-    .info-row { display: flex; gap: 8px; align-items: flex-start; }
-    .info-row__label { min-width: 254px; font-size: 12px; color: var(--color-muted); text-transform: uppercase; line-height: 1.2; }
+    .info-row { display: flex; gap: 40px; align-items: flex-start; }
+    .info-row__label { width: 200px; flex-shrink: 0; font-size: 12px; color: var(--color-muted); text-transform: uppercase; line-height: 1.2; }
     .info-row__values { display: flex; flex-direction: column; gap: 4px; }
     .info-row__values p, .info-row__values a { font-size: 12px; color: var(--color-text); text-transform: uppercase; line-height: 1.2; }
     .info-row__values a:hover { opacity: 0.6; }
@@ -189,8 +184,9 @@
       .about-main { gap: 64px; padding-top: 110px; }
       .hero__title { font-size: 40px; }
       .hero__bio { font-size: 18px; }
+      .exp-item__row { grid-template-columns: 1fr; gap: 4px; }
       .info-row { flex-direction: column; gap: 8px; }
-      .info-row__label { min-width: 0; }
+      .info-row__label { width: auto; }
       footer { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }
     }
   </style>
@@ -240,84 +236,43 @@
 
         <div class="exp-item">
           <div class="exp-item__row">
-            <div class="exp-item__left">
-              <img class="exp-item__logo" src="https://framerusercontent.com/images/mO32l7RY7WXObD3DRy8LZX3nvk.jpeg" alt="Synaptic logo" loading="lazy" />
-              <div class="exp-item__info">
-                <p class="exp-item__title">Staff Product Designer</p>
-                <p class="exp-item__company">Synaptic</p>
-              </div>
-            </div>
-            <span class="exp-item__date">OCT'21–NOW</span>
+            <div class="exp-item__co">Synaptic</div>
+            <div class="exp-item__role">Staff Product Designer</div>
           </div>
         </div>
-        <div class="exp-divider"></div>
 
         <div class="exp-item">
           <div class="exp-item__row">
-            <div class="exp-item__left">
-              <img class="exp-item__logo" src="https://framerusercontent.com/images/DpWSKfIbLy8O380T8ZaoKHQ4k0.png" alt="Rizzle logo" loading="lazy" />
-              <div class="exp-item__info">
-                <p class="exp-item__title">Product Designer</p>
-                <p class="exp-item__company">Rizzle</p>
-              </div>
-            </div>
-            <span class="exp-item__date">FEB'21–SEP'21</span>
+            <div class="exp-item__co">Rizzle</div>
+            <div class="exp-item__role">Product Designer</div>
           </div>
         </div>
-        <div class="exp-divider"></div>
 
         <div class="exp-item">
           <div class="exp-item__row">
-            <div class="exp-item__left">
-              <img class="exp-item__logo" src="https://framerusercontent.com/images/qPjDfukJHVWKdER8S6csWDSu3A.png" alt="Infoedge logo" loading="lazy" />
-              <div class="exp-item__info">
-                <p class="exp-item__title">UI/UX Desinger</p>
-                <p class="exp-item__company">Infoedge-Naukri/Jeevansathi</p>
-              </div>
-            </div>
-            <span class="exp-item__date">JUN'19–FEB'21</span>
+            <div class="exp-item__co">InfoEdge</div>
+            <div class="exp-item__role">UI/UX Designer</div>
           </div>
         </div>
-        <div class="exp-divider"></div>
 
         <div class="exp-item">
           <div class="exp-item__row">
-            <div class="exp-item__left">
-              <img class="exp-item__logo" src="https://framerusercontent.com/images/HC9GvGEC7uqeh8WgdmstJcMlLO8.png" alt="Duet Design Studio logo" loading="lazy" />
-              <div class="exp-item__info">
-                <p class="exp-item__title">Visual Designer–Intership II</p>
-                <p class="exp-item__company">Duet Design Studio</p>
-              </div>
-            </div>
-            <span class="exp-item__date">JAN'19–APR'19</span>
+            <div class="exp-item__co">Duet Design Studio</div>
+            <div class="exp-item__role">Visual Designer</div>
           </div>
         </div>
-        <div class="exp-divider"></div>
 
         <div class="exp-item">
           <div class="exp-item__row">
-            <div class="exp-item__left">
-              <img class="exp-item__logo" src="https://framerusercontent.com/images/W3sl0EHjoWnpvNmDO2BsQ0Wft3M.png" alt="Phool.co logo" loading="lazy" />
-              <div class="exp-item__info">
-                <p class="exp-item__title">Visual Design–Intermship I</p>
-                <p class="exp-item__company">Phool.co</p>
-              </div>
-            </div>
-            <span class="exp-item__date">MAY'18–JUN'18</span>
+            <div class="exp-item__co">Phool.co</div>
+            <div class="exp-item__role">Visual Design</div>
           </div>
         </div>
-        <div class="exp-divider"></div>
 
         <div class="exp-item">
           <div class="exp-item__row">
-            <div class="exp-item__left">
-              <img class="exp-item__logo" src="https://framerusercontent.com/images/OK81osrKFWjVZvK2NVROTJPA4.png" alt="Haath ka Bana logo" loading="lazy" />
-              <div class="exp-item__info">
-                <p class="exp-item__title">Visual Desinger–Freelance</p>
-                <p class="exp-item__company">Haath ka Bana</p>
-              </div>
-            </div>
-            <span class="exp-item__date">MAY'17–APR'19</span>
+            <div class="exp-item__co">Haath ka Bana</div>
+            <div class="exp-item__role">Visual Designer</div>
           </div>
         </div>
       </div>
