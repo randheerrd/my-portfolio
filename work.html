@@ -77,18 +77,22 @@
       position: absolute;
       top: 24px; right: 32px;
       background: none; border: none; cursor: pointer;
-      padding: 4px;
-      display: flex; flex-direction: column; gap: 5px;
+      width: 24px; height: 24px;
+      padding: 0;
+      display: flex; align-items: center; justify-content: center;
       pointer-events: all;
     }
     .nav-burger span {
+      position: absolute;
       display: block;
-      width: 22px; height: 1.5px;
+      width: 22px; height: 2px;
       background: var(--primary);
-      transition: transform .3s, opacity .3s;
+      transition: transform .3s ease, opacity .3s ease;
     }
-    .nav-burger.open span:first-child { transform: translateY(6.5px) rotate(45deg); }
-    .nav-burger.open span:last-child  { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-burger span:first-child { top: 8px; }
+    .nav-burger span:last-child { bottom: 8px; }
+    .nav-burger.open span:first-child { transform: rotate(45deg); top: 50%; transform-origin: center; margin-top: -1px; }
+    .nav-burger.open span:last-child { transform: rotate(-45deg); bottom: 50%; transform-origin: center; margin-bottom: -1px; }
 
     /* ─── Menu popover ───────── */
     .menu {
