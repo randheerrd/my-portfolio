@@ -45,8 +45,8 @@ img { max-width: 100%; display: block; }
 .case-cover img { width: 100%; height: auto; object-fit: cover; }
 
 .section { padding: 48px 0 0; }
-.section-label { font-size: 12px; text-transform: uppercase; color: var(--secondary); padding-bottom: 16px; }
-.section-body  { font-size: 16px; line-height: 1.6; color: var(--secondary); max-width: 640px; }
+.section-label { font-size: 14px; text-transform: none; color: var(--primary); padding-bottom: 16px; font-weight: 400; }
+.section-body  { font-size: 15px; line-height: 1.6; color: var(--secondary); max-width: 640px; }
 .section-body p + p { margin-top: 16px; }
 
 .img-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
