@@ -3,14 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <meta name="description" content="Mobile App — Jeevansathi — Case Study by Randheer Kumar">
-  <title>Mobile App — Jeevansathi — Randheer Kumar</title>
-  <link rel="preconnect" href="https://api.fontshare.com">
+  <meta name="description" content="Jeevansathi iOS Redesign — Case Study by Randheer Kumar">
+  <title>Jeevansathi iOS Redesign — Randheer Kumar</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://framerusercontent.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./_shared.css">
+  <style>
+    /* ─── Reset ─────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    h1,h2,h3,h4,h5,h6,p,figure { margin: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* ─── Tokens ─────────────── */
+    :root {
+      --bg:          #fff;
+      --primary:     #121212;
+      --secondary:   #a5a5a5;
+      --muted:       rgba(0,0,0,.5);
+      --border:      #f1f1f1;
+      --accent:      #a72d2d;
+      --light-bg:    #f5e8e8;
+    }
+
+    /* ─── Base ───────────────── */
+    body {
+      font-family: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-feature-settings: 'blwf' on,'cv09' on,'cv03' on,'cv04' on,'cv11' on;
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── Typography ───────────── */
+    h1 { font-size: 80px; line-height: 1.2; font-weight: 400; }
+    h2 { font-size: 48px; line-height: 1.2; font-weight: 400; }
+    h3 { font-size: 32px; line-height: 1.2; font-weight: 400; }
+    h4 { font-size: 23px; line-height: 1.4; font-weight: 400; }
+    h5 { font-size: 20px; line-height: 1.4; font-weight: 400; }
+    h6 { font-size: 18px; line-height: 1.4; font-weight: 400; }
+
+    /* ─── Nav ────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 100;
+      pointer-events: none;
+      transform: translateY(-100%);
+      transition: transform 0.3s ease;
+    }
+    .nav.visible { transform: translateY(0); }
+    .nav-logo {
+      position: absolute;
+      top: 24px; left: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      pointer-events: all;
+    }
+    .nav-name   { font-size: 14px; color: var(--primary);   line-height: 1.2; }
+    .nav-sub    { font-size: 14px; color: var(--secondary);  line-height: 1.2; }
+
+    .nav-burger {
+      position: absolute;
+      top: 24px; right: 32px;
+      background: none; border: none; cursor: pointer;
+      width: 24px; height: 24px;
+      padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: all;
+    }
+    .nav-burger span {
+      position: absolute;
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--primary);
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .nav-burger span:first-child { top: 8px; }
+    .nav-burger span:last-child { bottom: 8px; }
+    .nav-burger.open span:first-child { transform: rotate(45deg); top: 50%; transform-origin: center; margin-top: -1px; }
+    .nav-burger.open span:last-child { transform: rotate(-45deg); bottom: 50%; transform-origin: center; margin-bottom: -1px; }
+
+    /* ─── Menu ─────────────────── */
+    .menu {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 99;
+      display: flex; align-items: flex-start; justify-content: flex-end;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+    }
+    .menu.open { opacity: 1; pointer-events: all; }
+    .menu-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px;
+      width: 300px;
+      display: flex; flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .menu a {
+      font-size: 14px; line-height: 1.4; color: var(--primary);
+      padding: 8px 0;
+      border: none;
+      display: block;
+    }
+    .menu-cv {
+      background: var(--primary); color: var(--bg);
+      border: none; padding: 12px 16px;
+      font-size: 14px; font-weight: 400; line-height: 1.4;
+      cursor: pointer; border-radius: 4px;
+      margin-top: 8px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ─── Page ───────────────── */
+    .page { max-width: 960px; margin: 0 auto; padding: 0 32px 40px; }
+
+    /* ─── Case Header ──────────── */
+    .case-header { padding-top: 164px; margin-bottom: 80px; text-align: center; }
+    .case-title { font-size: 48px; line-height: 1.2; margin-bottom: 32px; }
+    .case-subtitle { font-size: 16px; line-height: 1.5; color: var(--muted); margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .case-meta { display: flex; justify-content: space-around; max-width: 600px; margin: 0 auto; }
+    .case-meta-item { text-align: center; }
+    .meta-label { font-size: 12px; text-transform: uppercase; color: var(--secondary); margin-bottom: 6px; }
+    .meta-val { font-size: 14px; line-height: 1.4; color: var(--primary); }
+
+    /* ─── Section ──────────────── */
+    .section { margin-bottom: 80px; }
+    .section-label { font-size: 18px; font-weight: 400; color: var(--primary); margin-bottom: 32px; }
+    .section-body { max-width: 720px; }
+    .section-body p { margin-bottom: 16px; color: var(--primary); line-height: 1.6; }
+    .section-body ul { margin-left: 20px; }
+    .section-body li { margin-bottom: 12px; color: var(--primary); line-height: 1.6; }
+    .section-body strong { font-weight: 500; }
+
+    /* ─── Media ────────────────── */
+    .media-box { margin: 48px 0; background: #1a1a1a; padding: 80px 40px; text-align: center; border-radius: 4px; }
+    .media-label { font-size: 20px; color: #fff; line-height: 1.4; margin-bottom: 24px; font-style: italic; }
+    .media-img { width: 100%; height: auto; display: block; }
+
+    /* ─── Highlight Box ────────── */
+    .highlight-box { background: var(--light-bg); padding: 60px; margin: 48px 0; border-radius: 4px; text-align: center; }
+    .highlight-box h3 { font-size: 28px; margin-bottom: 24px; line-height: 1.3; }
+    .highlight-text { font-size: 16px; line-height: 1.6; color: #c41e3a; font-style: italic; margin-top: 16px; }
+
+    /* ─── Testimonials ─────────── */
+    .testimonials { display: flex; gap: 24px; margin: 48px 0; flex-wrap: wrap; }
+    .testimonial { background: #1a1a1a; color: #fff; padding: 24px; border-radius: 4px; flex: 1; min-width: 200px; font-size: 13px; line-height: 1.5; }
+
+    /* ─── Next Work ────────────── */
+    .next-work { display: block; margin-top: 80px; padding: 32px 0; border-top: 1px solid var(--border); text-decoration: none; color: inherit; }
+    .next-label { font-size: 12px; text-transform: uppercase; color: var(--secondary); margin-bottom: 8px; }
+    .next-title { font-size: 24px; line-height: 1.3; }
+
+    /* ─── Footer ──────────────── */
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 32px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      width: 100%;
+    }
+    .footer-copy { font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--primary); }
+    .footer-links { display: flex; gap: 10px; }
+    .footer-links a { font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--secondary); transition: color .15s; }
+    .footer-links a:hover { color: var(--primary); }
+
+    /* ─── Scroll reveal ───────── */
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; contain: layout style paint; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ─── Tablet ─────────────── */
+    @media (max-width: 1199px) {
+      .case-title { font-size: 36px; }
+      .case-meta { flex-direction: column; gap: 24px; }
+      .section-label { font-size: 16px; }
+    }
+
+    /* ─── Mobile ─────────────── */
+    @media (max-width: 809px) {
+      .page { padding: 0 16px 80px; }
+      .nav-logo { left: 16px; }
+      .nav-burger { right: 16px; }
+      .menu-box { width: calc(100vw - 48px); max-width: 300px; }
+      .menu { padding: 16px; }
+
+      .case-header { padding-top: 156px; margin-bottom: 40px; }
+      .case-title { font-size: 32px; margin-bottom: 24px; }
+      .case-meta { flex-direction: column; gap: 16px; }
+
+      .media-box { padding: 40px 24px; }
+      .highlight-box { padding: 40px 24px; }
+      .testimonials { flex-direction: column; }
+
+      .footer { padding: 24px 16px; }
+    }
+  </style>
 </head>
 <body>
 
+<!-- ─── Nav ─────────────────────── -->
 <nav class="nav">
   <a class="nav-logo" href="../">
     <span class="nav-name">Randheer Kumar</span>
@@ -21,69 +222,263 @@
   </button>
 </nav>
 
+<!-- ─── Mobile menu ──────────────── -->
 <div class="menu" id="js-menu" aria-hidden="true">
-  <a href="../">Home</a>
-  <a href="../about.html">About</a>
-  <a href="../playground.html">Playground</a>
-  <a href="mailto:randheerkumar149@gmail.com">Email</a>
+  <div class="menu-box">
+    <a href="../">Home</a>
+    <a href="../about.html">About</a>
+    <a href="../work.html">Work</a>
+    <a href="../playground.html">Playground</a>
+    <button class="menu-cv" onclick="window.location.href='#'">Download CV</button>
+  </div>
 </div>
 
+<!-- ─── Page ─────────────────────── -->
 <main class="page">
 
+  <!-- Case header -->
   <header class="case-header reveal">
-    <h1 class="case-title">Mobile App — Jeevansathi</h1>
+    <h1 class="case-title">Jeevansathi iOS Redesign</h1>
+    <p class="case-subtitle">To design a unified experience that feels <strong>simple, intuitive</strong> and <strong>delightful</strong> for everyone</p>
     <div class="case-meta">
       <div class="case-meta-item">
+        <div class="meta-label">Client</div>
+        <div class="meta-val">Jeevansathi</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="meta-label">Date</div>
+        <div class="meta-val">2020</div>
+      </div>
+      <div class="case-meta-item">
         <div class="meta-label">Role</div>
-        <div class="meta-val">UI/UX Design</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">Company</div>
-        <div class="meta-val">InfoEdge</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">Year</div>
-        <div class="meta-val">2019 — 2021</div>
+        <div class="meta-val">UI/UX Designer</div>
       </div>
     </div>
   </header>
 
-  <div class="section reveal">
-    <div class="section-label">OVERVIEW</div>
+  <!-- Introduction -->
+  <section class="section reveal">
+    <h2 class="section-label">Introduction</h2>
     <div class="section-body">
-      <p>Jeevansathi is one of India's leading matrimonial apps. I was part of the mobile product design team at InfoEdge, working on the iOS and Android app experience for millions of active users seeking life partners.</p>
-      <p>My work spanned the match discovery flow, profile editing experience, messaging redesign, and the onboarding funnel — with a focus on reducing drop-off at critical conversion steps.</p>
+      <p>Jeevansathi is one of India's largest matrimonial platforms – but its iOS app had not been meaningfully redesigned in over a decade. Features had been patched in over time, but the foundation was broken. iOS contributed only ~10% of total Daily Active Users, retention sat at 40%, and App Store reviews consistently called the experience outdated and hard to use.</p>
+      <p>Redesigning the Jeevansathi app is imperative to meet the changing needs of users and align with modern aesthetic values. By refreshing the interface, integrating new features, and enhancing accessibility, the platform can maintain its leadership position and ensure Jeevansathi remains the positive, engaging, and trusted choice in helping users find their perfect match.</p>
+    </div>
+  </section>
+
+  <!-- Hero image -->
+  <div class="media-box reveal">
+    <img src="https://via.placeholder.com/800x400/c41e3a/fff?text=Jeevansathi+Brand" alt="Jeevansathi branding" style="width: 100%; max-width: 400px; height: auto;">
+  </div>
+
+  <!-- The Problem -->
+  <section class="section reveal">
+    <h2 class="section-label">The Problem</h2>
+    <div class="section-body">
+      <ul>
+        <li>Despite Jeevansathi's brand recognition, the iOS app had stopped earning user trust. Navigation was buried behind a hamburger menu. Profile cards were inconsistent. UI patterns varied across screens as if built by different teams over different years.</li>
+        <li>The actual user base was more complex than one persona: young professionals searching independently. Older adults less familiar with digital interfaces, and parents managing profiles on behalf of their children. None of these users being served well.</li>
+        <li>iOS share of DAU was only ~10%, despite the platform having a comparable user base on Android. The core friction wasn't about marketing—it was about experience. Users were landing on a product that felt outdated before they even explored it.</li>
+        <li>The App Store rating sat at 4.1, and when we reviewed the reviews in detail, "outdated design" was the most repeated complaint. Users weren't just rating the features; they were rating how the app made them feel. Modern app in adjacent categories were setting a higher visual bar, and Jeevansathi wasn't keeping pace.</li>
+        <li>Retention was at 40%, which meant 6 in 10 users who downloaded the app never came back after their first session. This wasn't a discovery problem. People were finding the app. They were opening it. And then leaving. The product wasn't giving them a strong enough reason to return — no clear next step, no moment of delight, no sense of progress.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Old design showcase -->
+  <div class="media-box reveal">
+    <p class="media-label">Quick Look, at some of the older iOS app screens</p>
+    <img src="https://via.placeholder.com/800x300/111/fff?text=Old+App+Screenshots" alt="Old app design" style="width: 100%; height: auto;">
+  </div>
+
+  <!-- Research & Discovery -->
+  <section class="section reveal">
+    <h2 class="section-label">Research & Discovery</h2>
+    <div class="section-body">
+      <h3>Design Challenge</h3>
+      <p style="margin-top: 16px; margin-bottom: 32px; color: var(--secondary);">Exploring Directions</p>
+    </div>
+  </section>
+
+  <!-- Design Decisions -->
+  <section class="section reveal">
+    <h3 class="section-label">Key Design Decisions</h3>
+    <div class="section-body">
+      <p>Rather than starting with a visual direction, we explored a wide range of aesthetics first — some pushed toward dating app styles (Tinder, Bumble), others leaned conservative and trust-first. We even explored extreme directions deliberately, to stress-test our assumptions.</p>
+      <p>This exploration was strategic: by the time we made a direction decision, design, PM, and leadership had seen the full range and understood why we chose what we chose. That shared context eliminated debates later.</p>
+      <p>What we rejected: Dating app aesthetics were visually exciting but emotionally wrong. Matrimonial decisions are high-stakes and trust-dependent — the experience needed to feel considered, not casual.</p>
+      <p>What we chose: A modern, clean direction grounded in warmth and clarity. Contemporary enough to feel fresh, restrained enough to feel trustworthy.</p>
+    </div>
+  </section>
+
+  <!-- New design showcase -->
+  <div class="media-box reveal">
+    <img src="https://via.placeholder.com/800x400/000/fff?text=New+App+Design" alt="New app design mockups" style="width: 100%; height: auto;">
+  </div>
+
+  <!-- Design principles -->
+  <div class="highlight-box reveal">
+    <h3>To design a unified experience that feels <strong>simple, intuitive, and delightful</strong> for everyone.</h3>
+    <p class="highlight-text">frictionless, familiar, reachable</p>
+    <p class="highlight-text">easy, quick & clear</p>
+    <p class="highlight-text">appealing, engaging, aesthetic</p>
+  </div>
+
+  <!-- Design decisions continued -->
+  <section class="section reveal">
+    <h3 class="section-label">Decision 1: Bottom Navigation</h3>
+    <div class="section-body">
+      <p>The existing app relied entirely on a hamburger menu. Our research showed users visited the same four areas in almost every session: browsing matches, checking activity, searching, and messaging. Burying these behind a single tap added friction to the most frequent actions on the platform.</p>
+      <p>We introduced a persistent bottom navigation bar with four labeled tabs: Home, Activity, Search, and Messages. This wasn't trend-following — it was grounded in observed behavior. For a platform where users check in multiple times a day, removing even one tap from every session meaningfully impacts retention.</p>
+      <p>The result: this single structural change was the primary driver of our retention improvement from 40% to 59%.</p>
+    </div>
+  </section>
+
+  <!-- More sections would follow -->
+  <section class="section reveal">
+    <h3 class="section-label">Decision 2: Information Architecture</h3>
+    <div class="section-body">
+      <p>Placeholder for additional design decisions and details.</p>
+    </div>
+  </section>
+
+  <!-- What Changed -->
+  <section class="section reveal">
+    <h2 class="section-label">What Changed After the Redesign</h2>
+    <div class="section-body">
+      <ul>
+        <li><strong>DAU Growth:</strong> Contribution of iOS to overall DAU increased by 21%, showing a significant lift in daily engagement after the redesign.</li>
+        <li><strong>Retention Improvement:</strong> Retention rate improved from 40% to 59% within just 40 days, reflecting stronger stickiness and user satisfaction.</li>
+        <li><strong>Ratings Boost:</strong> The iOS app rating jumped from 4.1 to 4.8, driven by the modern design and improved usability. New users especially highlighted the design as a reason for their positive reviews.</li>
+        <li><strong>Positive User Feedback:</strong> Reviews on the App Store praised the cleaner interface, smoother navigation, and overall improved experience. Many users specifically mentioned the redesign as a "fresh start" for the app.</li>
+        <li><strong>Foundation for Future Revenue:</strong> This redesign set the stage for upcoming improvements in FY 2022-23, including rethinking the browsing experience, adding new monetization features, and introducing Free Chat on Jeevansathi.</li>
+        <li><strong>Increased Trust and Perception:</strong> The polished UI gave the brand a more premium feel, strengthening user trust and aligning the app with modern expectations of dating platforms.</li>
+        <li><strong>Team Enablement:</strong> The new design system not only improved the user experience but also accelerated development speed, making future iterations and feature launches more seamless.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <div class="testimonials reveal">
+    <div class="testimonial">
+      <p>★★★★★ Edited 19 Dec - Hardikq<br>"Good app... All the profiles are verified. App is safe & secured"</p>
+    </div>
+    <div class="testimonial">
+      <p>★★★★★ (1.1k) - Himashi<br>"Good interface and very relevant profiles. Best matrimony app of the lot."</p>
+    </div>
+    <div class="testimonial">
+      <p>★★★★★ 13 Dec - Sameer Saleem<br>"Excellent and user friendly app"</p>
     </div>
   </div>
 
-  <div class="section reveal">
-    <div class="section-label">HIGHLIGHTS</div>
+  <!-- Key Takeaways -->
+  <section class="section reveal">
+    <h2 class="section-label">Key Takeaways</h2>
     <div class="section-body">
-      <p>Redesigned the mutual match flow to surface compatibility indicators earlier, reducing time-to-first-message by 18%. Revamped the profile completion nudge system with contextual prompts, improving profile completion rates by 22%.</p>
+      <p>Process is not overhead — it is insurance. The time we spent building the design system before designing screens felt slow at first. It saved us weeks of rework and set up two years of faster product development. Shortcuts at the foundation level compound into problems at every layer above.</p>
+      <p>Quantitative data tells you where the problem is. Qualitative data tells you why. Our retention and DAU numbers showed us iOS was underperforming. User interviews told us the app made people feel like the company didn't care about them. We needed both to know what to fix and how.</p>
+      <p>On a platform this complex, alignment is a design deliverable. Getting the visual exploration done early and sharing it openly meant that every decision that followed had genuine buy-in, not reluctant sign-off. When stakeholders understand why a direction was chosen, they defend it. When they don't, they second-guess it at launch.</p>
+      <p>Good design isn't about making things beautiful. It's about rebuilding trust, solving real problems, and creating experiences people enjoy using again.</p>
     </div>
-  </div>
+  </section>
 
+  <!-- Next work -->
   <a class="next-work reveal" href="./illustration-for-jeevansathi.html">
-    <div>
-      <div class="next-label">NEXT PROJECT</div>
-      <div class="next-title">Illustration — Jeevansathi →</div>
-    </div>
+    <div class="next-label">NEXT PROJECT</div>
+    <div class="next-title">Illustration — Jeevansathi →</div>
   </a>
-
-  <footer class="footer">
-    <span class="footer-copy">©2026 randheer kumar</span>
-    <nav class="footer-links" aria-label="Social links">
-      <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
-      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LIINKEDIN</a>
-      <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
-    </nav>
-  </footer>
 
 </main>
 
+<!-- ─── Footer ───────────────────── -->
+<footer class="footer">
+  <span class="footer-copy">©2026 randheer kumar</span>
+  <nav class="footer-links" aria-label="Social links">
+    <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+  </nav>
+</footer>
+
 <script>
-(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
-(function(){var burger=document.getElementById('js-burger');var menu=document.getElementById('js-menu');if(!burger||!menu)return;burger.addEventListener('click',function(){var open=burger.classList.toggle('open');menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){burger.classList.remove('open');menu.classList.remove('open');document.body.style.overflow='';});});}());
+/* ─── Scroll reveal ─────────────────────────────────────────── */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  els.forEach(function (el, i) {
+    el.style.transitionDelay = (i % 7 * 50) + 'ms';
+    io.observe(el);
+  });
+}());
+
+/* ─── Smart Header ─────────────────────────────────────────── */
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+
+  var lastScrollY = 0;
+  var hideTimer = null;
+  var ticking = false;
+
+  function updateNav() {
+    var currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY) {
+      nav.classList.add('visible');
+      clearTimeout(hideTimer);
+    } else if (currentScrollY < lastScrollY) {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        nav.classList.remove('visible');
+      }, 1000);
+    }
+    lastScrollY = currentScrollY;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(updateNav);
+      ticking = true;
+    }
+  }, { passive: true });
+}());
+
+/* ─── Hamburger ──────────────────────────────────────────────── */
+(function () {
+  var burger = document.getElementById('js-burger');
+  var menu   = document.getElementById('js-menu');
+  if (!burger || !menu) return;
+
+  function closeMenu() {
+    burger.classList.remove('open');
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  burger.addEventListener('click', function () {
+    var open = burger.classList.toggle('open');
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      closeMenu();
+    });
+  });
+}());
 </script>
 </body>
 </html>
