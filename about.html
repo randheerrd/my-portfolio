@@ -113,23 +113,20 @@
 
     /* ─── exp-item accordion ──── */
     .exp-item {
-      border-top: 1px solid var(--color-divider);
+      border-bottom: 1px solid var(--color-divider);
       cursor: pointer;
-      transition: border-color 0.25s ease;
     }
-    .exp-item:first-of-type { border-top: none; }
-    .exp-item:hover { border-color: rgba(0,0,0,0.18); }
-    .exp-item.is-open { border-color: rgba(0,0,0,0.25); }
+    .exp-item:hover { border-bottom-color: rgba(0,0,0,0.18); }
+    .exp-item.is-open { border-bottom-color: rgba(0,0,0,0.25); }
 
     .exp-item__header {
       display: flex; align-items: flex-start; gap: 16px;
       padding: 20px 0;
     }
-    .exp-item:first-of-type .exp-item__header { padding-top: 0; }
 
     .exp-logo {
       width: 64px; height: 64px; flex-shrink: 0;
-      border-radius: 8px; overflow: hidden;
+      overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
     .exp-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -208,7 +205,7 @@
       .hero__title { font-size: 40px; }
       .hero__bio { font-size: 18px; }
       .exp-item__date { font-size: 12px; }
-      .exp-logo { width: 48px; height: 48px; border-radius: 6px; }
+      .exp-logo { width: 48px; height: 48px; }
       .info-row { flex-direction: column; gap: 8px; }
       .info-row__label { width: auto; }
       footer { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }

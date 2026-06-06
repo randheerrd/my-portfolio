@@ -194,10 +194,10 @@ body.menu-open .menu-panel {
 .section-body p + p { margin-top: 20px; }
 
 /* ─── IMAGES ─── */
-.case-cover { width: 100%; height: auto; margin-top: 40px; border-radius: 8px; overflow: hidden; background: #f5f5f5; }
+.case-cover { width: 100%; height: auto; margin-top: 40px; overflow: hidden; background: #f5f5f5; }
 .case-cover img { width: 100%; height: auto; object-fit: cover; }
 .img-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-.img-row img { flex: 1; min-width: 200px; border-radius: 8px; background: #f5f5f5; }
+.img-row img { flex: 1; min-width: 200px; background: #f5f5f5; }
 
 /* ─── DIVIDER ─── */
 .divider { height: 1px; background: var(--color-border); margin: 48px 0 0; }
