@@ -117,10 +117,10 @@
     .wth-left  { width: 54%; max-width: 550px; display: flex; gap: 8px; }
     .wth-right { flex: 1 0 0; display: flex; justify-content: space-between; }
 
-    /* Row — flex, 64px gap, top border, 24px vertical padding */
+    /* Row — flex, 64px gap, top border, 48px fixed height */
     .work-table-row {
       display: flex; align-items: center; gap: 64px;
-      padding: 24px 0;
+      height: 48px;
       border-top: 1px solid var(--border);
     }
     .work-table-row:hover { background: rgba(0,0,0,.02); }
@@ -242,7 +242,7 @@
   <div class="work-table">
     <div class="work-table-header">
       <div class="wth-left"><span>#</span><span>PROJECT</span></div>
-      <div class="wth-right"><span>ROLE</span><span>YEAR</span></div>
+      <div class="wth-right"><span>ROLE</span></div>
     </div>
 
     <a class="work-table-row reveal" href="./works/ai-document-extraction.html">
