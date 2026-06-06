@@ -1,314 +1,356 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <meta name="description" content="About Randheer Kumar — Product Designer at Synaptic, Gurgaon.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Randheer Kumar — Product Designer with a product focused, data driven approach." />
   <title>About — Randheer Kumar</title>
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
+  <!-- Switzer (Fontshare — same source as the rest of the site) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* ─── TOKENS ─────────────────────────────────────────────── */
     :root {
-      --bg:         #fff;
-      --primary:    #121212;
-      --secondary:  #a5a5a5;
-      --muted:      rgba(0,0,0,.5);
-      --border:     #f1f1f1;
-      --border-nav: #ebeaef;
+      --color-bg:      #ffffff;
+      --color-text:    #121212;
+      --color-muted:   #a5a5a5;
+      --color-sub:     rgba(0,0,0,0.50);
+      --color-divider: #f1f1f1;
+      --color-border:  #ebeaef;
+      --font-main:     'Switzer', sans-serif;
+      --page-px:       20px;
     }
 
+    /* ─── BASE ───────────────────────────────────────────────── */
     body {
-      font-family: "Switzer", sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-main);
       font-feature-settings: 'blwf' on,'cv09' on,'cv03' on,'cv04' on,'cv11' on;
-      background: var(--bg);
-      color: var(--primary);
       font-size: 14px;
-      font-weight: 400;
       line-height: 1.35;
     }
-    a { color: inherit; text-decoration: none; }
+    a { text-decoration: none; color: inherit; }
+    p, span { line-height: inherit; }
 
-    /* ─── Nav ─────────────────── */
-    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; pointer-events: none; }
-    .nav-logo {
-      position: absolute; top: 24px; left: 32px;
-      display: flex; flex-direction: column; gap: 2px;
-      pointer-events: all;
-    }
-    .nav-name  { font-size: 14px; color: var(--primary); line-height: 1.2; }
-    .nav-sub   { font-size: 14px; color: var(--secondary); line-height: 1.2; }
-    .nav-burger {
-      position: absolute; top: 24px; right: 32px;
-      background: none; border: none; cursor: pointer;
-      padding: 4px; display: flex; flex-direction: column; gap: 5px;
-      pointer-events: all;
-    }
-    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--primary); transition: transform .3s, opacity .3s; }
-    .nav-burger.open span:first-child { transform: translateY(6.5px) rotate(45deg); }
-    .nav-burger.open span:last-child  { transform: translateY(-6.5px) rotate(-45deg); }
-
-    /* ─── Menu overlay ─────────── */
-    .menu {
-      position: fixed; inset: 0;
-      background: var(--bg); z-index: 99;
-      display: flex; flex-direction: column;
-      padding: 96px 32px 40px;
-      opacity: 0; pointer-events: none;
-      transition: opacity .25s;
-    }
-    .menu.open { opacity: 1; pointer-events: all; }
-    .menu a { font-size: 28px; color: var(--primary); padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .menu a:first-child { border-top: 1px solid var(--border); }
-
-    /* ─── Page ─────────────────── */
-    .page { padding: 0 32px 60px; }
-
-    /* ─── Profile header ────────── */
-    .about-header { padding-top: 164px; display: flex; gap: 40px; align-items: flex-start; }
-    .about-photo {
-      width: 96px; height: 96px; border-radius: 50%;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .about-intro { flex: 1; }
-    .about-name  { font-size: 20px; font-weight: 400; line-height: 1.2; }
-    .about-role  { font-size: 14px; color: var(--secondary); margin-top: 4px; }
-    .about-bio   {
-      font-size: 14px; color: var(--muted);
-      line-height: 1.5; margin-top: 16px;
-      max-width: 520px;
-    }
-
-    /* ─── Label ────────────────── */
-    .label {
-      font-size: 12px; font-weight: 400;
-      text-transform: uppercase;
-      color: var(--secondary); line-height: 1.2;
-    }
-
-    /* ─── Divider ──────────────── */
-    .divider { margin: 0 -32px; height: 1px; background: var(--border); }
-
-    /* ─── Info sections ─────────── */
-    .info-section { padding: 40px 0 24px; }
-    .info-section .label { padding-bottom: 8px; }
-    .info-row {
+    /* ─── NAV ────────────────────────────────────────────────── */
+    nav.top {
+      position: absolute;
+      top: 24px; left: 32px; right: 32px;
       display: flex; justify-content: space-between; align-items: flex-start;
-      padding: 14px 0; border-bottom: 1px solid var(--border);
+      z-index: 100;
     }
-    .info-row:first-of-type { border-top: 1px solid var(--border); }
-    .info-l { flex: 1; }
-    .info-co   { font-size: 14px; color: var(--primary); }
-    .info-dates { font-size: 12px; color: var(--secondary); margin-top: 2px; }
-    .info-role { font-size: 14px; color: var(--muted); text-align: right; max-width: 50%; }
+    .nav-logo { display: flex; flex-direction: column; gap: 2px; }
+    .nav-logo__name { font-size: 14px; color: var(--color-text);  line-height: 1.2; }
+    .nav-logo__role { font-size: 14px; color: var(--color-muted); line-height: 1.2; }
+    .nav-burger {
+      background: none; border: none; cursor: pointer; padding: 4px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--color-text); }
 
-    /* ─── Tools ────────────────── */
-    .tools-section { padding: 40px 0 24px; }
-    .tools-section .label { padding-bottom: 8px; }
-    .tools-grid {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      padding-top: 8px;
-    }
-    .tool-chip {
-      font-size: 12px; color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 100px;
+    /* ─── MAIN — Framer page container (1200 / 160px / gap 160) ─ */
+    .about-main {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 160px var(--page-px) 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 160px;
     }
 
-    /* ─── Connect ──────────────── */
-    .connect-section { padding: 40px 0 24px; }
-    .connect-section .label { padding-bottom: 8px; }
-    .connect-link {
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero__title { font-size: 48px; font-weight: 500; line-height: 1.2; margin-bottom: 24px; }
+    .hero__bio   { font-size: 20px; font-weight: 400; line-height: 1.2; max-width: 600px; }
+    .hero__bio .lead  { color: var(--color-text); }
+    .hero__bio .muted { color: var(--color-muted); }
+
+    /* ─── EXPERIENCE BLOCK (list + photo) ────────────────────── */
+    .exp-block { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+
+    .exp-col { width: 680px; max-width: 100%; flex-shrink: 1; }
+
+    .section-label {
+      font-size: 12px; font-weight: 400; color: var(--color-muted);
+      text-transform: uppercase; line-height: 1.2; display: block;
+      margin-bottom: 32px;
+    }
+
+    .exp-item { padding: 24px 0; }
+    .exp-item:first-of-type { padding-top: 0; }
+    .exp-item__row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .exp-item__left { display: flex; align-items: center; gap: 10px; }
+    .exp-item__logo { width: 40px; height: 40px; flex-shrink: 0; object-fit: contain; border-radius: 4px; }
+    .exp-item__info { display: flex; flex-direction: column; gap: 2px; }
+    .exp-item__title   { font-size: 14px; font-weight: 500; color: var(--color-text); line-height: 1.35; }
+    .exp-item__company { font-size: 14px; font-weight: 400; color: var(--color-sub);  line-height: 1.35; }
+    .exp-item__date    { font-size: 12px; font-weight: 400; color: var(--color-muted); white-space: nowrap; }
+    .exp-divider { width: 100%; height: 1px; background: var(--color-divider); }
+
+    .about-photo { width: 440px; flex-shrink: 0; aspect-ratio: 1 / 1; overflow: hidden; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%); }
+
+    /* ─── INFO (Education / Tools / Connect) ─────────────────── */
+    .info-section { display: flex; flex-direction: column; gap: 32px; }
+    .info-row { display: flex; gap: 8px; align-items: flex-start; }
+    .info-row__label { min-width: 254px; font-size: 12px; color: var(--color-muted); text-transform: uppercase; line-height: 1.2; }
+    .info-row__values { display: flex; flex-direction: column; gap: 4px; }
+    .info-row__values p, .info-row__values a { font-size: 12px; color: var(--color-text); text-transform: uppercase; line-height: 1.2; }
+    .info-row__values a:hover { opacity: 0.6; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 0; border-bottom: 1px solid var(--border);
+      padding: 24px 32px; border-top: 1px solid var(--color-divider);
+      max-width: 1200px; margin: 0 auto; width: 100%;
     }
-    .connect-link:first-of-type { border-top: 1px solid var(--border); }
-    .connect-name { font-size: 14px; color: var(--primary); }
-    .connect-arr  { font-size: 14px; color: var(--secondary); }
+    .footer__copy  { font-size: 12px; color: var(--color-text); text-transform: uppercase; }
+    .footer__links { display: flex; gap: 16px; }
+    .footer__links a { font-size: 12px; color: var(--color-muted); text-transform: uppercase; }
+    .footer__links a:hover { color: var(--color-text); }
 
-    /* ─── Footer ───────────────── */
-    .footer {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 24px 0; border-top: 1px solid var(--border); margin-top: 24px;
-    }
-    .footer-copy  { font-size: 12px; text-transform: uppercase; color: var(--primary); }
-    .footer-links { display: flex; gap: 10px; }
-    .footer-links a { font-size: 12px; text-transform: uppercase; color: var(--secondary); transition: color .15s; }
-    .footer-links a:hover { color: var(--primary); }
+    /* ─── MENU CARD (consistent with work page / Framer) ─────── */
+    .menu { position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 99; display: flex; align-items: flex-start; justify-content: flex-end; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .menu.open { opacity: 1; pointer-events: all; }
+    .menu-box { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; padding: 24px; width: 300px; display: flex; flex-direction: column; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,.08); transform-origin: top right; transform: scale(.96) translateY(-6px); opacity: 0; transition: transform .22s ease, opacity .22s ease; }
+    .menu.open .menu-box { transform: none; opacity: 1; }
+    .menu-close { position: absolute; top: 22px; right: 22px; width: 24px; height: 24px; padding: 0; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .menu-close svg { width: 16px; height: 16px; }
+    .menu a { font-size: 20px; line-height: 1.2; color: var(--color-text); padding: 10px 0; }
+    .menu a:first-child { padding-right: 32px; }
+    .menu-cv { background: var(--color-text); color: var(--color-bg); border: none; padding: 14px 16px; font-size: 16px; line-height: 1.2; cursor: pointer; border-radius: 6px; margin-top: 48px; width: 100%; text-align: center; }
 
-    /* ─── Scroll reveal ─────────── */
-    .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+    /* ─── REVEAL ─────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
     .reveal.in { opacity: 1; transform: none; }
 
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1199px) {
+      .about-main { gap: 96px; padding-top: 140px; }
+      .hero__title { font-size: 46px; }
+      .hero__bio { font-size: 18px; }
+      .exp-block { flex-direction: column; gap: 48px; }
+      .exp-col { width: 100%; }
+      .about-photo { width: 100%; max-width: 100%; aspect-ratio: 16 / 10; }
+    }
     @media (max-width: 809px) {
-      .page { padding: 0 16px 60px; }
-      .nav-logo { left: 16px; }
-      .nav-burger { right: 16px; }
-      .about-header { padding-top: 100px; flex-direction: column; gap: 20px; }
-      .divider { margin: 0 -16px; }
+      :root { --page-px: 16px; }
+      nav.top { left: 16px; right: 16px; }
+      .about-main { gap: 64px; padding-top: 110px; }
+      .hero__title { font-size: 40px; }
+      .hero__bio { font-size: 18px; }
+      .info-row { flex-direction: column; gap: 8px; }
+      .info-row__label { min-width: 0; }
+      footer { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }
     }
   </style>
 </head>
+
 <body>
 
-<!-- ─── Nav ──────────────────────── -->
-<nav class="nav">
-  <a class="nav-logo" href="./">
-    <span class="nav-name">Randheer Kumar</span>
-    <span class="nav-sub">Product Designer</span>
-  </a>
-  <button class="nav-burger" id="js-burger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span>
-  </button>
-</nav>
+  <!-- NAV -->
+  <nav class="top">
+    <a href="./" class="nav-logo">
+      <span class="nav-logo__name">Randheer Kumar</span>
+      <span class="nav-logo__role">Product Designer</span>
+    </a>
+    <button class="nav-burger" id="js-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
 
-<div class="menu" id="js-menu" aria-hidden="true">
-  <a href="./">Home</a>
-  <a href="./about.html">About</a>
-  <a href="./playground.html">Playground</a>
-  <a href="mailto:randheerkumar149@gmail.com">Email</a>
-</div>
-
-<!-- ─── Page ─────────────────────── -->
-<main class="page">
-
-  <!-- Profile header -->
-  <header class="about-header reveal">
-    <div class="about-photo">
-      <img src="https://framerusercontent.com/images/mO32l7RY7WXObD3DRy8LZX3nvk.jpeg"
-           alt="Randheer Kumar" loading="eager">
+  <!-- MENU CARD -->
+  <div class="menu" id="js-menu" aria-hidden="true">
+    <div class="menu-box">
+      <button class="menu-close" id="js-menu-close" aria-label="Close menu">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L15 15M15 1L1 15" stroke="#121212" stroke-width="1.5"/></svg>
+      </button>
+      <a href="./">Home</a>
+      <a href="./work.html">Work</a>
+      <a href="./about.html">About</a>
+      <a href="./playground.html">Playground</a>
+      <button class="menu-cv" onclick="window.location.href='#'">Download CV</button>
     </div>
-    <div class="about-intro">
-      <h1 class="about-name">Randheer Kumar</h1>
-      <p class="about-role">Staff Product Designer at Synaptic, Gurgaon</p>
-      <p class="about-bio">
-        I'm a product designer with over 6 years of experience crafting digital products that are both functional and visually compelling. My background in B.Des from NIFT gives me a strong foundation in visual language, which I apply to everything from design systems and micro-interactions to complex data-heavy enterprise interfaces.
+  </div>
+
+  <!-- MAIN -->
+  <main class="about-main">
+
+    <!-- HERO -->
+    <section class="hero reveal">
+      <h1 class="hero__title">About</h1>
+      <p class="hero__bio">
+        <span class="lead">Experienced UI/UX designer with a product focused, data driven approach to experience design. Specializes in complex user experiences, using AI to support research, synthesis, and iteration.</span>
+        <span class="muted"> Brings a versatile skill set across design systems, illustration, and micro animations, with hands on experience delivering B2B and B2C products at Synaptic.</span>
       </p>
-    </div>
-  </header>
+    </section>
 
-  <!-- ─── Experience ──────────────── -->
-  <div class="divider" style="margin-top:40px"></div>
-  <section class="info-section" aria-label="Experience">
-    <div class="label reveal">EXPERIENCE</div>
-    <div class="info-row reveal">
-      <div class="info-l">
-        <div class="info-co">Synaptic</div>
-        <div class="info-dates">2022 — Present</div>
+    <!-- EXPERIENCE + PHOTO -->
+    <section class="exp-block">
+      <div class="exp-col reveal">
+        <span class="section-label">Experience</span>
+
+        <div class="exp-item">
+          <div class="exp-item__row">
+            <div class="exp-item__left">
+              <img class="exp-item__logo" src="https://framerusercontent.com/images/mO32l7RY7WXObD3DRy8LZX3nvk.jpeg" alt="Synaptic logo" loading="lazy" />
+              <div class="exp-item__info">
+                <p class="exp-item__title">Staff Product Designer</p>
+                <p class="exp-item__company">Synaptic</p>
+              </div>
+            </div>
+            <span class="exp-item__date">OCT'21–NOW</span>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+
+        <div class="exp-item">
+          <div class="exp-item__row">
+            <div class="exp-item__left">
+              <img class="exp-item__logo" src="https://framerusercontent.com/images/DpWSKfIbLy8O380T8ZaoKHQ4k0.png" alt="Rizzle logo" loading="lazy" />
+              <div class="exp-item__info">
+                <p class="exp-item__title">Product Designer</p>
+                <p class="exp-item__company">Rizzle</p>
+              </div>
+            </div>
+            <span class="exp-item__date">FEB'21–SEP'21</span>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+
+        <div class="exp-item">
+          <div class="exp-item__row">
+            <div class="exp-item__left">
+              <img class="exp-item__logo" src="https://framerusercontent.com/images/qPjDfukJHVWKdER8S6csWDSu3A.png" alt="Infoedge logo" loading="lazy" />
+              <div class="exp-item__info">
+                <p class="exp-item__title">UI/UX Desinger</p>
+                <p class="exp-item__company">Infoedge-Naukri/Jeevansathi</p>
+              </div>
+            </div>
+            <span class="exp-item__date">JUN'19–FEB'21</span>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+
+        <div class="exp-item">
+          <div class="exp-item__row">
+            <div class="exp-item__left">
+              <img class="exp-item__logo" src="https://framerusercontent.com/images/HC9GvGEC7uqeh8WgdmstJcMlLO8.png" alt="Duet Design Studio logo" loading="lazy" />
+              <div class="exp-item__info">
+                <p class="exp-item__title">Visual Designer–Intership II</p>
+                <p class="exp-item__company">Duet Design Studio</p>
+              </div>
+            </div>
+            <span class="exp-item__date">JAN'19–APR'19</span>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+
+        <div class="exp-item">
+          <div class="exp-item__row">
+            <div class="exp-item__left">
+              <img class="exp-item__logo" src="https://framerusercontent.com/images/W3sl0EHjoWnpvNmDO2BsQ0Wft3M.png" alt="Phool.co logo" loading="lazy" />
+              <div class="exp-item__info">
+                <p class="exp-item__title">Visual Design–Intermship I</p>
+                <p class="exp-item__company">Phool.co</p>
+              </div>
+            </div>
+            <span class="exp-item__date">MAY'18–JUN'18</span>
+          </div>
+        </div>
+        <div class="exp-divider"></div>
+
+        <div class="exp-item">
+          <div class="exp-item__row">
+            <div class="exp-item__left">
+              <img class="exp-item__logo" src="https://framerusercontent.com/images/OK81osrKFWjVZvK2NVROTJPA4.png" alt="Haath ka Bana logo" loading="lazy" />
+              <div class="exp-item__info">
+                <p class="exp-item__title">Visual Desinger–Freelance</p>
+                <p class="exp-item__company">Haath ka Bana</p>
+              </div>
+            </div>
+            <span class="exp-item__date">MAY'17–APR'19</span>
+          </div>
+        </div>
       </div>
-      <span class="info-role">Staff Product Designer</span>
-    </div>
-    <div class="info-row reveal">
-      <div class="info-l">
-        <div class="info-co">Rizzle</div>
-        <div class="info-dates">2021 — 2022</div>
+
+      <div class="about-photo reveal">
+        <img src="https://framerusercontent.com/images/du549tSaZzoR26H1BKE2jh6rHU4.jpg" alt="Randheer Kumar portrait" loading="lazy" />
       </div>
-      <span class="info-role">Product Designer</span>
-    </div>
-    <div class="info-row reveal">
-      <div class="info-l">
-        <div class="info-co">InfoEdge</div>
-        <div class="info-dates">2018 — 2021</div>
+    </section>
+
+    <!-- EDUCATION / TOOLS / CONNECT -->
+    <section class="info-section reveal">
+      <div class="info-row">
+        <div class="info-row__label">Education</div>
+        <div class="info-row__values">
+          <p>B.DES</p>
+          <p>NIFT–NATIONAL INSTITUTE OF FASHION TECHNOLOGY</p>
+          <p>2015–2019</p>
+        </div>
       </div>
-      <span class="info-role">UI/UX Designer</span>
-    </div>
-  </section>
 
-  <!-- ─── Education ───────────────── -->
-  <div class="divider"></div>
-  <section class="info-section" aria-label="Education">
-    <div class="label reveal">EDUCATION</div>
-    <div class="info-row reveal">
-      <div class="info-l">
-        <div class="info-co">NIFT — National Institute of Fashion Technology</div>
-        <div class="info-dates">2014 — 2018</div>
+      <div class="info-row">
+        <div class="info-row__label">Tools</div>
+        <div class="info-row__values">
+          <p>FIGMA</p>
+          <p>FRAMER</p>
+          <p>ILLUSTRATOR</p>
+          <p>PHOTOSHOP</p>
+          <p>ADOBE XD</p>
+          <p>AFTER EFFECTS</p>
+        </div>
       </div>
-      <span class="info-role">B.Des</span>
-    </div>
-  </section>
 
-  <!-- ─── Tools ───────────────────── -->
-  <div class="divider"></div>
-  <section class="tools-section" aria-label="Tools">
-    <div class="label reveal">TOOLS</div>
-    <div class="tools-grid reveal">
-      <span class="tool-chip">Figma</span>
-      <span class="tool-chip">Framer</span>
-      <span class="tool-chip">Webflow</span>
-      <span class="tool-chip">Protopie</span>
-      <span class="tool-chip">After Effects</span>
-      <span class="tool-chip">Illustrator</span>
-      <span class="tool-chip">Photoshop</span>
-      <span class="tool-chip">Jira</span>
-      <span class="tool-chip">Notion</span>
-      <span class="tool-chip">Claude</span>
-      <span class="tool-chip">VS Code</span>
-    </div>
-  </section>
+      <div class="info-row">
+        <div class="info-row__label">Connect me</div>
+        <div class="info-row__values">
+          <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+          <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LIINKEDIN</a>
+          <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+          <a href="https://www.instagram.com/randheerrd/" target="_blank" rel="noopener">INSTAGRAM</a>
+        </div>
+      </div>
+    </section>
 
-  <!-- ─── Connect ──────────────────── -->
-  <div class="divider"></div>
-  <section class="connect-section" aria-label="Connect">
-    <div class="label reveal">CONNECT</div>
-    <a class="connect-link reveal" href="mailto:randheerkumar149@gmail.com">
-      <span class="connect-name">Email</span>
-      <span class="connect-arr">↗</span>
-    </a>
-    <a class="connect-link reveal" href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">
-      <span class="connect-name">LinkedIn</span>
-      <span class="connect-arr">↗</span>
-    </a>
-    <a class="connect-link reveal" href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">
-      <span class="connect-name">Dribbble</span>
-      <span class="connect-arr">↗</span>
-    </a>
-  </section>
+  </main>
 
-  <!-- ─── Footer ───────────────────── -->
-  <footer class="footer">
-    <span class="footer-copy">©2026 randheer kumar</span>
-    <nav class="footer-links" aria-label="Social links">
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer__copy">©2026 randheer kumar</p>
+    <nav class="footer__links" aria-label="Social links">
       <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
-      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LIINKEDIN</a>
+      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
       <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
     </nav>
   </footer>
 
-</main>
-
-<script>
-/* ─── Scroll reveal ───────────────────────────────────────────── */
-(function () {
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(function(el,i){ el.style.transitionDelay=(i%7*50)+'ms'; io.observe(el); });
-}());
-
-/* ─── Hamburger ──────────────────────────────────────────────── */
-(function () {
-  var burger = document.getElementById('js-burger');
-  var menu   = document.getElementById('js-menu');
-  if (!burger||!menu) return;
-  burger.addEventListener('click', function(){
-    var open = burger.classList.toggle('open');
-    menu.classList.toggle('open',open);
-    burger.setAttribute('aria-expanded',String(open));
-    menu.setAttribute('aria-hidden',String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-  menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      burger.classList.remove('open'); menu.classList.remove('open'); document.body.style.overflow='';
-    });
-  });
-}());
-</script>
+  <script>
+  (function(){
+    var burger=document.getElementById('js-burger');
+    var menu=document.getElementById('js-menu');
+    var closeBtn=document.getElementById('js-menu-close');
+    if(!burger||!menu)return;
+    function close(){burger.classList.remove('open');menu.classList.remove('open');burger.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+    burger.addEventListener('click',function(){var open=menu.classList.toggle('open');burger.classList.toggle('open',open);burger.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';});
+    if(closeBtn)closeBtn.addEventListener('click',close);
+    menu.addEventListener('click',function(e){if(e.target===menu)close();});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }());
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%6*50)+'ms';io.observe(el);});
+  }());
+  </script>
 </body>
 </html>
