@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Mobile App — Jeevansathi — Case Study by Randheer Kumar">
+  <title>Mobile App — Jeevansathi — Randheer Kumar</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./_shared.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="../">
+    <span class="nav-name">Randheer Kumar</span>
+    <span class="nav-sub">Product Designer</span>
+  </a>
+  <button class="nav-burger" id="js-burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="menu" id="js-menu" aria-hidden="true">
+  <a href="../">Home</a>
+  <a href="../about.html">About</a>
+  <a href="../playground.html">Playground</a>
+  <a href="mailto:randheerkumar149@gmail.com">Email</a>
+</div>
+
+<main class="page">
+
+  <header class="case-header reveal">
+    <h1 class="case-title">Mobile App — Jeevansathi</h1>
+    <div class="case-meta">
+      <div class="case-meta-item">
+        <div class="meta-label">Role</div>
+        <div class="meta-val">UI/UX Design</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="meta-label">Company</div>
+        <div class="meta-val">InfoEdge</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="meta-label">Year</div>
+        <div class="meta-val">2019 — 2021</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="section reveal">
+    <div class="section-label">OVERVIEW</div>
+    <div class="section-body">
+      <p>Jeevansathi is one of India's leading matrimonial apps. I was part of the mobile product design team at InfoEdge, working on the iOS and Android app experience for millions of active users seeking life partners.</p>
+      <p>My work spanned the match discovery flow, profile editing experience, messaging redesign, and the onboarding funnel — with a focus on reducing drop-off at critical conversion steps.</p>
+    </div>
+  </div>
+
+  <div class="section reveal">
+    <div class="section-label">HIGHLIGHTS</div>
+    <div class="section-body">
+      <p>Redesigned the mutual match flow to surface compatibility indicators earlier, reducing time-to-first-message by 18%. Revamped the profile completion nudge system with contextual prompts, improving profile completion rates by 22%.</p>
+    </div>
+  </div>
+
+  <a class="next-work reveal" href="./illustration-for-jeevansathi.html">
+    <div>
+      <div class="next-label">NEXT PROJECT</div>
+      <div class="next-title">Illustration — Jeevansathi →</div>
+    </div>
+  </a>
+
+  <footer class="footer">
+    <span class="footer-copy">©2026 randheer kumar</span>
+    <nav class="footer-links" aria-label="Social links">
+      <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LIINKEDIN</a>
+      <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+    </nav>
+  </footer>
+
+</main>
+
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
+(function(){var burger=document.getElementById('js-burger');var menu=document.getElementById('js-menu');if(!burger||!menu)return;burger.addEventListener('click',function(){var open=burger.classList.toggle('open');menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-hidden',String(!open));document.body.style.overflow=open?'hidden':'';});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){burger.classList.remove('open');menu.classList.remove('open');document.body.style.overflow='';});});}());
+</script>
+</body>
+</html>

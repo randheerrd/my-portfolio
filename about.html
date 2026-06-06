@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="About Randheer Kumar — Product Designer at Synaptic, Gurgaon.">
+  <title>About — Randheer Kumar</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    :root {
+      --bg:         #fff;
+      --primary:    #121212;
+      --secondary:  #a5a5a5;
+      --muted:      rgba(0,0,0,.5);
+      --border:     #f1f1f1;
+      --border-nav: #ebeaef;
+    }
+
+    body {
+      font-family: "Switzer", sans-serif;
+      font-feature-settings: 'blwf' on,'cv09' on,'cv03' on,'cv04' on,'cv11' on;
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── Nav ─────────────────── */
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; pointer-events: none; }
+    .nav-logo {
+      position: absolute; top: 24px; left: 32px;
+      display: flex; flex-direction: column; gap: 2px;
+      pointer-events: all;
+    }
+    .nav-name  { font-size: 14px; color: var(--primary); line-height: 1.2; }
+    .nav-sub   { font-size: 14px; color: var(--secondary); line-height: 1.2; }
+    .nav-burger {
+      position: absolute; top: 24px; right: 32px;
+      background: none; border: none; cursor: pointer;
+      padding: 4px; display: flex; flex-direction: column; gap: 5px;
+      pointer-events: all;
+    }
+    .nav-burger span { display: block; width: 22px; height: 1.5px; background: var(--primary); transition: transform .3s, opacity .3s; }
+    .nav-burger.open span:first-child { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:last-child  { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ─── Menu overlay ─────────── */
+    .menu {
+      position: fixed; inset: 0;
+      background: var(--bg); z-index: 99;
+      display: flex; flex-direction: column;
+      padding: 96px 32px 40px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+    }
+    .menu.open { opacity: 1; pointer-events: all; }
+    .menu a { font-size: 28px; color: var(--primary); padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .menu a:first-child { border-top: 1px solid var(--border); }
+
+    /* ─── Page ─────────────────── */
+    .page { padding: 0 32px 60px; }
+
+    /* ─── Profile header ────────── */
+    .about-header { padding-top: 164px; display: flex; gap: 40px; align-items: flex-start; }
+    .about-photo {
+      width: 96px; height: 96px; border-radius: 50%;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .about-intro { flex: 1; }
+    .about-name  { font-size: 20px; font-weight: 400; line-height: 1.2; }
+    .about-role  { font-size: 14px; color: var(--secondary); margin-top: 4px; }
+    .about-bio   {
+      font-size: 14px; color: var(--muted);
+      line-height: 1.5; margin-top: 16px;
+      max-width: 520px;
+    }
+
+    /* ─── Label ────────────────── */
+    .label {
+      font-size: 12px; font-weight: 400;
+      text-transform: uppercase;
+      color: var(--secondary); line-height: 1.2;
+    }
+
+    /* ─── Divider ──────────────── */
+    .divider { margin: 0 -32px; height: 1px; background: var(--border); }
+
+    /* ─── Info sections ─────────── */
+    .info-section { padding: 40px 0 24px; }
+    .info-section .label { padding-bottom: 8px; }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .info-row:first-of-type { border-top: 1px solid var(--border); }
+    .info-l { flex: 1; }
+    .info-co   { font-size: 14px; color: var(--primary); }
+    .info-dates { font-size: 12px; color: var(--secondary); margin-top: 2px; }
+    .info-role { font-size: 14px; color: var(--muted); text-align: right; max-width: 50%; }
+
+    /* ─── Tools ────────────────── */
+    .tools-section { padding: 40px 0 24px; }
+    .tools-section .label { padding-bottom: 8px; }
+    .tools-grid {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 8px;
+    }
+    .tool-chip {
+      font-size: 12px; color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 100px;
+    }
+
+    /* ─── Connect ──────────────── */
+    .connect-section { padding: 40px 0 24px; }
+    .connect-section .label { padding-bottom: 8px; }
+    .connect-link {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .connect-link:first-of-type { border-top: 1px solid var(--border); }
+    .connect-name { font-size: 14px; color: var(--primary); }
+    .connect-arr  { font-size: 14px; color: var(--secondary); }
+
+    /* ─── Footer ───────────────── */
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-top: 1px solid var(--border); margin-top: 24px;
+    }
+    .footer-copy  { font-size: 12px; text-transform: uppercase; color: var(--primary); }
+    .footer-links { display: flex; gap: 10px; }
+    .footer-links a { font-size: 12px; text-transform: uppercase; color: var(--secondary); transition: color .15s; }
+    .footer-links a:hover { color: var(--primary); }
+
+    /* ─── Scroll reveal ─────────── */
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 809px) {
+      .page { padding: 0 16px 60px; }
+      .nav-logo { left: 16px; }
+      .nav-burger { right: 16px; }
+      .about-header { padding-top: 100px; flex-direction: column; gap: 20px; }
+      .divider { margin: 0 -16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Nav ──────────────────────── -->
+<nav class="nav">
+  <a class="nav-logo" href="./">
+    <span class="nav-name">Randheer Kumar</span>
+    <span class="nav-sub">Product Designer</span>
+  </a>
+  <button class="nav-burger" id="js-burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="menu" id="js-menu" aria-hidden="true">
+  <a href="./">Home</a>
+  <a href="./about.html">About</a>
+  <a href="./playground.html">Playground</a>
+  <a href="mailto:randheerkumar149@gmail.com">Email</a>
+</div>
+
+<!-- ─── Page ─────────────────────── -->
+<main class="page">
+
+  <!-- Profile header -->
+  <header class="about-header reveal">
+    <div class="about-photo">
+      <img src="https://framerusercontent.com/images/mO32l7RY7WXObD3DRy8LZX3nvk.jpeg"
+           alt="Randheer Kumar" loading="eager">
+    </div>
+    <div class="about-intro">
+      <h1 class="about-name">Randheer Kumar</h1>
+      <p class="about-role">Staff Product Designer at Synaptic, Gurgaon</p>
+      <p class="about-bio">
+        I'm a product designer with over 6 years of experience crafting digital products that are both functional and visually compelling. My background in B.Des from NIFT gives me a strong foundation in visual language, which I apply to everything from design systems and micro-interactions to complex data-heavy enterprise interfaces.
+      </p>
+    </div>
+  </header>
+
+  <!-- ─── Experience ──────────────── -->
+  <div class="divider" style="margin-top:40px"></div>
+  <section class="info-section" aria-label="Experience">
+    <div class="label reveal">EXPERIENCE</div>
+    <div class="info-row reveal">
+      <div class="info-l">
+        <div class="info-co">Synaptic</div>
+        <div class="info-dates">2022 — Present</div>
+      </div>
+      <span class="info-role">Staff Product Designer</span>
+    </div>
+    <div class="info-row reveal">
+      <div class="info-l">
+        <div class="info-co">Rizzle</div>
+        <div class="info-dates">2021 — 2022</div>
+      </div>
+      <span class="info-role">Product Designer</span>
+    </div>
+    <div class="info-row reveal">
+      <div class="info-l">
+        <div class="info-co">InfoEdge</div>
+        <div class="info-dates">2018 — 2021</div>
+      </div>
+      <span class="info-role">UI/UX Designer</span>
+    </div>
+  </section>
+
+  <!-- ─── Education ───────────────── -->
+  <div class="divider"></div>
+  <section class="info-section" aria-label="Education">
+    <div class="label reveal">EDUCATION</div>
+    <div class="info-row reveal">
+      <div class="info-l">
+        <div class="info-co">NIFT — National Institute of Fashion Technology</div>
+        <div class="info-dates">2014 — 2018</div>
+      </div>
+      <span class="info-role">B.Des</span>
+    </div>
+  </section>
+
+  <!-- ─── Tools ───────────────────── -->
+  <div class="divider"></div>
+  <section class="tools-section" aria-label="Tools">
+    <div class="label reveal">TOOLS</div>
+    <div class="tools-grid reveal">
+      <span class="tool-chip">Figma</span>
+      <span class="tool-chip">Framer</span>
+      <span class="tool-chip">Webflow</span>
+      <span class="tool-chip">Protopie</span>
+      <span class="tool-chip">After Effects</span>
+      <span class="tool-chip">Illustrator</span>
+      <span class="tool-chip">Photoshop</span>
+      <span class="tool-chip">Jira</span>
+      <span class="tool-chip">Notion</span>
+      <span class="tool-chip">Claude</span>
+      <span class="tool-chip">VS Code</span>
+    </div>
+  </section>
+
+  <!-- ─── Connect ──────────────────── -->
+  <div class="divider"></div>
+  <section class="connect-section" aria-label="Connect">
+    <div class="label reveal">CONNECT</div>
+    <a class="connect-link reveal" href="mailto:randheerkumar149@gmail.com">
+      <span class="connect-name">Email</span>
+      <span class="connect-arr">↗</span>
+    </a>
+    <a class="connect-link reveal" href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">
+      <span class="connect-name">LinkedIn</span>
+      <span class="connect-arr">↗</span>
+    </a>
+    <a class="connect-link reveal" href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">
+      <span class="connect-name">Dribbble</span>
+      <span class="connect-arr">↗</span>
+    </a>
+  </section>
+
+  <!-- ─── Footer ───────────────────── -->
+  <footer class="footer">
+    <span class="footer-copy">©2026 randheer kumar</span>
+    <nav class="footer-links" aria-label="Social links">
+      <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LIINKEDIN</a>
+      <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+    </nav>
+  </footer>
+
+</main>
+
+<script>
+/* ─── Scroll reveal ───────────────────────────────────────────── */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el,i){ el.style.transitionDelay=(i%7*50)+'ms'; io.observe(el); });
+}());
+
+/* ─── Hamburger ──────────────────────────────────────────────── */
+(function () {
+  var burger = document.getElementById('js-burger');
+  var menu   = document.getElementById('js-menu');
+  if (!burger||!menu) return;
+  burger.addEventListener('click', function(){
+    var open = burger.classList.toggle('open');
+    menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-hidden',String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      burger.classList.remove('open'); menu.classList.remove('open'); document.body.style.overflow='';
+    });
+  });
+}());
+</script>
+</body>
+</html>
