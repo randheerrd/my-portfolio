@@ -206,12 +206,13 @@
     .info-section { padding: 0 0 32px; }
     .info-section .label { padding-bottom: 16px; }
 
-    /* Grid rows — 200px fixed left col, 1fr right col, border separators */
-    .info-row { padding: 20px 0; border-top: 1px solid var(--border); }
-    .info-row:first-child { padding-top: 0; border-top: none; }
-    .info-row-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
-    .info-co   { font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--primary); }
-    .info-role { font-size: 14px; font-weight: 400; line-height: 1.35; color: var(--muted); }
+    /* No borders — rows are plain text with vertical spacing */
+    .info-row {
+      display: flex; align-items: baseline; gap: 40px;
+    }
+    .info-row + .info-row { margin-top: 16px; }
+    .info-co   { font-size: 14px; line-height: 1.4; color: var(--primary); }
+    .info-role { font-size: 14px; line-height: 1.4; color: var(--muted); }
 
     /* ─── Projects ─────────────── */
     .projects { padding: 60px 0 32px; }
@@ -290,7 +291,6 @@
       .divider { margin: 0 -16px; }
 
       .info-section { padding: 40px 0 32px; }
-      .info-row-grid { grid-template-columns: 1fr; gap: 4px; }
       .projects { padding: 40px 0 32px; }
       .proj-card { flex-direction: column; }
       .proj-thumb { width: 100%; height: 120px; }
@@ -425,22 +425,16 @@
   <section class="info-section" aria-label="Experience">
     <div class="label reveal">EXPERIENCE</div>
     <div class="info-row reveal">
-      <div class="info-row-grid">
-        <span class="info-co">Synaptic</span>
-        <span class="info-role">Staff Product Designer</span>
-      </div>
+      <span class="info-co">Synaptic</span>
+      <span class="info-role">Staff Product Designer</span>
     </div>
     <div class="info-row reveal">
-      <div class="info-row-grid">
-        <span class="info-co">Rizzle</span>
-        <span class="info-role">Product Designer</span>
-      </div>
+      <span class="info-co">Rizzle</span>
+      <span class="info-role">Product Designer</span>
     </div>
     <div class="info-row reveal">
-      <div class="info-row-grid">
-        <span class="info-co">InfoEdge</span>
-        <span class="info-role">UI/UX Designer</span>
-      </div>
+      <span class="info-co">InfoEdge</span>
+      <span class="info-role">UI/UX Designer</span>
     </div>
   </section>
 
@@ -448,10 +442,8 @@
   <section class="info-section" aria-label="Education">
     <div class="label reveal">EDUCATION</div>
     <div class="info-row reveal">
-      <div class="info-row-grid">
-        <span class="info-co">B.Des</span>
-        <span class="info-role">NIFT-National Institute of Fashion Technology</span>
-      </div>
+      <span class="info-co">B.Des</span>
+      <span class="info-role">NIFT-National Institute of Fashion Technology</span>
     </div>
   </section>
 
