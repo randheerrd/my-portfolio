@@ -13,8 +13,8 @@
 
     :root {
       --primary:  #050505;
-      --muted:    rgba(5,5,5,0.45);
-      --border:   #f1f1f1;
+      --muted:    rgba(5,5,5,0.4);
+      --border:   #ebebeb;
     }
 
     body {
@@ -25,7 +25,7 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* ── Nav ───────────────────────────────────────────── */
+    /* ── Nav ──────────────────────────────────── */
     .site-nav {
       position: fixed; top: 0; left: 0; right: 0;
       background: #fff;
@@ -37,7 +37,7 @@
     .nav-logo__name { font-size: 14px; font-weight: 500; color: var(--primary); line-height: 1.2; }
     .nav-logo__role { font-size: 12px; color: var(--muted); line-height: 1.2; }
 
-    /* ── Hamburger ─────────────────────────────────────── */
+    /* ── Hamburger ────────────────────────────── */
     .menu-trigger { width: 54px; height: 54px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; position: relative; flex-shrink: 0; }
     .burger-icon { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 5px; width: 22px; height: 22px; transition: opacity .25s ease; }
     .burger-icon span { display: block; height: 1.5px; background: var(--primary); }
@@ -50,7 +50,7 @@
     body.menu-open .burger-icon { opacity: 0; pointer-events: none; }
     body.menu-open .close-icon  { opacity: 1; pointer-events: auto; }
 
-    /* ── Menu panel ────────────────────────────────────── */
+    /* ── Menu panel ───────────────────────────── */
     .menu-panel { position: fixed; top: 24px; right: 32px; width: 240px; background: #fff; border: 1px solid var(--border); padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .3s cubic-bezier(.4,0,.2,1); z-index: 999; pointer-events: none; }
     body.menu-open .menu-panel { transform: translateX(0); opacity: 1; pointer-events: auto; }
     .menu-links-row { display: flex; flex-direction: row; align-items: flex-start; gap: 50px; width: 100%; }
@@ -68,87 +68,84 @@
     .menu-cta { display: flex; align-items: center; justify-content: center; width: 100%; height: 39px; background: var(--primary); color: #fff; font-size: 16px; font-weight: 400; border: none; cursor: pointer; text-align: center; transition: opacity .2s; text-decoration: none; flex-shrink: 0; }
     .menu-cta:hover { opacity: .8; }
 
-    /* ── Page wrapper ──────────────────────────────────── */
+    /* ── Page ─────────────────────────────────── */
     .main { padding-top: 72px; }
 
-    /* ── Header ────────────────────────────────────────── */
-    .pg-head { padding: 32px 32px 20px; }
-    .label { font-size: 12px; text-transform: uppercase; color: var(--muted); line-height: 1.2; letter-spacing: 0.02em; }
+    .pg-head { padding: 24px 32px 16px; }
+    .label { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
 
-    /* ── Grid ──────────────────────────────────────────── */
+    /* ── Masonry grid ─────────────────────────── */
     .pg-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
+      column-count: 3;
+      column-gap: 1px;
+      background: var(--border);
       border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);
     }
 
     .pg-item {
+      break-inside: avoid;
+      display: block;
+      width: 100%;
+      background: #fff;
+      margin-bottom: 1px;
       cursor: pointer;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
 
     .pg-item__img {
       width: 100%;
-      aspect-ratio: 1;
-      background: #050505;
+      background: #060606;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
+      line-height: 0;
     }
     .pg-item__img img {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
+      height: auto;
       display: block;
       transition: transform .45s cubic-bezier(.4,0,.2,1);
     }
-    .pg-item:hover .pg-item__img img { transform: scale(1.05); }
+    .pg-item:hover .pg-item__img img { transform: scale(1.04); }
 
     .pg-item__name {
-      padding: 12px 14px;
-      font-size: 12px;
+      padding: 10px 14px 11px;
+      font-size: 11px;
       font-weight: 400;
-      color: var(--primary);
+      color: var(--muted);
       line-height: 1.3;
       background: #fff;
     }
 
-    /* ── Footer ────────────────────────────────────────── */
+    /* ── Footer ───────────────────────────────── */
     .footer { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; border-top: 1px solid var(--border); }
-    .footer-copy  { font-size: 12px; text-transform: uppercase; color: var(--primary); }
-    .footer-links { display: flex; gap: 10px; }
-    .footer-links a { font-size: 12px; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+    .footer-copy  { font-size: 11px; text-transform: uppercase; color: var(--primary); }
+    .footer-links { display: flex; gap: 12px; }
+    .footer-links a { font-size: 11px; text-transform: uppercase; color: var(--muted); transition: color .15s; }
     .footer-links a:hover { color: var(--primary); }
 
-    /* ── Lightbox ──────────────────────────────────────── */
-    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    /* ── Lightbox ─────────────────────────────── */
+    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
     .lightbox.open { opacity: 1; pointer-events: all; }
     .lightbox img { max-width: 88vw; max-height: 88vh; display: block; object-fit: contain; }
     .lightbox-close { position: absolute; top: 20px; right: 24px; background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; line-height: 1; }
 
-    /* ── Responsive ────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .pg-grid { grid-template-columns: repeat(2, 1fr); }
+    /* ── Responsive ───────────────────────────── */
+    @media (max-width: 900px) {
+      .pg-grid { column-count: 2; }
     }
     @media (max-width: 809px) {
       .site-nav { padding: 20px 16px; }
       .menu-panel { right: 16px; width: calc(100vw - 32px); max-width: 240px; }
-      .pg-head { padding: 24px 16px 16px; }
+      .pg-head { padding: 20px 16px 12px; }
       .footer { padding: 20px 16px; }
     }
     @media (max-width: 480px) {
-      .pg-grid { grid-template-columns: repeat(2, 1fr); }
+      .pg-grid { column-count: 1; }
     }
   </style>
 </head>
 <body>
 
-<!-- Nav -->
 <nav class="site-nav">
   <a href="./" class="nav-logo">
     <span class="nav-logo__name">Randheer Kumar</span>
@@ -176,7 +173,6 @@
   <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
 </nav>
 
-<!-- Lightbox -->
 <div class="lightbox" id="js-lightbox">
   <button class="lightbox-close" id="js-lb-close">×</button>
   <img id="js-lb-img" src="" alt="">
@@ -190,133 +186,133 @@
   <div class="pg-grid" id="js-grid">
 
     <div class="pg-item" data-src="media/WqiU3VuGbc1xAM2Ca2lg17zh9eg.png" data-name="Dark Cards with Blue Gradient">
-      <div class="pg-item__img"><img src="media/WqiU3VuGbc1xAM2Ca2lg17zh9eg.png" alt="Dark Cards with Blue Gradient" loading="lazy"></div>
+      <div class="pg-item__img"><img src="media/WqiU3VuGbc1xAM2Ca2lg17zh9eg.png" alt="" loading="lazy"></div>
       <div class="pg-item__name">Dark Cards with Blue Gradient</div>
     </div>
 
-    <div class="pg-item" data-src="media/j72vRiq8hkPc3QF8Dx3L8GFjjmc.png" data-name="Between Scenes">
-      <div class="pg-item__img"><img src="media/j72vRiq8hkPc3QF8Dx3L8GFjjmc.png" alt="Between Scenes" loading="lazy"></div>
-      <div class="pg-item__name">Between Scenes</div>
+    <div class="pg-item" data-src="media/kOTCS2U17TD9dewybEJVCbCtxV4.png" data-name="Magenta Cards with White Elements">
+      <div class="pg-item__img"><img src="media/kOTCS2U17TD9dewybEJVCbCtxV4.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Magenta Cards with White Elements</div>
     </div>
 
-    <div class="pg-item" data-src="media/pVxr5um1JgrzAszvAVUF09Av4c.png" data-name="Mood Heat">
-      <div class="pg-item__img"><img src="media/pVxr5um1JgrzAszvAVUF09Av4c.png" alt="Mood Heat" loading="lazy"></div>
-      <div class="pg-item__name">Mood Heat</div>
-    </div>
-
-    <div class="pg-item" data-src="media/NdyioJXwFuYBjx2YOE7lY8EDdxQ.png" data-name="Climbing Up">
-      <div class="pg-item__img"><img src="media/NdyioJXwFuYBjx2YOE7lY8EDdxQ.png" alt="Climbing Up" loading="lazy"></div>
-      <div class="pg-item__name">Climbing Up</div>
-    </div>
-
-    <div class="pg-item" data-src="media/FidYjXO6GbQ22W7ecVM5xaGrf4.png" data-name="Late Night Session">
-      <div class="pg-item__img"><img src="media/FidYjXO6GbQ22W7ecVM5xaGrf4.png" alt="Late Night Session" loading="lazy"></div>
-      <div class="pg-item__name">Late Night Session</div>
+    <div class="pg-item" data-src="media/EyNOCbZHtbAnO15PaGsV4Ur8cpM.png" data-name="Neon Bloom">
+      <div class="pg-item__img"><img src="media/EyNOCbZHtbAnO15PaGsV4Ur8cpM.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Neon Bloom</div>
     </div>
 
     <div class="pg-item" data-src="media/GiELreT77yAgnIrKkQPqUcXuOuI.png" data-name="Error State">
-      <div class="pg-item__img"><img src="media/GiELreT77yAgnIrKkQPqUcXuOuI.png" alt="Error State" loading="lazy"></div>
+      <div class="pg-item__img"><img src="media/GiELreT77yAgnIrKkQPqUcXuOuI.png" alt="" loading="lazy"></div>
       <div class="pg-item__name">Error State</div>
     </div>
 
-    <div class="pg-item" data-src="media/GuLUwB724yQ8V4ID4YDJ1AqpOYI.png" data-name="Gated Dashboard">
-      <div class="pg-item__img"><img src="media/GuLUwB724yQ8V4ID4YDJ1AqpOYI.png" alt="Gated Dashboard" loading="lazy"></div>
-      <div class="pg-item__name">Gated Dashboard</div>
+    <div class="pg-item" data-src="media/j72vRiq8hkPc3QF8Dx3L8GFjjmc.png" data-name="Between Scenes">
+      <div class="pg-item__img"><img src="media/j72vRiq8hkPc3QF8Dx3L8GFjjmc.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Between Scenes</div>
     </div>
 
-    <div class="pg-item" data-src="media/GyCvmqGVsYydWJnM43vQYyu0aXA.png" data-name="Vault">
-      <div class="pg-item__img"><img src="media/GyCvmqGVsYydWJnM43vQYyu0aXA.png" alt="Vault" loading="lazy"></div>
-      <div class="pg-item__name">Vault</div>
+    <div class="pg-item" data-src="media/NdyioJXwFuYBjx2YOE7lY8EDdxQ.png" data-name="Neon Stuff">
+      <div class="pg-item__img"><img src="media/NdyioJXwFuYBjx2YOE7lY8EDdxQ.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Neon Stuff</div>
     </div>
 
-    <div class="pg-item" data-src="media/kOTCS2U17TD9dewybEJVCbCtxV4.png" data-name="Login Gate">
-      <div class="pg-item__img"><img src="media/kOTCS2U17TD9dewybEJVCbCtxV4.png" alt="Login Gate" loading="lazy"></div>
-      <div class="pg-item__name">Login Gate</div>
+    <div class="pg-item" data-src="media/pVxr5um1JgrzAszvAVUF09Av4c.png" data-name="Mood Heat">
+      <div class="pg-item__img"><img src="media/pVxr5um1JgrzAszvAVUF09Av4c.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Mood Heat</div>
     </div>
 
-    <div class="pg-item" data-src="media/YaH2iVkc041GpzLCiH4QcxNxdQ.png" data-name="Access Control">
-      <div class="pg-item__img"><img src="media/YaH2iVkc041GpzLCiH4QcxNxdQ.png" alt="Access Control" loading="lazy"></div>
-      <div class="pg-item__name">Access Control</div>
+    <div class="pg-item" data-src="media/SgcNSK57d3oDDYLOB5K2OjjD3Y.png" data-name="Cut Script">
+      <div class="pg-item__img"><img src="media/SgcNSK57d3oDDYLOB5K2OjjD3Y.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Cut Script</div>
     </div>
 
-    <div class="pg-item" data-src="media/EyNOCbZHtbAnO15PaGsV4Ur8cpM.png" data-name="Alert Card">
-      <div class="pg-item__img"><img src="media/EyNOCbZHtbAnO15PaGsV4Ur8cpM.png" alt="Alert Card" loading="lazy"></div>
-      <div class="pg-item__name">Alert Card</div>
+    <div class="pg-item" data-src="media/GyCvmqGVsYydWJnM43vQYyu0aXA.png" data-name="Chromatic Prism">
+      <div class="pg-item__img"><img src="media/GyCvmqGVsYydWJnM43vQYyu0aXA.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Chromatic Prism</div>
     </div>
 
-    <div class="pg-item" data-src="media/GEFw6Pd9mRJOu42TNrWhsxJWxw.png" data-name="Notify">
-      <div class="pg-item__img"><img src="media/GEFw6Pd9mRJOu42TNrWhsxJWxw.png" alt="Notify" loading="lazy"></div>
-      <div class="pg-item__name">Notify</div>
+    <div class="pg-item" data-src="media/f9oKK67xt8cGR4TVLTbQDNjgZug.png" data-name="Cursor Gesture">
+      <div class="pg-item__img"><img src="media/f9oKK67xt8cGR4TVLTbQDNjgZug.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Cursor Gesture</div>
     </div>
 
-    <div class="pg-item" data-src="media/B2LGh82rMhZSc9f4JoW0lQroGJA.png" data-name="Due Date">
-      <div class="pg-item__img"><img src="media/B2LGh82rMhZSc9f4JoW0lQroGJA.png" alt="Due Date" loading="lazy"></div>
-      <div class="pg-item__name">Due Date</div>
+    <div class="pg-item" data-src="media/9AcsYHZhVJV8KvW2TXXisd7mfVc.png" data-name="Data Bloom">
+      <div class="pg-item__img"><img src="media/9AcsYHZhVJV8KvW2TXXisd7mfVc.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Data Bloom</div>
     </div>
 
-    <div class="pg-item" data-src="media/F7mpkAvJ50MOrjuTqbkmWww69w.png" data-name="Double Take">
-      <div class="pg-item__img"><img src="media/F7mpkAvJ50MOrjuTqbkmWww69w.png" alt="Double Take" loading="lazy"></div>
-      <div class="pg-item__name">Double Take</div>
+    <div class="pg-item" data-src="media/FidYjXO6GbQ22W7ecVM5xaGrf4.png" data-name="Async Harmony">
+      <div class="pg-item__img"><img src="media/FidYjXO6GbQ22W7ecVM5xaGrf4.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Async Harmony</div>
     </div>
 
-    <div class="pg-item" data-src="media/gP2isDxGsWe2eqbdTYSO842kPec.png" data-name="Time Check">
-      <div class="pg-item__img"><img src="media/gP2isDxGsWe2eqbdTYSO842kPec.png" alt="Time Check" loading="lazy"></div>
-      <div class="pg-item__name">Time Check</div>
+    <div class="pg-item" data-src="media/D2cfhTocyh7HiOjGdmohXF7879k.png" data-name="Brutal Core">
+      <div class="pg-item__img"><img src="media/D2cfhTocyh7HiOjGdmohXF7879k.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Brutal Core</div>
     </div>
 
-    <div class="pg-item" data-src="media/6PItVsEOg8Z4UjWtNG6nMj5nU.png" data-name="Document Search">
-      <div class="pg-item__img"><img src="media/6PItVsEOg8Z4UjWtNG6nMj5nU.png" alt="Document Search" loading="lazy"></div>
-      <div class="pg-item__name">Document Search</div>
+    <div class="pg-item" data-src="media/GuLUwB724yQ8V4ID4YDJ1AqpOYI.png" data-name="Digital Notes">
+      <div class="pg-item__img"><img src="media/GuLUwB724yQ8V4ID4YDJ1AqpOYI.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Digital Notes</div>
     </div>
 
-    <div class="pg-item" data-src="media/7qzUHQRdmTWmts7KPUvM8m0Je10.png" data-name="Structured Fields">
-      <div class="pg-item__img"><img src="media/7qzUHQRdmTWmts7KPUvM8m0Je10.png" alt="Structured Fields" loading="lazy"></div>
-      <div class="pg-item__name">Structured Fields</div>
+    <div class="pg-item" data-src="media/L4Xmpp7B03vRIEYW0xFMDgL4Z8.png" data-name="Rapid Login">
+      <div class="pg-item__img"><img src="media/L4Xmpp7B03vRIEYW0xFMDgL4Z8.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Rapid Login</div>
     </div>
 
-    <div class="pg-item" data-src="media/f9oKK67xt8cGR4TVLTbQDNjgZug.png" data-name="Explore Grid">
-      <div class="pg-item__img"><img src="media/f9oKK67xt8cGR4TVLTbQDNjgZug.png" alt="Explore Grid" loading="lazy"></div>
-      <div class="pg-item__name">Explore Grid</div>
+    <div class="pg-item" data-src="media/lqmAUMH6bDLSYC52sNsTMJMuQ.png" data-name="Old Collapse">
+      <div class="pg-item__img"><img src="media/lqmAUMH6bDLSYC52sNsTMJMuQ.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Old Collapse</div>
     </div>
 
-    <div class="pg-item" data-src="media/9AcsYHZhVJV8KvW2TXXisd7mfVc.png" data-name="Series C">
-      <div class="pg-item__img"><img src="media/9AcsYHZhVJV8KvW2TXXisd7mfVc.png" alt="Series C" loading="lazy"></div>
-      <div class="pg-item__name">Series C</div>
+    <div class="pg-item" data-src="media/GEFw6Pd9mRJOu42TNrWhsxJWxw.png" data-name="Going Quiet">
+      <div class="pg-item__img"><img src="media/GEFw6Pd9mRJOu42TNrWhsxJWxw.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Going Quiet</div>
     </div>
 
-    <div class="pg-item" data-src="media/D2cfhTocyh7HiOjGdmohXF7879k.png" data-name="Review Queue">
-      <div class="pg-item__img"><img src="media/D2cfhTocyh7HiOjGdmohXF7879k.png" alt="Review Queue" loading="lazy"></div>
-      <div class="pg-item__name">Review Queue</div>
+    <div class="pg-item" data-src="media/YaH2iVkc041GpzLCiH4QcxNxdQ.png" data-name="Unwished Feeling">
+      <div class="pg-item__img"><img src="media/YaH2iVkc041GpzLCiH4QcxNxdQ.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Unwished Feeling</div>
     </div>
 
-    <div class="pg-item" data-src="media/SgcNSK57d3oDDYLOB5K2OjjD3Y.png" data-name="Studio Setup">
-      <div class="pg-item__img"><img src="media/SgcNSK57d3oDDYLOB5K2OjjD3Y.png" alt="Studio Setup" loading="lazy"></div>
-      <div class="pg-item__name">Studio Setup</div>
+    <div class="pg-item" data-src="media/PcW0LyvMDsbYBAXMv8ldlbRbos.png" data-name="Studio Art">
+      <div class="pg-item__img"><img src="media/PcW0LyvMDsbYBAXMv8ldlbRbos.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Studio Art</div>
     </div>
 
-    <div class="pg-item" data-src="media/gyG1hVfJ3s7rqqdsCHp3vVpXk1w.png" data-name="Plugged In">
-      <div class="pg-item__img"><img src="media/gyG1hVfJ3s7rqqdsCHp3vVpXk1w.png" alt="Plugged In" loading="lazy"></div>
-      <div class="pg-item__name">Plugged In</div>
+    <div class="pg-item" data-src="media/lOWIJxwHKrftoB0p2zNHQtHS4.png" data-name="Echo Type">
+      <div class="pg-item__img"><img src="media/lOWIJxwHKrftoB0p2zNHQtHS4.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Echo Type</div>
     </div>
 
-    <div class="pg-item" data-src="media/lOWIJxwHKrftoB0p2zNHQtHS4.png" data-name="Magic">
-      <div class="pg-item__img"><img src="media/lOWIJxwHKrftoB0p2zNHQtHS4.png" alt="Magic" loading="lazy"></div>
-      <div class="pg-item__name">Magic</div>
+    <div class="pg-item" data-src="media/gP2isDxGsWe2eqbdTYSO842kPec.png" data-name="Time Dilation">
+      <div class="pg-item__img"><img src="media/gP2isDxGsWe2eqbdTYSO842kPec.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Time Dilation</div>
     </div>
 
-    <div class="pg-item" data-src="media/L4Xmpp7B03vRIEYW0xFMDgL4Z8.png" data-name="Toolkit">
-      <div class="pg-item__img"><img src="media/L4Xmpp7B03vRIEYW0xFMDgL4Z8.png" alt="Toolkit" loading="lazy"></div>
-      <div class="pg-item__name">Toolkit</div>
+    <div class="pg-item" data-src="media/gyG1hVfJ3s7rqqdsCHp3vVpXk1w.png" data-name="Missing Stillness">
+      <div class="pg-item__img"><img src="media/gyG1hVfJ3s7rqqdsCHp3vVpXk1w.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Missing Stillness</div>
     </div>
 
-    <div class="pg-item" data-src="media/PcW0LyvMDsbYBAXMv8ldlbRbos.png" data-name="App Launch">
-      <div class="pg-item__img"><img src="media/PcW0LyvMDsbYBAXMv8ldlbRbos.png" alt="App Launch" loading="lazy"></div>
-      <div class="pg-item__name">App Launch</div>
+    <div class="pg-item" data-src="media/6PItVsEOg8Z4UjWtNG6nMj5nU.png" data-name="Ghost in the Grid">
+      <div class="pg-item__img"><img src="media/6PItVsEOg8Z4UjWtNG6nMj5nU.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Ghost in the Grid</div>
     </div>
 
-    <div class="pg-item" data-src="media/lqmAUMH6bDLSYC52sNsTMJMuQ.png" data-name="Out of Box">
-      <div class="pg-item__img"><img src="media/lqmAUMH6bDLSYC52sNsTMJMuQ.png" alt="Out of Box" loading="lazy"></div>
-      <div class="pg-item__name">Out of Box</div>
+    <div class="pg-item" data-src="media/B2LGh82rMhZSc9f4JoW0lQroGJA.png" data-name="Rendered Soft">
+      <div class="pg-item__img"><img src="media/B2LGh82rMhZSc9f4JoW0lQroGJA.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Rendered Soft</div>
+    </div>
+
+    <div class="pg-item" data-src="media/F7mpkAvJ50MOrjuTqbkmWww69w.png" data-name="Time Station">
+      <div class="pg-item__img"><img src="media/F7mpkAvJ50MOrjuTqbkmWww69w.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Time Station</div>
+    </div>
+
+    <div class="pg-item" data-src="media/7qzUHQRdmTWmts7KPUvM8m0Je10.png" data-name="Amnesia Flicker">
+      <div class="pg-item__img"><img src="media/7qzUHQRdmTWmts7KPUvM8m0Je10.png" alt="" loading="lazy"></div>
+      <div class="pg-item__name">Amnesia Flicker</div>
     </div>
 
   </div>
