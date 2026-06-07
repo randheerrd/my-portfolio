@@ -8,6 +8,57 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
+  <style>
+    .page { margin: 0; max-width: 960px; }
+
+    /* ── Hero ── */
+    .doc-hero  { padding: 164px 0 48px; }
+    .doc-title { font-size: 48px; font-weight: 500; color: var(--color-text-primary); line-height: 1.1; letter-spacing: -0.02em; max-width: 680px; }
+    .doc-sub   { font-size: 14px; font-weight: 400; color: var(--color-text-primary); line-height: 1.35; margin-top: 20px; max-width: 560px; }
+    .doc-sub2  { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-top: 6px; max-width: 480px; font-style: italic; }
+
+    /* ── Meta grid ── */
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px; padding: 36px 0 48px;
+      border-top: 1px solid var(--color-border);
+    }
+    .meta-lbl { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 8px; }
+    .meta-val { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+
+    /* ── Section blocks ── */
+    .sblk      { padding: 56px 0 0; }
+    .sblk-head { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 20px; }
+    .sblk-body { font-size: 14px; font-weight: 400; color: var(--color-text-primary); line-height: 1.35; max-width: 680px; }
+    .sblk-body p + p { margin-top: 16px; }
+    .sblk-body strong { font-weight: 500; }
+
+    /* ── Numbered list ── */
+    .num-list { display: flex; flex-direction: column; gap: 28px; margin-top: 28px; max-width: 680px; }
+    .num-item  { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
+    .num-n     { font-size: 11px; color: var(--color-text-secondary); padding-top: 3px; line-height: 1; }
+    .num-body h4 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; line-height: 1.4; }
+    .num-body p  { font-size: 14px; font-weight: 400; color: var(--color-text-primary); line-height: 1.35; margin: 0; }
+
+    /* ── Quote ── */
+    .quote-blk   { padding: 56px 0; }
+    .quote-blk p { font-size: 22px; font-style: italic; color: var(--color-text-primary); line-height: 1.55; max-width: 680px; }
+
+    /* ── Image blocks ── */
+    .img-blk       { margin-top: 48px; }
+    .img-blk img   { width: 100%; display: block; }
+    .img-blk--dark { margin-top: 48px; background: #0a0a0a; overflow: hidden; }
+    .img-blk--dark img { width: 100%; display: block; }
+
+    /* ── Mobile ── */
+    @media (max-width: 809px) {
+      .doc-hero  { padding-top: 100px; }
+      .doc-title { font-size: 32px; }
+      .meta-grid { grid-template-columns: 1fr 1fr; gap: 20px; padding: 28px 0 36px; }
+      .quote-blk p { font-size: 18px; }
+      .sblk { padding-top: 40px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -17,10 +68,7 @@
     <span class="nav-logo__role">Product Designer</span>
   </a>
   <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
-    <div class="burger-icon">
-      <span></span>
-      <span></span>
-    </div>
+    <div class="burger-icon"><span></span><span></span></div>
     <div class="close-icon"></div>
   </button>
 </nav>
@@ -43,50 +91,224 @@
 
 <main class="page">
 
-  <header class="case-header reveal">
-    <h1 class="case-title">Chat-AI</h1>
-    <div class="case-meta">
-      <div class="case-meta-item">
-        <div class="meta-label">Role</div>
-        <div class="meta-val">UI/UX Design</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">Company</div>
-        <div class="meta-val">Synaptic</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">Year</div>
-        <div class="meta-val">2024</div>
-      </div>
-    </div>
+  <!-- ── Hero ── -->
+  <header class="doc-hero reveal">
+    <h1 class="doc-title">Chat-AI for PortfolioIQ</h1>
+    <p class="doc-sub">Designing a conversational intelligence layer that lets analysts and partners query their entire portfolio in plain English — no exports, no dashboards, no waiting.</p>
+    <p class="doc-sub2">A story of turning manual, Excel-heavy workflows into instant, data-grounded conversations.</p>
   </header>
 
-  <div class="section reveal">
-    <div class="section-label">OVERVIEW</div>
-    <div class="section-body">
-      <p>Chat-AI is a conversational interface built on top of Synaptic's data platform, allowing analysts to ask natural-language questions about private market companies and receive sourced, structured answers — similar to how a well-briefed research analyst would respond.</p>
-      <p>I designed the entire chat product: the message thread design, the source-citation UX, streaming response states, suggested prompts, conversation history, and the feedback loop for improving answer quality.</p>
+  <!-- ── Meta ── -->
+  <div class="meta-grid reveal">
+    <div>
+      <div class="meta-lbl">Client</div>
+      <div class="meta-val">PortfolioIQ</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Year</div>
+      <div class="meta-val">2024</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Role</div>
+      <div class="meta-val">Sr. Product Designer</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Type</div>
+      <div class="meta-val">Feature Design</div>
     </div>
   </div>
 
-  <div class="section reveal">
-    <div class="section-label">PROBLEM</div>
-    <div class="section-body">
-      <p>Analysts couldn't quickly surface company intelligence without running multi-step searches across the platform. Generic chat UIs lacked domain-specific trust signals — users needed to verify claims instantly against source documents.</p>
+  <!-- ── Introduction ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Introduction</h2>
+    <div class="sblk-body">
+      <p>PortfolioIQ is an investment intelligence platform used by analysts and partners to track and act on portfolio company data. The platform already had strong company profiles and a data collection pipeline — but extracting insight from that data still required manual work.</p>
+      <p>Analysts who wanted to answer a simple question — "Which of our companies grew ARR fastest last quarter?" — had to export to Excel, build pivot tables, and format charts before sharing a single number. Partners had no self-service path at all.</p>
+      <p><strong>Chat-AI is the conversational layer we built on top of that data. Ask a question in plain English. Get a structured, data-grounded answer — with charts, breakdowns, and follow-up capability — in seconds.</strong></p>
     </div>
   </div>
 
-  <div class="section reveal">
-    <div class="section-label">SOLUTION</div>
-    <div class="section-body">
-      <p>An inline citation system where every AI-generated claim links directly to the underlying source document. Combined with a confidence indicator and a human-editable answer layer, the product became a research accelerator rather than a black-box oracle.</p>
+  <!-- Main screenshot -->
+  <div class="img-blk--dark reveal">
+    <img src="../media/chat Ai/9wqtZ11GcslOJkjET7dqLVCOH0.png" alt="Chat-AI main interface">
+  </div>
+
+  <!-- ── Problem ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Problem</h2>
+    <div class="sblk-body">
+      <p>The data existed in PortfolioIQ. The problem was access. Getting answers required knowing where to look, how the schema was structured, and how to build a query — skills analysts had, but not partners, and not in the middle of a meeting.</p>
+      <p>The problem had three distinct layers, each pointing at a different kind of failure in the existing experience.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">1</div>
+        <div class="num-body">
+          <h4>Analysts were stuck in export loops</h4>
+          <p>Every data question meant leaving PortfolioIQ, opening Excel, and rebuilding context from scratch. By the time an analyst had an answer, the meeting had moved on. The cycle was slow enough that many questions simply went unasked.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">2</div>
+        <div class="num-body">
+          <h4>Partners had no self-service path</h4>
+          <p>Every insight request from a partner or LP required an analyst to generate a custom report. This created bottlenecks around reporting cycles and made partners dependent on analyst availability rather than the platform itself.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">3</div>
+        <div class="num-body">
+          <h4>Data-driven decisions weren't happening in real time</h4>
+          <p>Without a fast way to query the portfolio, analysts defaulted to intuition or recalled numbers in meetings. The data infrastructure existed, but it wasn't accessible at the speed decisions were made.</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <a class="next-work reveal" href="./mobile-app-jeevansathi.html">
+  <!-- Second screenshot -->
+  <div class="img-blk reveal">
+    <img src="../media/chat Ai/Cf98qdQuGg0fwmx7xBNnjzFA.png" alt="Chat-AI conversation view">
+  </div>
+
+  <!-- ── Quote ── -->
+  <div class="quote-blk reveal">
+    <p>"The data was all there. The bottleneck was the interface between the data and the decision."</p>
+  </div>
+
+  <!-- ── Research ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Research &amp; Context</h2>
+    <div class="sblk-body">
+      <p>I ran structured sessions with three analysts and two partners, focusing specifically on moments where they needed data but couldn't get it fast enough. I wasn't looking for feature requests — I was mapping the gap between the question and the answer.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Most questions were asked too late or not at all</h4>
+          <p>Analysts said they often thought of a data question mid-meeting but didn't ask it because they knew the lookup would take 10–15 minutes. The friction wasn't in the answer — it was in the cost of asking.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Trust in AI output required source visibility</h4>
+          <p>Both analysts and partners were skeptical of AI-generated numbers without seeing where they came from. A response that showed "ARR grew 14.6%" was not trusted on its own — but the same number with a company-by-company breakdown was accepted immediately.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Follow-up questions were as important as first questions</h4>
+          <p>Almost every query led to a refinement: "now just Series B," "exclude the one outlier," "compare that to last quarter." A one-shot answer system would cover 20% of the real use case. Context retention across the conversation was essential.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Partners wanted autonomy, not reports</h4>
+          <p>Partners weren't asking for better-formatted reports — they wanted to explore the data themselves, at their own pace, without scheduling a call with an analyst. The self-service aspect was the core value proposition for this user group.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Third image (narrow strip) -->
+  <div class="img-blk reveal">
+    <img src="../media/chat Ai/psbizUqdofoW07xaCKAnk6BcPf0.png" alt="Chat-AI input interface">
+  </div>
+
+  <!-- ── Design Goals ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Design Goals</h2>
+    <div class="sblk-body">
+      <p>Three goals shaped every design decision. They were chosen based on the research findings and validated against the team's constraints — a tight timeline, a shared codebase with the rest of PortfolioIQ, and a user base that was skeptical of AI features.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Zero-setup querying</h4>
+          <p>Analysts should be able to ask any question about portfolio data in plain English without knowing the underlying data schema. No SQL, no filters, no export steps — just a question and an answer.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Trustworthy responses with visible sources</h4>
+          <p>Every answer needed to show its work — where the number came from, which companies contributed, and how confident the system was. An answer without a source would be treated like a hallucination, regardless of accuracy.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Progressive complexity</h4>
+          <p>Simple questions should get simple answers. Complex ones should expand naturally — first a summary, then a chart, then a table, then a drill-down — without requiring the analyst to specify the format upfront.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Key Design Decisions ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Key Design Decisions</h2>
+    <div class="sblk-body">
+      <p>Several decisions shaped Chat-AI in ways that diverged from the obvious path. Each one came from a specific tension surfaced in research.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Chat interface over a new analytics dashboard</h4>
+          <p>The obvious solution was a new BI dashboard — filters, saved views, charts. We rejected it. A new dashboard requires learning, configuration, and buy-in. A chat interface requires nothing: analysts already know how to ask questions. The interface disappeared and the data came forward.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Context retention within the conversation thread</h4>
+          <p>Chat-AI remembers the thread of a conversation so analysts can ask follow-up questions without re-specifying context each time. "Now show me only Series B" works because the system knows what you were just looking at. Without this, users reverted to starting new queries and lost the exploratory value entirely.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Explicit uncertainty over false confidence</h4>
+          <p>When the system doesn't have enough data to answer confidently, it says so explicitly — rather than fabricating a number. Early prototypes always returned an answer. Testing showed this destroyed trust faster than any other failure mode. Honest uncertainty built more credibility than confident inaccuracy.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Persistent chat history for institutional memory</h4>
+          <p>Conversations are saved, searchable, and shareable. An analyst who asked "What's our exposure to late-stage SaaS companies?" three weeks ago can find it, share it with a partner, and pick up where they left off — or see how the answer has changed with new data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Outcome ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Outcome</h2>
+    <div class="sblk-body">
+      <p>Chat-AI became one of PortfolioIQ's most-used features within the first month of launch. Partners who previously had to request reports from analysts started querying the portfolio themselves — directly, at any hour, without scheduling a call.</p>
+      <p>Analyst-generated ad hoc reports dropped significantly as self-service usage increased. More importantly, the nature of meetings changed: instead of presenting pre-prepared data, analysts and partners started exploring questions together in real time, using Chat-AI as a shared thinking tool rather than a reporting layer.</p>
+    </div>
+  </div>
+
+  <!-- ── Retrospective ── -->
+  <div class="sblk reveal" style="padding-bottom: 56px;">
+    <h2 class="sblk-head">Retrospective</h2>
+    <div class="sblk-body">
+      <p>The hardest part wasn't designing the chat interface — it was deciding what the system should say when it didn't know the answer. We went through four versions of the uncertainty state before landing on language that felt honest without feeling broken. The framing that worked: "I don't have enough data to answer this confidently — here's what I do know."</p>
+      <p>If I were doing this again, I'd invest more time in the onboarding experience. First-time users consistently under-used the feature because they didn't know what kinds of questions it could answer. A set of starter prompts tuned to each user's actual portfolio data — not generic examples — would have made the first session far more valuable.</p>
+    </div>
+  </div>
+
+  <a class="next-work reveal" href="./ai-document-extraction.html">
     <div>
       <div class="next-label">NEXT PROJECT</div>
-      <div class="next-title">Mobile App — Jeevansathi →</div>
+      <div class="next-title">AI-Document Extraction →</div>
     </div>
   </a>
 
