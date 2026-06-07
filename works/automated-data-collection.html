@@ -9,106 +9,162 @@
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
   <style>
-    /* Override shared centering */
     .page { margin: 0; max-width: 960px; }
 
-    /* ── Hero ── */
+    /* ─── Hero ─── */
     .adc-hero {
       background: #111;
-      padding: 80px 32px 56px;
+      min-height: 500px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 460px;
+      padding: 100px 32px 60px;
       position: relative;
     }
     .adc-hero__eyebrow {
       font-size: 12px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.3);
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
     .adc-hero__title {
-      font-size: 52px;
+      font-size: 56px;
       font-weight: 400;
       color: #fff;
       text-align: center;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      max-width: 760px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 700px;
     }
-    .adc-hero__sub {
+    .adc-hero__bottom {
       position: absolute;
       bottom: 28px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .adc-hero__bottom span {
       font-size: 12px;
-      color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.25);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
+    .adc-hero__bottom .dot { color: rgba(255,255,255,0.1); }
 
-    /* ── Intro two-col ── */
+    /* ─── Intro ─── */
     .adc-intro {
       display: flex;
-      gap: 120px;
-      padding: 56px 0 48px;
-      align-items: flex-start;
+      gap: 80px;
+      padding: 56px 0 0;
     }
     .adc-intro__body { flex: 1; min-width: 0; }
     .adc-intro__meta {
-      width: 200px;
+      width: 180px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       gap: 24px;
+      padding-top: 30px;
     }
 
-    /* ── Image blocks ── */
-    .adc-img {
+    /* ─── Section wrapper ─── */
+    .adc-sec { padding-top: 64px; }
+    .adc-rule { height: 1px; background: var(--color-border); margin-bottom: 32px; }
+
+    /* ─── Image placeholders ─── */
+    .ph {
       width: 100%;
-      background: #111;
-      overflow: hidden;
       margin-top: 40px;
-    }
-    .adc-img img { width: 100%; display: block; }
-    .adc-img--placeholder {
-      aspect-ratio: 16/9;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255,255,255,0.08);
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
+    }
+    .ph--dark {
+      background: #111;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: rgba(255,255,255,0.08);
+      aspect-ratio: 16/9;
+    }
+    .ph--light {
+      background: #f2f2f2;
+      background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #ccc;
+      aspect-ratio: 16/9;
     }
 
-    /* ── Bullet list ── */
-    .adc-list {
-      list-style: none;
-      margin-top: 16px;
+    /* ─── Findings list ─── */
+    .adc-findings { margin-top: 24px; max-width: 680px; }
+    .adc-finding {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .adc-finding:first-child { border-top: 1px solid var(--color-border); }
+    .adc-finding__num { font-size: 11px; color: var(--color-text-secondary); width: 18px; flex-shrink: 0; padding-top: 2px; }
+    .adc-finding__text { font-size: 14px; color: var(--color-text-primary); line-height: 1.5; }
+    .adc-finding__text strong { font-weight: 500; }
+
+    /* ─── Competitor grid ─── */
+    .adc-comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--color-border);
+      margin-top: 28px;
+    }
+    .adc-comp-card { background: #fff; padding: 24px; }
+    .adc-comp-card__cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-secondary); margin-bottom: 10px; }
+    .adc-comp-card__name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+    .adc-comp-card__note { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    .adc-gap {
+      margin-top: 16px;
+      padding: 20px 24px;
+      background: #f4f4f4;
+      border-left: 2px solid var(--color-text-primary);
       max-width: 680px;
     }
-    .adc-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--color-text-primary);
-      line-height: 1.5;
-    }
-    .adc-list li::before {
-      content: "—";
-      color: var(--color-text-secondary);
-      flex-shrink: 0;
-    }
+    .adc-gap__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-secondary); margin-bottom: 8px; }
+    .adc-gap__text { font-size: 14px; color: var(--color-text-primary); line-height: 1.5; }
 
-    /* ── Carousel ── */
+    /* ─── Strategy pillars ─── */
+    .adc-pillars { margin-top: 24px; max-width: 680px; }
+    .adc-pillar { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
+    .adc-pillar:first-child { border-top: 1px solid var(--color-border); }
+    .adc-pillar__num { font-size: 11px; color: var(--color-text-secondary); width: 18px; flex-shrink: 0; padding-top: 3px; }
+    .adc-pillar__title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+    .adc-pillar__desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── Customised grid ─── */
+    .adc-custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--color-border);
+      margin-top: 28px;
+    }
+    .adc-custom-card { background: #fff; padding: 28px 24px; }
+    .adc-custom-card__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-secondary); margin-bottom: 10px; }
+    .adc-custom-card__title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+    .adc-custom-card__desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── Steps ─── */
+    .adc-steps { margin-top: 24px; max-width: 680px; }
+    .adc-step { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
+    .adc-step:first-child { border-top: 1px solid var(--color-border); }
+    .adc-step__num { font-size: 11px; color: var(--color-text-secondary); width: 18px; flex-shrink: 0; padding-top: 3px; }
+    .adc-step__title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+    .adc-step__desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── Carousel ─── */
     .adc-carousel { margin-top: 40px; }
     .adc-carousel__track {
       display: flex;
@@ -123,33 +179,44 @@
       flex-shrink: 0;
       width: 100%;
       scroll-snap-align: start;
-      background: #f4f4f4;
       aspect-ratio: 16/9;
       overflow: hidden;
+      background: #f2f2f2;
+      background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px 20px;
     }
     .adc-carousel__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .adc-carousel__nav {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .adc-slide__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #bbb; }
+    .adc-carousel__ctrl { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
     .adc-carousel__btn {
       width: 36px; height: 36px;
       background: var(--color-text-primary);
       border: none; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       color: #fff; font-size: 18px;
-      transition: opacity .15s;
-      font-family: inherit;
+      transition: opacity .15s; font-family: inherit;
     }
     .adc-carousel__btn:hover { opacity: 0.6; }
+    .adc-carousel__count { font-size: 12px; color: var(--color-text-secondary); }
 
-    /* ── Responsive ── */
+    /* ─── Decisions ─── */
+    .adc-decisions { margin-top: 24px; max-width: 680px; }
+    .adc-decision { padding: 24px 0; border-bottom: 1px solid var(--color-border); }
+    .adc-decision:first-child { border-top: 1px solid var(--color-border); }
+    .adc-decision__title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+    .adc-decision__desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ─── Responsive ─── */
     @media (max-width: 809px) {
-      .adc-hero { padding: 64px 16px 48px; min-height: 320px; }
-      .adc-hero__title { font-size: 32px; }
-      .adc-intro { flex-direction: column; gap: 40px; }
-      .adc-intro__meta { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 20px; }
+      .adc-hero { padding: 80px 16px 48px; min-height: 360px; }
+      .adc-hero__title { font-size: 36px; }
+      .adc-intro { flex-direction: column; gap: 32px; }
+      .adc-intro__meta { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 20px; padding-top: 0; }
+      .adc-comp-grid { grid-template-columns: 1fr; }
+      .adc-custom-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -182,22 +249,28 @@
   <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
 </nav>
 
-<!-- Hero (full-width, outside page container) -->
+<!-- Hero -->
 <div class="adc-hero">
-  <p class="adc-hero__eyebrow">PortfolioIQ</p>
+  <p class="adc-hero__eyebrow">PortfolioIQ · Feature Design</p>
   <h1 class="adc-hero__title">Automated Data<br>Collection System</h1>
-  <p class="adc-hero__sub">Sr. Product Designer · Web App · 2024</p>
+  <div class="adc-hero__bottom">
+    <span>Sr. Product Designer</span>
+    <span class="dot">·</span>
+    <span>Web App</span>
+    <span class="dot">·</span>
+    <span>2024</span>
+  </div>
 </div>
 
 <main class="page">
 
-  <!-- Intro -->
+  <!-- ─── Intro ─── -->
   <div class="adc-intro reveal">
     <div class="adc-intro__body">
       <div class="section-label">Introduction</div>
       <div class="section-body">
-        <p>PortfolioIQ needed a reliable and scalable way to collect data on portfolio companies. Analysts were spending hours manually pulling data from public sources, news articles, and company websites — copying it into spreadsheets and CRM tools. There was no standardised process, leading to inconsistencies and duplicated effort across the team.</p>
-        <p>The goal was to build an Automated Data Collection system that could gather, structure, and surface relevant company data automatically — reducing manual effort and ensuring the team always had accurate, up-to-date information.</p>
+        <p>PortfolioIQ is an investment intelligence platform that helps analysts and partners at investment firms track, manage, and act on portfolio company data. The platform covers deal flow, company profiles, reporting, and team collaboration.</p>
+        <p>This case study covers one specific feature within that platform — an Automated Data Collection system that replaced a manual, spreadsheet-driven research process with a configurable pipeline, so analysts always have fresh, structured data without the overhead of gathering it themselves.</p>
       </div>
     </div>
     <div class="adc-intro__meta">
@@ -211,83 +284,277 @@
       </div>
       <div class="case-meta-item">
         <div class="meta-label">Role</div>
-        <div class="meta-val">UI/UX Designer</div>
+        <div class="meta-val">Sr. Product Designer</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="meta-label">Type</div>
+        <div class="meta-val">Feature Design</div>
       </div>
     </div>
   </div>
 
-  <!-- Cover image -->
-  <div class="adc-img adc-img--placeholder reveal">cover image</div>
+  <div class="ph ph--dark reveal">Dashboard Overview</div>
 
-  <!-- The Problem -->
-  <div class="section reveal">
-    <div class="divider"></div>
-    <div style="padding-top: 40px;">
-      <div class="section-label">The Problem</div>
-      <div class="section-body">
-        <p>Analysts at PortfolioIQ were manually gathering data from dozens of sources for each portfolio company — pulling from Crunchbase, news sites, LinkedIn, and internal documents. This process was slow, error-prone, and created bottlenecks during reporting cycles and board meeting preparation.</p>
-        <p>Without a centralised, automated pipeline, data stayed siloed in individual spreadsheets, making it hard to track changes over time or compare companies at scale.</p>
+  <!-- ─── Why We Built This ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Why We Built This</div>
+    <div class="section-body">
+      <p>PortfolioIQ already had strong company profile pages. The problem was keeping them current. Updating a profile meant an analyst manually searching for funding announcements, leadership changes, product news, and market signals — then copying it in. For a portfolio of 40+ companies, that was a full-time job hiding inside a part-time task.</p>
+      <p>The platform team had two options: integrate with a third-party data provider, or build a configurable collection layer that analysts could own themselves. The third-party route was fast but expensive, coverage was patchy for early-stage companies, and it locked PortfolioIQ into someone else's data model. Building in-house meant more work upfront — but the team could tune it precisely for how their users operated, and make it a differentiator rather than a commodity integration.</p>
+      <p>We chose to build.</p>
+    </div>
+  </div>
+
+  <!-- ─── Research ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Research</div>
+    <div class="section-body">
+      <p>Before designing anything, I needed to understand where the real friction was — not just what the team assumed it was. I spent time with three analysts, shadowing their weekly research routines and mapping every tool they touched throughout the process. The goal was to find the pattern underneath the complaints.</p>
+    </div>
+
+    <div class="adc-findings">
+      <div class="adc-finding">
+        <span class="adc-finding__num">01</span>
+        <span class="adc-finding__text"><strong>3–4 hours per company, per week</strong> spent on manual data gathering alone — searching, verifying, and copying into PortfolioIQ.</span>
+      </div>
+      <div class="adc-finding">
+        <span class="adc-finding__num">02</span>
+        <span class="adc-finding__text"><strong>No two analysts followed the same process</strong> — different sources, different update cadences, no shared standard. The team had no institutional method.</span>
+      </div>
+      <div class="adc-finding">
+        <span class="adc-finding__num">03</span>
+        <span class="adc-finding__text"><strong>Most data never made it into PortfolioIQ at all.</strong> It lived in personal Notion pages and spreadsheets, invisible to the rest of the team.</span>
+      </div>
+      <div class="adc-finding">
+        <span class="adc-finding__num">04</span>
+        <span class="adc-finding__text"><strong>Missed signals were discovered after the fact</strong> — funding rounds, key hires, pivots — sometimes surfacing after a board meeting where they would have mattered.</span>
+      </div>
+      <div class="adc-finding">
+        <span class="adc-finding__num">05</span>
+        <span class="adc-finding__text">When asked "how confident are you in the company data right now?" — <strong>all three analysts said low to medium.</strong></span>
+      </div>
+    </div>
+
+    <div class="section-body" style="margin-top: 24px;">
+      <p>The core insight: this wasn't a data access problem — it was a process problem. The signals existed publicly. There was just no reliable, repeatable path to get them into the system.</p>
+    </div>
+  </div>
+
+  <div class="ph ph--light reveal">Research Notes & User Flow Mapping</div>
+
+  <!-- ─── Competitor Insights ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Competitor Insights</div>
+    <div class="section-body">
+      <p>Before committing to a direction, I mapped how competing and adjacent tools handled data collection — looking for what they did well and where the gaps were for an investment-focused context.</p>
+    </div>
+
+    <div class="adc-comp-grid">
+      <div class="adc-comp-card">
+        <div class="adc-comp-card__cat">Data Providers</div>
+        <div class="adc-comp-card__name">Crunchbase, PitchBook, Harmonic</div>
+        <div class="adc-comp-card__note">Broad, well-structured datasets — but coverage drops sharply for early-stage companies. Data is static from the platform's perspective; you query it, you don't configure it.</div>
+      </div>
+      <div class="adc-comp-card">
+        <div class="adc-comp-card__cat">CRM-Adjacent</div>
+        <div class="adc-comp-card__name">Affinity, Attio</div>
+        <div class="adc-comp-card__note">Strong relationship intelligence and automatic enrichment for deal flow and contacts. Built for sourcing, not ongoing portfolio monitoring. Enrichment is fixed — users can't define what signals they care about.</div>
+      </div>
+      <div class="adc-comp-card">
+        <div class="adc-comp-card__cat">Portfolio Monitoring</div>
+        <div class="adc-comp-card__name">Visible, Carta</div>
+        <div class="adc-comp-card__note">Focused on financial reporting and founder-submitted updates. Good for structured financial data, but entirely dependent on the company proactively sharing — no passive collection.</div>
+      </div>
+    </div>
+
+    <div class="adc-gap">
+      <div class="adc-gap__label">The Gap</div>
+      <div class="adc-gap__text">None of them gave analysts direct control over <em>what</em> was being collected and <em>from where</em>. A self-serve, source-configurable collection layer built around how investment analysts actually research — not how data providers package their APIs — didn't exist.</div>
+    </div>
+  </div>
+
+  <!-- ─── Strategy ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Strategy</div>
+    <div class="section-body">
+      <p>With research and the competitive landscape clear, I mapped the collection pipeline end-to-end — from source to analyst action — and identified where trust broke down. Three design principles shaped every decision that followed.</p>
+    </div>
+
+    <div class="adc-pillars">
+      <div class="adc-pillar">
+        <span class="adc-pillar__num">01</span>
+        <div>
+          <div class="adc-pillar__title">Transparency over automation</div>
+          <div class="adc-pillar__desc">Analysts using this data in board decks and investor updates need to trust it. Black-box automation would have been rejected. Every collection job had to be auditable — source, timestamp, confidence, and status all visible at a glance.</div>
+        </div>
+      </div>
+      <div class="adc-pillar">
+        <span class="adc-pillar__num">02</span>
+        <div>
+          <div class="adc-pillar__title">Self-serve from day one</div>
+          <div class="adc-pillar__desc">If source configuration required an engineering ticket, adoption would die. The UI had to let a non-technical analyst add a news feed, adjust update frequency, or pause a source — without any support.</div>
+        </div>
+      </div>
+      <div class="adc-pillar">
+        <span class="adc-pillar__num">03</span>
+        <div>
+          <div class="adc-pillar__title">Review as a feature, not friction</div>
+          <div class="adc-pillar__desc">Rather than auto-committing everything, a lightweight review queue for flagged and low-confidence items became the trust layer — keeping the record clean while giving analysts final say over what reaches their company profiles.</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Design Goals -->
-  <div class="section reveal">
-    <div class="divider"></div>
-    <div style="padding-top: 40px;">
-      <div class="section-label">Design Goals</div>
-      <div class="section-body">
-        <p>The core UX objective was to create a system that surfaced the right data at the right time — without overwhelming the user. Analysts needed to configure collection rules, monitor ingestion status, and review flagged items without needing engineering support.</p>
+  <div class="ph ph--light reveal">Strategy Sketch / Pipeline Architecture Map</div>
+
+  <!-- ─── Customised for PortfolioIQ ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Customised for PortfolioIQ Users</div>
+    <div class="section-body">
+      <p>This wasn't a generic data pipeline UI. Every decision was shaped around how investment analysts specifically work — the way they think about companies, how they scan information, and what they need to feel confident presenting data to partners and LPs.</p>
+    </div>
+
+    <div class="adc-custom-grid">
+      <div class="adc-custom-card">
+        <div class="adc-custom-card__label">Language</div>
+        <div class="adc-custom-card__title">Named, not numbered</div>
+        <div class="adc-custom-card__desc">Sources are labelled by company and type — "TechCorp · Funding News" — not technical endpoint names. Analysts think in companies, not configurations.</div>
       </div>
-      <ul class="adc-list">
-        <li>Reduce manual data entry and research time for analysts.</li>
-        <li>Provide transparency into what data is being collected and from where.</li>
-        <li>Allow easy configuration of sources and update frequency.</li>
-        <li>Surface anomalies and new signals automatically.</li>
-      </ul>
+      <div class="adc-custom-card">
+        <div class="adc-custom-card__label">Classification</div>
+        <div class="adc-custom-card__title">Signal types, not raw data</div>
+        <div class="adc-custom-card__desc">Ingested items are classified before they reach the analyst — Funding, Leadership Change, Product Update, Market News. This mirrors how analysts already categorise what they care about.</div>
+      </div>
+      <div class="adc-custom-card">
+        <div class="adc-custom-card__label">Review UX</div>
+        <div class="adc-custom-card__title">Built for scanning, not deliberating</div>
+        <div class="adc-custom-card__desc">The review queue is designed for speed. Approve or dismiss in one click per row. The target was a full queue reviewed in under 5 minutes — and we hit it in testing.</div>
+      </div>
+      <div class="adc-custom-card">
+        <div class="adc-custom-card__label">Scope</div>
+        <div class="adc-custom-card__title">Portfolio-wide view</div>
+        <div class="adc-custom-card__desc">Alongside the company-level feed, analysts can switch to a portfolio-wide view to see what's changed across all companies that week — a view unique to PortfolioIQ's context.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── How It Works ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">How It Works</div>
+    <div class="section-body">
+      <p>The system is a five-step pipeline — from analyst-defined source to verified company record. Each step was designed with a specific failure mode in mind, based on what we'd seen break in the manual process.</p>
+    </div>
+
+    <div class="adc-steps">
+      <div class="adc-step">
+        <span class="adc-step__num">01</span>
+        <div>
+          <div class="adc-step__title">Configure Sources</div>
+          <div class="adc-step__desc">Analysts define which sources to monitor per company — news feeds, funding databases, hiring signals, social profiles, custom URLs. Rules filter by keyword, source type, and update frequency. No engineering required.</div>
+        </div>
+      </div>
+      <div class="adc-step">
+        <span class="adc-step__num">02</span>
+        <div>
+          <div class="adc-step__title">Automated Ingestion</div>
+          <div class="adc-step__desc">Collection jobs run on a defined schedule. Every run is logged with its status, timestamp, number of items collected, and any errors. Nothing runs invisibly — every job has a record.</div>
+        </div>
+      </div>
+      <div class="adc-step">
+        <span class="adc-step__num">03</span>
+        <div>
+          <div class="adc-step__title">Processing & Classification</div>
+          <div class="adc-step__desc">Raw data is parsed, deduplicated, and classified by signal type. Each item receives a confidence score based on source reliability and content clarity before it reaches any analyst.</div>
+        </div>
+      </div>
+      <div class="adc-step">
+        <span class="adc-step__num">04</span>
+        <div>
+          <div class="adc-step__title">Review Queue</div>
+          <div class="adc-step__desc">Flagged items and anything below the confidence threshold surface in the review queue. Analysts approve, dismiss, or edit. Everything above the threshold is committed automatically. In testing, a typical queue took 3–4 minutes to clear.</div>
+        </div>
+      </div>
+      <div class="adc-step">
+        <span class="adc-step__num">05</span>
+        <div>
+          <div class="adc-step__title">Centralised Record</div>
+          <div class="adc-step__desc">Verified data lives on the company profile — shared across the team, filterable by signal type and date, and exportable for board reports and LP updates.</div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Carousel -->
   <div class="adc-carousel reveal">
     <div class="adc-carousel__track" id="adc-track">
-      <div class="adc-carousel__slide"></div>
-      <div class="adc-carousel__slide"></div>
-      <div class="adc-carousel__slide"></div>
-      <div class="adc-carousel__slide"></div>
+      <div class="adc-carousel__slide"><span class="adc-slide__label">Source Configuration</span></div>
+      <div class="adc-carousel__slide"><span class="adc-slide__label">Collection Dashboard</span></div>
+      <div class="adc-carousel__slide"><span class="adc-slide__label">Review Queue</span></div>
+      <div class="adc-carousel__slide"><span class="adc-slide__label">Company Data Feed</span></div>
+      <div class="adc-carousel__slide"><span class="adc-slide__label">Portfolio Overview</span></div>
     </div>
-    <div class="adc-carousel__nav">
+    <div class="adc-carousel__ctrl">
       <button class="adc-carousel__btn" id="adc-prev">&#8592;</button>
       <button class="adc-carousel__btn" id="adc-next">&#8594;</button>
+      <span class="adc-carousel__count" id="adc-count">1 / 5</span>
     </div>
   </div>
 
-  <!-- Impact -->
-  <div class="section reveal">
-    <div class="divider"></div>
-    <div style="padding-top: 40px;">
-      <div class="section-label">Impact on Workflow</div>
-      <div class="section-body">
-        <p>The Automated Data Collection system significantly reduced the time analysts spent on manual research. With sources configured once, updates flowed in continuously — giving the team a live view of portfolio activity without switching tools.</p>
-        <p>For the business, it improved data coverage across the portfolio, reduced reporting preparation time, and positioned PortfolioIQ as a more intelligent and proactive platform for its users.</p>
+  <!-- ─── Key Design Decisions ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Key Design Decisions</div>
+    <div class="section-body">
+      <p>A few decisions shaped the system in ways that weren't obvious upfront — each one came out of a conflict between what seemed logical in the abstract and what actually worked for the analysts using it.</p>
+    </div>
+
+    <div class="adc-decisions">
+      <div class="adc-decision">
+        <div class="adc-decision__title">Rule-based config over AI-first suggestions</div>
+        <div class="adc-decision__desc">We prototyped an AI-powered source suggester. Analysts found it useful for discovery but didn't trust it as the primary config mechanism — they wanted to know exactly what the system was watching. We kept AI for signal classification, where mistakes are recoverable, and made source config explicit and manual where it counted.</div>
+      </div>
+      <div class="adc-decision">
+        <div class="adc-decision__title">Review queue as the trust layer</div>
+        <div class="adc-decision__desc">Auto-committing all ingested data felt too risky for a team presenting this in board meetings. The review queue gave analysts a moment of accountability without adding real overhead. The key was making it fast — a one-click action per row, not a modal review for each item.</div>
+      </div>
+      <div class="adc-decision">
+        <div class="adc-decision__title">Inline source health, not a separate dashboard</div>
+        <div class="adc-decision__desc">Early designs put source status in a separate "System Health" page. Analysts ignored it entirely. Moving status indicators inline — visible next to each configured source on the company page — meant problems were caught immediately, not discovered later when data had already gone stale.</div>
       </div>
     </div>
   </div>
 
-  <!-- Second image -->
-  <div class="adc-img adc-img--placeholder reveal" style="margin-top: 40px;">detail image</div>
+  <div class="ph ph--dark reveal" style="margin-top: 48px;">Final UI · Company Profile with Live Data Feed</div>
 
-  <!-- Closing -->
-  <div class="section reveal" style="padding: 56px 0 40px;">
+  <!-- ─── Impact ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Impact</div>
     <div class="section-body">
-      <p>The Automated Data Collection system helped transform PortfolioIQ from a reactive reporting tool into a proactive intelligence platform. By removing manual research bottlenecks and centralising data ingestion, we gave analysts and partners a faster, more reliable way to stay informed — without the overhead of maintaining spreadsheets or chasing down sources.</p>
+      <p>With sources configured once, analysts stopped re-researching companies from scratch each cycle. Reporting prep time dropped significantly, and for the first time the whole team had a shared view of portfolio activity — rather than siloed spreadsheets that were out of date before they were shared.</p>
+      <p>The system also surfaced signals the team had previously missed — funding announcements, key hires, product launches — because it was watching continuously rather than on-demand. The shift was less about efficiency and more about confidence: analysts trusted the data they were bringing into conversations.</p>
     </div>
   </div>
 
-  <!-- Next work -->
+  <!-- ─── Reflection ─── -->
+  <div class="adc-sec reveal">
+    <div class="adc-rule"></div>
+    <div class="section-label">Reflection</div>
+    <div class="section-body">
+      <p>Source configuration started too technical — the first version looked like a developer tool and didn't resonate with analysts at all. We went through two rounds of simplification before the mental model clicked. Earlier, more frequent testing with actual analysts — not just product and engineering team members — would have caught this in week two instead of week six.</p>
+      <p>The broader lesson: investment analysts are sophisticated users, but not technical ones. The gap between "this makes sense to an engineer" and "this makes sense to someone who tracks companies for a living" is wider than it looks from the inside.</p>
+    </div>
+  </div>
+
   <a class="next-work reveal" href="./chat-ai.html">
     <div>
-      <div class="next-label">NEXT PROJECT</div>
+      <div class="next-label">Next Project</div>
       <div class="next-title">Chat-AI →</div>
     </div>
   </a>
@@ -309,15 +576,42 @@
   var track = document.getElementById('adc-track');
   var prev  = document.getElementById('adc-prev');
   var next  = document.getElementById('adc-next');
-  function scroll(dir) {
-    var w = (track.firstElementChild.offsetWidth + 12);
-    track.scrollBy({ left: dir * w, behavior: 'smooth' });
+  var count = document.getElementById('adc-count');
+  var total = track.children.length;
+  var cur   = 0;
+  function goTo(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    var w = track.firstElementChild.offsetWidth + 12;
+    track.scrollTo({ left: cur * w, behavior: 'smooth' });
+    if (count) count.textContent = (cur + 1) + ' / ' + total;
   }
-  prev.addEventListener('click', function(){ scroll(-1); });
-  next.addEventListener('click', function(){ scroll(1); });
+  prev.addEventListener('click', function(){ goTo(cur - 1); });
+  next.addEventListener('click', function(){ goTo(cur + 1); });
+  track.addEventListener('scroll', function(){
+    var w = track.firstElementChild.offsetWidth + 12;
+    var i = Math.round(track.scrollLeft / w);
+    if (i !== cur) { cur = i; if (count) count.textContent = (cur + 1) + ' / ' + total; }
+  });
 }());
-(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
-(function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el, i){ el.style.transitionDelay = (i % 6 * 40) + 'ms'; io.observe(el); });
+}());
+(function(){
+  var t = document.getElementById('menuTrigger');
+  var p = document.getElementById('menuPanel');
+  var c = document.getElementById('closeBtn');
+  if (!t || !p) return;
+  function open(){ document.body.classList.add('menu-open'); p.setAttribute('aria-hidden','false'); }
+  function close(){ document.body.classList.remove('menu-open'); p.setAttribute('aria-hidden','true'); }
+  t.addEventListener('click', function(){ document.body.classList.contains('menu-open') ? close() : open(); });
+  if (c) c.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+}());
 </script>
 </body>
 </html>
