@@ -6,40 +6,29 @@
   <meta name="description" content="About Randheer Kumar — Product Designer with a product focused, data driven approach." />
   <title>About — Randheer Kumar</title>
 
-  <!-- Switzer (Fontshare — same source as the rest of the site) -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet" />
 
   <style>
-    /* ─── RESET ─────────────────────────────────────────────── */
+    /* ─── RESET ─────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 
-    /* ─── TOKENS ─────────────────────────────────────────────── */
+    /* ─── TOKENS ─────────────────────────────── */
     :root {
-      --color-bg:      #ffffff;
-      --color-text:    #121212;
-      --color-muted:   #a5a5a5;
-      --color-sub:     rgba(0,0,0,0.50);
-      --color-divider: #f1f1f1;
-      --color-border:  #ebeaef;
-      --font-main:     'Switzer', sans-serif;
-      --page-px:       20px;
+      --text:    #121212;
+      --muted:   #a5a5a5;
+      --border:  #ebeaef;
+      --divider: #f1f1f1;
+      --bg:      #ffffff;
+      --font:    'Switzer', sans-serif;
+      --spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* ─── BASE ───────────────────────────────────────────────── */
-    body {
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: var(--font-main);
-      font-feature-settings: 'blwf' on,'cv09' on,'cv03' on,'cv04' on,'cv11' on;
-      font-size: 14px;
-      line-height: 1.35;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.35; overflow-x: hidden; }
     a { text-decoration: none; color: inherit; }
-    p, span { line-height: inherit; }
 
-    /* ─── NAV ────────────────────────────────────────────────── */
+    /* ─── NAV (fixed) ────────────────────────── */
     .site-nav {
       position: fixed;
       top: 24px; left: 32px; right: 32px;
@@ -49,162 +38,234 @@
     }
     .site-nav--hidden { transform: translateY(-120px); }
     .nav-logo { display: flex; flex-direction: column; gap: 2px; }
-    .nav-logo__name { font-size: 14px; font-weight: 400; color: var(--color-text);  line-height: 1.35; }
-    .nav-logo__role { font-size: 14px; font-weight: 400; color: var(--color-muted); line-height: 1.35; }
+    .nav-logo__name { font-size: 14px; font-weight: 400; color: var(--text); line-height: 1.35; }
+    .nav-logo__role { font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.35; }
 
-    /* ─── Hamburger ─────────────────────────────────────────────── */
+    /* hamburger */
     .menu-trigger { width: 54px; height: 54px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; position: relative; flex-shrink: 0; }
     .burger-icon { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 5px; width: 22px; height: 22px; transition: opacity 0.25s ease-in-out; }
-    .burger-icon span { display: block; height: 1.5px; background: var(--color-text); }
+    .burger-icon span { display: block; height: 1.5px; background: var(--text); }
     .burger-icon span:nth-child(1) { width: 22px; }
     .burger-icon span:nth-child(2) { width: 16px; }
     .close-icon { position: absolute; width: 14px; height: 14px; opacity: 0; transition: opacity 0.25s ease-in-out; pointer-events: none; }
-    .close-icon::before, .close-icon::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: var(--color-text); }
+    .close-icon::before, .close-icon::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: var(--text); }
     .close-icon::before { transform: translateY(-50%) rotate(45deg); }
-    .close-icon::after { transform: translateY(-50%) rotate(-45deg); }
+    .close-icon::after  { transform: translateY(-50%) rotate(-45deg); }
     body.menu-open .burger-icon { opacity: 0; pointer-events: none; }
-    body.menu-open .close-icon { opacity: 1; pointer-events: auto; }
+    body.menu-open .close-icon  { opacity: 1; pointer-events: auto; }
 
-    /* ─── Menu panel ───────────────────────────────────────────── */
-    .menu-panel { position: fixed; top: 24px; right: 32px; width: 240px; background: var(--color-bg); border: 1px solid var(--color-border); padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 999; pointer-events: none; }
+    /* menu panel */
+    .menu-panel { position: fixed; top: 24px; right: 32px; width: 240px; background: var(--bg); border: 1px solid var(--border); padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s cubic-bezier(0.4,0,0.2,1); z-index: 999; pointer-events: none; }
     body.menu-open .menu-panel { transform: translateX(0); opacity: 1; pointer-events: auto; }
     .menu-links-row { display: flex; flex-direction: row; align-items: flex-start; gap: 50px; width: 100%; }
     .nav-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
     .nav-links a { text-decoration: none; display: flex; align-items: center; width: 134px; height: 32px; }
-    .nav-links a p { font-family: var(--font-main); font-size: 20px; font-weight: 400; line-height: 24px; color: var(--color-text); transition: opacity 0.2s ease; }
+    .nav-links a p { font-family: var(--font); font-size: 20px; font-weight: 400; line-height: 24px; color: var(--text); transition: opacity 0.2s ease; }
     .nav-links a:hover p { opacity: 0.5; }
     .close-btn-col { display: flex; align-items: flex-start; justify-content: center; width: 24px; height: 24px; cursor: pointer; flex-shrink: 0; }
     .close-btn-col .x-icon { position: relative; width: 14px; height: 14px; }
-    .close-btn-col .x-icon::before, .close-btn-col .x-icon::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: var(--color-text); }
+    .close-btn-col .x-icon::before, .close-btn-col .x-icon::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: var(--text); }
     .close-btn-col .x-icon::before { transform: translateY(-50%) rotate(45deg); }
-    .close-btn-col .x-icon::after { transform: translateY(-50%) rotate(-45deg); }
+    .close-btn-col .x-icon::after  { transform: translateY(-50%) rotate(-45deg); }
     .close-btn-col:hover .x-icon::before, .close-btn-col:hover .x-icon::after { opacity: 0.5; }
     .menu-spacer { flex: 1; min-height: 40px; }
-    .menu-cta { display: flex; align-items: center; justify-content: center; width: 100%; height: 39px; padding: 10px; background: var(--color-text); color: var(--color-bg); font-family: var(--font-main); font-size: 16px; font-weight: 400; line-height: 1.2; border: none; border-radius: 0; cursor: pointer; text-align: center; transition: opacity 0.2s ease; text-decoration: none; }
+    .menu-cta { display: flex; align-items: center; justify-content: center; width: 100%; height: 39px; padding: 10px; background: var(--text); color: var(--bg); font-family: var(--font); font-size: 16px; font-weight: 400; border: none; cursor: pointer; transition: opacity 0.2s ease; text-decoration: none; }
     .menu-cta:hover { opacity: 0.8; }
 
-    /* ─── MENU CARD — remove old overlay ──── (legacy, kept empty) */
-
-    /* ─── MAIN — Framer page container (1200 / 160px / gap 160) ─ */
-    .about-main {
-      width: 100%;
+    /* ─── PAGE ───────────────────────────────── */
+    .about-page {
       max-width: 960px;
-      padding: 160px 32px 160px;
+      padding: 130px 32px 80px;
       display: flex;
       flex-direction: column;
-      gap: 160px;
+      gap: 80px;
     }
 
-    /* ─── HERO ───────────────────────────────────────────────── */
-    .hero__title { font-size: 48px; font-weight: 500; line-height: 1.2; margin-bottom: 24px; }
-    .hero__bio   { font-size: 20px; font-weight: 400; line-height: 1.2; max-width: 800px; }
-    .hero__bio .lead  { color: var(--color-text); }
-    .hero__bio .muted { color: var(--color-muted); }
+    /* ─── HERO ───────────────────────────────── */
+    .hero__title { font-size: 48px; font-weight: 500; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+    .hero__bio { font-size: 20px; font-weight: 400; line-height: 1.5; max-width: 760px; }
+    .hero__bio .lead  { color: var(--text); }
+    .hero__bio .muted { color: var(--muted); }
 
-    /* ─── EXPERIENCE BLOCK (list + photo) ────────────────────── */
-    .exp-block { display: flex; flex-direction: column; gap: 48px; }
+    /* ─── EXPERIENCE + PHOTO (side by side) ───── */
+    .exp-outer {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+    }
 
-    .exp-col { width: 100%; }
+    .exp-main {
+      flex: 1;
+      min-width: 0;
+    }
 
     .section-label {
-      font-size: 12px; font-weight: 400; color: var(--color-muted);
-      text-transform: uppercase; line-height: 1.2; display: block;
-      margin-bottom: 32px;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 20px;
     }
 
-    /* ─── exp-item accordion ──── */
+    /* ─── Accordion items ────────────────────── */
     .exp-item {
-      border-bottom: 1px solid var(--color-divider);
+      border-bottom: 1px solid var(--divider);
       cursor: pointer;
     }
-    .exp-item:hover { border-bottom-color: rgba(0,0,0,0.18); }
-    .exp-item.is-open { border-bottom-color: rgba(0,0,0,0.25); }
+    .exp-item:hover { border-bottom-color: rgba(0,0,0,0.15); }
+    .exp-item.is-open { border-bottom-color: rgba(0,0,0,0.2); }
 
     .exp-item__header {
-      display: flex; align-items: flex-start; gap: 16px;
-      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
     }
 
     .exp-logo {
-      width: 64px; height: 64px; flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      flex-shrink: 0;
       overflow: hidden;
       display: flex; align-items: center; justify-content: center;
+      background: #f0f0f0;
+      transition: transform 0.4s var(--spring);
     }
+    .exp-item:hover .exp-logo { transform: scale(1.06); }
     .exp-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .exp-logo-placeholder {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 500; color: #fff; letter-spacing: 0.02em;
-    }
+    .exp-logo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #fff; letter-spacing: 0.02em; }
 
     .exp-item__info { flex: 1; min-width: 0; }
-    .exp-item__title { font-size: 14px; font-weight: 400; color: var(--color-text); line-height: 1.35; }
-    .exp-item__co-name { font-size: 14px; color: var(--color-muted); line-height: 1.35; margin-top: 4px; }
+    .exp-item__title   { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.35; transition: color 0.2s ease; }
+    .exp-item__co-name { font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+    .exp-item:hover .exp-item__title { color: #000; }
 
-    .exp-item__date {
-      font-size: 14px; color: var(--color-muted); line-height: 1.35;
-      flex-shrink: 0; white-space: nowrap; padding-top: 2px;
-    }
+    .exp-item__date { font-size: 12px; color: var(--muted); line-height: 1.35; flex-shrink: 0; white-space: nowrap; transition: color 0.2s ease; }
+    .exp-item:hover .exp-item__date { color: var(--text); }
 
     /* Expand / collapse */
     .exp-item__body {
       overflow: hidden;
       max-height: 0;
       opacity: 0;
-      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
-                  opacity 0.28s ease;
+      padding-left: 54px;
+      transition: max-height 0.5s var(--spring), opacity 0.35s ease;
     }
     .exp-item.is-open .exp-item__body {
-      max-height: 400px;
+      max-height: 320px;
       opacity: 1;
     }
     .exp-item__desc {
-      font-size: 14px; line-height: 1.35; color: var(--color-text);
-      padding-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+      padding-bottom: 20px;
     }
 
-    .about-photo { width: 100%; max-width: 440px; aspect-ratio: 1 / 1; overflow: hidden; }
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%); }
+    /* ─── Portrait photo ─────────────────────── */
+    .about-photo-wrap {
+      width: 27%;
+      flex-shrink: 0;
+      height: 302px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .about-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%);
+      display: block;
+      transition: transform 0.6s ease, filter 0.5s ease;
+    }
+    .about-photo-wrap:hover img {
+      transform: scale(1.04);
+      filter: grayscale(60%);
+    }
 
-    /* ─── INFO (Education / Tools / Connect) ─────────────────── */
-    .info-section { display: flex; flex-direction: column; gap: 32px; }
-    .info-row { display: flex; gap: 40px; align-items: flex-start; }
-    .info-row__label { width: 200px; flex-shrink: 0; font-size: 12px; color: var(--color-muted); text-transform: uppercase; line-height: 1.2; }
-    .info-row__values { display: flex; flex-direction: column; gap: 4px; }
-    .info-row__values p, .info-row__values a { font-size: 12px; color: var(--color-text); text-transform: uppercase; line-height: 1.2; }
-    .info-row__values a:hover { opacity: 0.6; }
+    /* ─── INFO ROW (Education / Tools / Connect) */
+    .info-section {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+    }
 
-    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .info-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .info-col__label {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .info-col__value {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text);
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .info-col__value--muted {
+      color: var(--muted);
+    }
+
+    .info-col a {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0;
+      line-height: 1.4;
+      display: inline-block;
+      position: relative;
+    }
+    .info-col a::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 0; height: 1px;
+      background: var(--text);
+      transition: width 0.3s var(--spring);
+    }
+    .info-col a:hover::after { width: 100%; }
+
+    /* ─── FOOTER ─────────────────────────────── */
     footer {
       display: flex; justify-content: space-between; align-items: center;
       padding: 24px 32px;
-      border-top: 1px solid var(--color-divider);
+      border-top: 1px solid var(--divider);
     }
-    .footer-copy  { font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--color-text); }
+    .footer-copy  { font-size: 12px; text-transform: uppercase; color: var(--text); }
     .footer-links { display: flex; gap: 10px; }
-    .footer-links a { font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--color-muted); transition: color .15s; }
-    .footer-links a:hover { color: var(--color-text); }
+    .footer-links a { font-size: 12px; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+    .footer-links a:hover { color: var(--text); }
 
-    /* ─── REVEAL ─────────────────────────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+    /* ─── REVEAL ─────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
     .reveal.in { opacity: 1; transform: none; }
 
-    /* ─── RESPONSIVE ─────────────────────────────────────────── */
-    @media (max-width: 1199px) {
-      .about-main { gap: 96px; padding-top: 140px; }
-      .hero__title { font-size: 46px; }
-      .hero__bio { font-size: 18px; }
-    }
+    /* ─── RESPONSIVE ─────────────────────────── */
     @media (max-width: 809px) {
       .site-nav { left: 16px; right: 16px; }
       .menu-panel { right: 16px; width: calc(100vw - 32px); max-width: 240px; }
-      .about-main { gap: 64px; padding: 110px 16px 80px; }
-      .hero__title { font-size: 40px; }
-      .hero__bio { font-size: 18px; }
-      .exp-item__date { font-size: 12px; }
-      .exp-logo { width: 48px; height: 48px; }
-      .info-row { flex-direction: column; gap: 8px; }
-      .info-row__label { width: auto; }
+      .about-page { padding: 100px 16px 60px; gap: 56px; }
+      .hero__title { font-size: 36px; }
+      .hero__bio { font-size: 16px; }
+      .exp-outer { flex-direction: column; }
+      .about-photo-wrap { width: 100%; height: 220px; }
+      .info-section { flex-direction: column; gap: 32px; }
       footer { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }
     }
   </style>
@@ -244,20 +305,21 @@
   </nav>
 
   <!-- MAIN -->
-  <main class="about-main">
+  <main class="about-page">
 
     <!-- HERO -->
-    <section class="hero reveal">
+    <section class="reveal">
       <h1 class="hero__title">About</h1>
       <p class="hero__bio">
-        <span class="lead">Experienced UI/UX designer with a product focused, data driven approach to experience design. Specializes in complex user experiences, using AI to support research, synthesis, and iteration.</span>
-        <span class="muted"> Brings a versatile skill set across design systems, illustration, and micro animations, with hands on experience delivering B2B and B2C products at Synaptic.</span>
+        <span class="lead">Experienced UI/UX designer with a product focused, data driven approach to experience design. Specializes in complex user experiences, using AI to support research, synthesis, and iteration.</span><span class="muted"> Brings a versatile skill set across design systems, illustration, and micro animations, with hands on experience delivering B2B and B2C products at Synaptic.</span>
       </p>
     </section>
 
     <!-- EXPERIENCE + PHOTO -->
-    <section class="exp-block">
-      <div class="exp-col reveal">
+    <section class="exp-outer reveal">
+
+      <!-- Left: experience list -->
+      <div class="exp-main">
         <span class="section-label">Experience</span>
 
         <div class="exp-item">
@@ -288,7 +350,7 @@
             <div class="exp-item__date">FEB'21–SEP'21</div>
           </div>
           <div class="exp-item__body">
-            <p class="exp-item__desc">Improved the user experience for Android and iOS apps by enhancing the reward system, profile section, search, and text post editing flow. I also designed new features like Filmi, Nexus, and Titan, which enable seamless video creation without manual editing.</p>
+            <p class="exp-item__desc">Improved the user experience for Android and iOS apps by enhancing the reward system, profile section, search, and text post editing flow. Also designed new features like Filmi, Nexus, and Titan, which enable seamless video creation without manual editing.</p>
           </div>
         </div>
 
@@ -299,7 +361,7 @@
             </div>
             <div class="exp-item__info">
               <div class="exp-item__title">UI/UX Designer</div>
-              <div class="exp-item__co-name">Infoedge–Naukri/Jeevansathi</div>
+              <div class="exp-item__co-name">Infoedge–Naukri / Jeevansathi</div>
             </div>
             <div class="exp-item__date">JUN'19–FEB'21</div>
           </div>
@@ -355,46 +417,45 @@
             <p class="exp-item__desc">Worked on the brochure design, exhibition design, and the illustration for Haath Ka Bana. This experience also included product photography and a small team management.</p>
           </div>
         </div>
+
+      </div><!-- /exp-main -->
+
+      <!-- Right: B&W portrait -->
+      <div class="about-photo-wrap">
+        <img src="https://framerusercontent.com/images/du549tSaZzoR26H1BKE2jh6rHU4.jpg" alt="Randheer Kumar" loading="lazy" />
       </div>
 
-      <div class="about-photo reveal">
-        <img src="https://framerusercontent.com/images/du549tSaZzoR26H1BKE2jh6rHU4.jpg" alt="Randheer Kumar portrait" loading="lazy" />
-      </div>
-    </section>
+    </section><!-- /exp-outer -->
 
     <!-- EDUCATION / TOOLS / CONNECT -->
     <section class="info-section reveal">
-      <div class="info-row">
-        <div class="info-row__label">Education</div>
-        <div class="info-row__values">
-          <p>B.DES</p>
-          <p>NIFT–NATIONAL INSTITUTE OF FASHION TECHNOLOGY</p>
-          <p>2015–2019</p>
-        </div>
+
+      <div class="info-col">
+        <span class="info-col__label">Education</span>
+        <span class="info-col__value">B.DES</span>
+        <span class="info-col__value info-col__value--muted">NIFT–National Institute of Fashion Technology</span>
+        <span class="info-col__value info-col__value--muted">2015–2019</span>
       </div>
 
-      <div class="info-row">
-        <div class="info-row__label">Tools</div>
-        <div class="info-row__values">
-          <p>FIGMA</p>
-          <p>FRAMER</p>
-          <p>ILLUSTRATOR</p>
-          <p>PHOTOSHOP</p>
-          <p>ADOBE XD</p>
-          <p>AFTER EFFECTS</p>
-        </div>
+      <div class="info-col">
+        <span class="info-col__label">Tools</span>
+        <span class="info-col__value">Figma</span>
+        <span class="info-col__value">Framer</span>
+        <span class="info-col__value">Illustrator</span>
+        <span class="info-col__value">Photoshop</span>
+        <span class="info-col__value">Adobe XD</span>
+        <span class="info-col__value">After Effects</span>
       </div>
 
-      <div class="info-row">
-        <div class="info-row__label">Connect me</div>
-        <div class="info-row__values">
-          <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GITHUB</a>
-          <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
-          <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
-          <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
-          <a href="https://www.instagram.com/randheerrd/" target="_blank" rel="noopener">INSTAGRAM</a>
-        </div>
+      <div class="info-col">
+        <span class="info-col__label">Connect Me</span>
+        <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:randheerkumar149@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">Dribbble</a>
+        <a href="https://www.instagram.com/randheerrd/" target="_blank" rel="noopener">Instagram</a>
       </div>
+
     </section>
 
   </main>
@@ -403,29 +464,22 @@
   <footer>
     <span class="footer-copy">©2026 randheer kumar</span>
     <nav class="footer-links" aria-label="Social links">
-      <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GITHUB</a>
-          <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
-      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
-      <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+      <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:randheerkumar149@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">Dribbble</a>
     </nav>
   </footer>
 
   <script>
   (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
-  (function(){
-    var els=document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
-    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
-    els.forEach(function(el,i){el.style.transitionDelay=(i%6*50)+'ms';io.observe(el);});
-  }());
-  (function(){
-    document.querySelectorAll('.exp-item').forEach(function(item){
-      item.addEventListener('click',function(){
-        this.classList.toggle('is-open');
-      });
-    });
-  }());
+
+  (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%6*60)+'ms';io.observe(el);});}());
+
+  (function(){document.querySelectorAll('.exp-item').forEach(function(item){item.addEventListener('click',function(){this.classList.toggle('is-open');});});}());
+
   (function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
   </script>
+
 </body>
 </html>
