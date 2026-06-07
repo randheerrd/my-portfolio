@@ -183,7 +183,7 @@ body.menu-open .menu-panel {
 .menu-cta:hover { opacity: 0.8; }
 
 /* ─── PAGE LAYOUT ─── */
-.page { padding: 0 64px 60px; max-width: 960px; margin: 0; }
+.page { padding: 0 64px 0; max-width: 960px; margin: 0; }
 
 /* ─── CASE STUDY HERO ─── */
 .doc-hero  { padding: 164px 0 48px; }
@@ -224,7 +224,7 @@ body.menu-open .menu-panel {
 .divider { height: 1px; background: var(--color-border); margin: 48px 0 0; }
 
 /* ─── FOOTER ─── */
-.footer { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; margin-top: 60px; border-top: 1px solid var(--color-border); }
+.footer { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; margin-top: 32px; border-top: 1px solid var(--color-border); }
 .footer-copy  { font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--color-text-primary); }
 .footer-links { display: flex; gap: 10px; }
 .footer-links a { font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--color-text-secondary); transition: color .15s; }
@@ -240,7 +240,7 @@ body.menu-open .menu-panel {
 .reveal.in { opacity: 1; transform: none; }
 
 @media (max-width: 809px) {
-  .page { padding: 0 20px 60px; }
+  .page { padding: 0 20px 0; }
   .site-nav { padding: 24px 20px; }
   .menu-panel { right: 20px; width: calc(100vw - 40px); max-width: 240px; }
   .doc-hero  { padding-top: 120px; }
