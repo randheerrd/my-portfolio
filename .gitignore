@@ -3,3 +3,6 @@
 *.avi
 .DS_Store
 **/.DS_Store
+
+# Local admin tool — never push to production
+new-project.html
