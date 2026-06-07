@@ -9,37 +9,16 @@
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
   <style>
-    :root {
-      --accent-red: #a72d2d;
-      --light-pink: #f5e8e8;
-      --dark-bg: #1a1a1a;
-    }
+    .page { margin: 0; max-width: 960px; }
 
-    .old-screens-section { background: var(--dark-bg); color: white; padding: 60px 32px; margin: 60px -32px 0; }
-    .old-screens-content { max-width: 1080px; margin: 0 auto; }
-    .old-screens-title { font-size: 24px; font-style: italic; line-height: 1.4; margin-bottom: 40px; color: white; }
-
-    .mockups-section { padding: 60px 0; }
-
-    .principles-section { background: var(--light-pink); padding: 60px 32px; margin: 60px -32px 0; border-radius: 8px; }
-    .principles-content { max-width: 1080px; margin: 0 auto; }
-
-    .info-arch-section { padding: 60px 0; }
-
-    .design-system-section { background: var(--accent-red); color: white; padding: 60px 32px; margin: 60px -32px 0; }
-    .design-system-content { max-width: 1080px; margin: 0 auto; }
-
-    .profile-variations-section { padding: 60px 0; }
-
-    .results-section { padding: 60px 0; }
-    .results-body { font-size: 15px; line-height: 1.35; color: var(--secondary); max-width: 640px; }
-    .results-body p { margin-top: 0; margin-bottom: 0; }
-    .results-body p + p { margin-top: 20px; }
+    /* ── Page-specific themed sections ── */
+    .dark-band { background: #1a1a1a; color: #fff; padding: 60px 32px; margin: 56px -32px 0; }
+    .dark-band p { font-size: 20px; font-style: italic; line-height: 1.4; margin-bottom: 40px; color: #fff; }
+    .pink-band { background: #f5e8e8; padding: 60px 32px; margin: 56px -32px 0; }
+    .red-band  { background: #a72d2d; padding: 60px 32px; margin: 56px -32px 0; }
 
     @media (max-width: 809px) {
-      .old-screens-section { padding: 40px 16px; margin-left: -16px; margin-right: -16px; }
-      .principles-section { padding: 40px 16px; margin-left: -16px; margin-right: -16px; }
-      .design-system-section { padding: 40px 16px; margin-left: -16px; margin-right: -16px; }
+      .dark-band, .pink-band, .red-band { padding: 40px 16px; margin-left: -16px; margin-right: -16px; }
     }
   </style>
 </head>
@@ -77,185 +56,163 @@
 
 <main class="page">
 
-  <header class="case-header reveal" style="display: flex; justify-content: space-between; align-items: flex-start;">
-    <div style="flex: 1;">
-      <h1 class="case-title" style="font-size: 46px; font-weight: 500;">Jeevansathi iOS Redesign</h1>
-      <p style="font-size: 16px; line-height: 1.4; margin-top: 24px; max-width: 640px; color: var(--secondary);">To design a unified experience that feels <span style="color: var(--primary);">simple, intuitive</span> <span style="color: var(--secondary);">and</span> <span style="color: var(--primary);">delightful</span> <span style="color: var(--secondary);">for everyone</span></p>
-    </div>
-    <div class="case-meta" style="margin-top: 0; display: flex; flex-direction: column; gap: 24px;">
-      <div class="case-meta-item">
-        <div class="meta-label">CLIENT:</div>
-        <div class="meta-val">JEEVANSATHI</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">DATE:</div>
-        <div class="meta-val">2020</div>
-      </div>
-      <div class="case-meta-item">
-        <div class="meta-label">ROLE:</div>
-        <div class="meta-val">UI/UX DESIGNER</div>
-      </div>
-    </div>
+  <header class="doc-hero reveal">
+    <h1 class="doc-title">Jeevansathi iOS Redesign</h1>
+    <p class="doc-sub">To design a unified experience that feels simple, intuitive and delightful for everyone</p>
   </header>
 
-  <!-- Overview Section -->
-  <div class="section reveal">
-    <div class="section-label">INTRODUCTION</div>
-    <div class="section-body">
-      <p>Jeevansathi is one of India's largest matrimonial platforms - but its iOS app had not been meaningfully redesigned in over a decade. Features had been patched in over time, but the foundation was broken. iOS contributed only ~10% of total Daily Active Users, retention sat at 40%, and App Store reviews consistently called the experience outdated and hard to use.</p>
-      <p style="color: var(--primary);">Redesigning the Jeevansathi app is imperative to meet the changing needs of users and align with modern aesthetic values. By refreshing the interface, integrating new features, and enhancing accessibility, the redesign ensures that Jeevansathi remains competitive, engaging, and trusted in helping users find their perfect match.</p>
+  <div class="meta-grid reveal">
+    <div>
+      <div class="meta-lbl">Client</div>
+      <div class="meta-val">Jeevansathi</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Year</div>
+      <div class="meta-val">2020</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Role</div>
+      <div class="meta-val">UI/UX Designer</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Platform</div>
+      <div class="meta-val">iOS</div>
     </div>
   </div>
 
-  <!-- Hero Brand Image -->
-  <img src="https://framerusercontent.com/images/5HuSMlLNjzEfgvFkxlWXVpZb7H4.png?width=1200" alt="Jeevansathi Brand" class="section reveal" style="width: 100%; margin-top: 40px; border-radius: 8px;">
-
-  <!-- Problem Section -->
-  <div class="section reveal">
-    <div class="section-label">THE PROBLEM</div>
-    <div class="section-body" style="color: var(--primary);">
-      <ul style="list-style: disc; margin-left: 20px; line-height: 1.35;">
-        <li style="margin-bottom: 0; margin-top: 0;">Despite Jeevansathi's brand recognition, the iOS app had stopped earning user trust. Navigation was buried behind a hamburger menu. Profile cards were inconsistent. UI patterns varied across screens as if built by different teams over different years.</li>
-        <li style="margin-bottom: 0; margin-top: 20px;">The actual user base was more complex than one persona: young professionals searching independently, <span style="color: var(--secondary);">older adults less familiar with digital interfaces, and parents managing profiles on behalf of their children. None of them were being served well.</span></li>
-        <li style="margin-bottom: 0; margin-top: 20px;">iOS share of DAU was only ~10%, despite the platform having a comparable user base on Android. <span style="color: var(--secondary);">The gap wasn't about marketing—it was about experience. Users were landing on a product that felt outdated before they even explored it.</span></li>
-        <li style="margin-bottom: 0; margin-top: 20px;">The App Store rating sat at 4.1, and when we reviewed the reviews in detail, "outdated design" was the most repeated complaint. Users weren't just rating the features—<span style="color: var(--secondary);">they were rating how the app made them feel. Modern apps in adjacent categories were setting a higher visual bar, and Jeevansathi wasn't keeping up.</span></li>
-        <li style="margin-bottom: 0; margin-top: 20px;">Retention was at 40%, which meant 6 in 10 users who downloaded the app never came back after their first session. This wasn't a discovery problem. People were finding the app. They were opening it. And then leaving. The product wasn't giving them a strong enough reason to return — no clear next step, no moment of delight, no sense of progress.</li>
-      </ul>
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Introduction</h2>
+    <div class="sblk-body">
+      <p>Jeevansathi is one of India's largest matrimonial platforms — but its iOS app had not been meaningfully redesigned in over a decade. Features had been patched in over time, but the foundation was broken. iOS contributed only ~10% of total Daily Active Users, retention sat at 40%, and App Store reviews consistently called the experience outdated and hard to use.</p>
+      <p>Redesigning the Jeevansathi app is imperative to meet the changing needs of users and align with modern aesthetic values. By refreshing the interface, integrating new features, and enhancing accessibility, the redesign ensures that Jeevansathi remains competitive, engaging, and trusted in helping users find their perfect match.</p>
     </div>
   </div>
 
-  <!-- Research & Discovery Section -->
-  <div class="section reveal">
-    <div class="section-label">RESEARCH & DISCOVERY</div>
-    <div class="section-body">
-      <p >Understanding our users</p>
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/5HuSMlLNjzEfgvFkxlWXVpZb7H4.png?width=1200" alt="Jeevansathi Brand">
+  </div>
+
+  <div class="sblk reveal">
+    <h2 class="sblk-head">The Problem</h2>
+    <div class="sblk-body">
+      <p>Despite Jeevansathi's brand recognition, the iOS app had stopped earning user trust. Navigation was buried behind a hamburger menu. Profile cards were inconsistent. UI patterns varied across screens as if built by different teams over different years.</p>
+      <p>The actual user base was more complex than one persona: young professionals searching independently, <span style="color:var(--color-text-secondary)">older adults less familiar with digital interfaces, and parents managing profiles on behalf of their children. None of them were being served well.</span></p>
+      <p>iOS share of DAU was only ~10%, despite the platform having a comparable user base on Android. <span style="color:var(--color-text-secondary)">The gap wasn't about marketing — it was about experience. Users were landing on a product that felt outdated before they even explored it.</span></p>
+      <p>The App Store rating sat at 4.1, and when we reviewed the reviews in detail, "outdated design" was the most repeated complaint. <span style="color:var(--color-text-secondary)">Users weren't just rating the features — they were rating how the app made them feel.</span></p>
+      <p>Retention was at 40%, which meant 6 in 10 users who downloaded the app never came back after their first session. The product wasn't giving them a strong enough reason to return — no clear next step, no moment of delight, no sense of progress.</p>
+    </div>
+  </div>
+
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Research &amp; Discovery</h2>
+    <div class="sblk-body">
+      <p>Understanding our users</p>
       <p>Research and analyse</p>
-      <p style="margin-top: 16px;">Define goals and project distributions</p>
-      <p style="margin-top: 8px;">Ideation and brainstorming</p>
-      <p style="margin-top: 16px;">Design and deliver</p>
+      <p>Define goals and project distributions</p>
+      <p>Ideation and brainstorming</p>
+      <p>Design and deliver</p>
     </div>
   </div>
 
-  <!-- Design Challenge Section -->
-  <div class="section reveal">
-    <div class="section-label">DESIGN CHALLENGE</div>
-    <div class="section-body">
-      <p>Exploring Directions</p>
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Design Challenge</h2>
+    <div class="sblk-body">
+      <p>Exploring Directions — before deciding on a visual direction, we stress-tested a wide range of aesthetics. Some pushed toward dating app styles (Tinder, Bumble), others leaned conservative and trust-first. This exploration gave design, PM, and leadership shared context that eliminated debates later.</p>
+      <p>What we rejected: Dating app aesthetics were visually exciting but emotionally wrong. Matrimonial decisions are high-stakes and trust-dependent — the experience needed to feel considered, not casual.</p>
+      <p>What we chose: A modern, clean direction grounded in warmth and clarity. Contemporary enough to feel fresh, restrained enough to feel trustworthy.</p>
     </div>
   </div>
 
-  <!-- Old Screens Section -->
-  <div class="old-screens-section">
-    <div class="old-screens-content">
-      <p class="old-screens-title">Quick look at some of the older iOS app screens</p>
-      <img src="https://framerusercontent.com/images/o7UGxKVSiSI5PmTcNat79CbymY.png?width=3600" alt="Old app screens" style="width: 100%; border-radius: 8px; margin-top: 32px;">
-    </div>
+  <!-- Old screens — dark band -->
+  <div class="dark-band reveal">
+    <p>Quick look at some of the older iOS app screens</p>
+    <img src="https://framerusercontent.com/images/o7UGxKVSiSI5PmTcNat79CbymY.png?width=3600" alt="Old app screens" style="width:100%; border-radius:8px;">
   </div>
 
-  <!-- New Mockups Section -->
-  <div class="section mockups-section reveal">
-    <div class="section-label">NEW DESIGN</div>
-    <img src="https://framerusercontent.com/images/Sy4HAbO8Ng5dQucCfbgtf3LNs4.png?width=1220" alt="New design mockups" style="width: 100%; border-radius: 8px; margin-top: 32px;">
+  <div class="sblk reveal">
+    <h2 class="sblk-head">New Design</h2>
+  </div>
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/Sy4HAbO8Ng5dQucCfbgtf3LNs4.png?width=1220" alt="New design mockups">
   </div>
 
-  <!-- Key Design Decisions Section -->
-  <div class="section reveal">
-    <div class="section-label">KEY DESIGN DECISIONS</div>
-    <div class="section-body">
-      <p style="margin-bottom: 24px;">Rather than starting with a visual direction, we explored a wide range of aesthetics first — some pushed toward dating app styles (Tinder, Bumble), others leaned conservative and trust-first. We even explored extreme directions deliberately, to stress-test our assumptions.</p>
-      <p>This exploration was strategic: by the time we made a direction decision, design, PM, and leadership had seen the full range and understood why we chose what we chose. That shared context eliminated debates later.</p>
-      <p style="margin-top: 16px;">What we rejected: Dating app aesthetics were visually exciting but emotionally wrong. Matrimonial decisions are high-stakes and trust-dependent — the experience needed to feel considered, not casual.</p>
-      <p style="margin-top: 8px;">What we chose: A modern, clean direction grounded in warmth and clarity. Contemporary enough to feel fresh, restrained enough to feel trustworthy.</p>
-    </div>
-  </div>
-
-  <!-- Decision 1: Bottom Navigation -->
-  <div class="section reveal">
-    <div class="section-label">DECISION 1: BOTTOM NAVIGATION</div>
-    <div class="section-body">
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Decision 1 — Bottom Navigation</h2>
+    <div class="sblk-body">
       <p>The existing app relied entirely on a hamburger menu. Our research showed users visited the same four areas in almost every session: browsing matches, checking activity, searching, and messaging. Burying these behind a single tap added friction to the most frequent actions on the platform.</p>
-      <p style="margin-top: 16px;">We introduced a persistent bottom navigation bar with four labeled tabs: Home, Activity, Search, and Messages. This wasn't trend-following — it was grounded in observed behavior. For a platform where users check in multiple times a day, removing even one tap from every session meaningfully impacts retention.</p>
-      <p style="margin-top: 16px;">The result: this single structural change was the primary driver of our retention improvement from 40% to 55%.</p>
+      <p>We introduced a persistent bottom navigation bar with four labeled tabs: Home, Activity, Search, and Messages. For a platform where users check in multiple times a day, removing even one tap from every session meaningfully impacts retention.</p>
+      <p><strong>Result:</strong> this single structural change was the primary driver of our retention improvement from 40% to 55%.</p>
     </div>
   </div>
 
-  <!-- Building Design Systems Section -->
-  <div class="section reveal">
-    <div class="section-label">BUILDING DESIGN SYSTEMS</div>
-    <div class="section-body">
-      <p>After finalizing the theme based on exploration and goals, we moved on to componentizing the design elements for faster and more consistent output. We built an advanced design system using the atomic design principles.</p>
-      <p style="margin-top: 16px;">This involved defining foundational elements like color palettes and typography, followed by creating molecular-level components such as buttons, input fields, list items, and radio buttons. Using these molecules, we developed functional components like dropdowns, profile cards, navigation bars, and forms. This was my first experience contributing to the creation of a design system, and I later took on the responsibility of managing it.</p>
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Building Design Systems</h2>
+    <div class="sblk-body">
+      <p>After finalizing the theme, we moved on to componentizing the design elements for faster and more consistent output. We built an advanced design system using atomic design principles.</p>
+      <p>This involved defining foundational elements like color palettes and typography, followed by creating molecular-level components such as buttons, input fields, list items, and radio buttons. Using these molecules, we developed functional components like dropdowns, profile cards, navigation bars, and forms.</p>
     </div>
   </div>
 
-  <!-- Design Principles Image Section -->
-  <div class="principles-section">
-    <div class="principles-content reveal">
-      <img src="https://framerusercontent.com/images/j5uqBYB2PlKrqVx90O4bXkJCMPU.png?width=3600" alt="Design principles" style="width: 100%; border-radius: 8px;">
-    </div>
+  <!-- Design principles — pink band -->
+  <div class="pink-band reveal">
+    <img src="https://framerusercontent.com/images/j5uqBYB2PlKrqVx90O4bXkJCMPU.png?width=3600" alt="Design principles" style="width:100%; border-radius:8px;">
   </div>
 
-  <!-- Decision 3 & 4: Profile Card Section -->
-  <div class="section reveal">
-    <div class="section-label">DECISION 3: REDESIGNING THE PROFILE CARD</div>
-    <div class="section-body">
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Decision 2 — Redesigning the Profile Card</h2>
+    <div class="sblk-body">
       <p>The profile card is the most consequential surface on a matrimonial platform. Every match decision starts here. We treated it accordingly.</p>
-      <p style="margin-top: 16px;">We explored multiple layout directions - photo-dominant, information-dense, swipeable formats — and tested variations with real users across age groups. The tension was consistent: users wanted emotional connection through the photo, but also needed key information immediately to decide. Too much photo felt shallow. Too much data felt clinical.</p>
-      <p style="margin-top: 16px;">One specific insight shaped the final visual treatment: Jeevansathi has an enormous range of profile photo quality. A light card background made lower-quality photos look worse. We shifted to a subtle dark card background, creating visual consistency regardless of photo quality — and giving the product a more premium feel across the board.</p>
+      <p>We explored multiple layout directions — photo-dominant, information-dense, swipeable formats — and tested variations with real users across age groups. The tension was consistent: users wanted emotional connection through the photo, but also needed key information immediately to decide.</p>
+      <p>One specific insight shaped the final visual treatment: Jeevansathi has an enormous range of profile photo quality. A light card background made lower-quality photos look worse. We shifted to a subtle dark card background, creating visual consistency regardless of photo quality — and giving the product a more premium feel.</p>
     </div>
   </div>
 
-  <!-- Information Architecture Section -->
-  <div class="section info-arch-section reveal">
-    <div class="section-label">INFORMATION ARCHITECTURE</div>
-    <img src="https://framerusercontent.com/images/zKJ90Yv0bpYMTo8GuXinWRBf1c.png?width=3600" alt="Information architecture" style="width: 100%; border-radius: 8px; margin-top: 32px;">
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Information Architecture</h2>
+  </div>
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/zKJ90Yv0bpYMTo8GuXinWRBf1c.png?width=3600" alt="Information architecture">
   </div>
 
-  <!-- Decision 4: Micro-interactions Section -->
-  <div class="section reveal">
-    <div class="section-label">DECISION 4: MICRO-INTERACTIONS & GUIDED ANIMATIONS</div>
-    <div class="section-body">
-      <p>One of Jeevansathi's largest and most underserved segments is parents - many less digitally fluent, more likely to abandon when something doesn't respond as expected.</p>
-      <p style="margin-top: 16px;">We introduced micro-interactions on all primary actions - tapping a button, sending an interest, confirming a match—to provide immediate, visible feedback. These are not decorative. They are functional signals: "this worked." For parents and older users, that feedback is essential to building confidence in the app.</p>
-      <p style="margin-top: 16px;">For first-time users of any age, we designed guided animations within empty states. Rather than a blank screen, the app explains what the section is for and how to get started. This reduced early drop-off by giving users a reason to take their first action instead of a reason to leave.</p>
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Decision 3 — Micro-interactions &amp; Guided Animations</h2>
+    <div class="sblk-body">
+      <p>One of Jeevansathi's largest and most underserved segments is parents — many less digitally fluent, more likely to abandon when something doesn't respond as expected.</p>
+      <p>We introduced micro-interactions on all primary actions — tapping a button, sending an interest, confirming a match — to provide immediate, visible feedback. These are not decorative. They are functional signals: "this worked." For parents and older users, that feedback is essential to building confidence in the app.</p>
+      <p>For first-time users of any age, we designed guided animations within empty states. Rather than a blank screen, the app explains what the section is for and how to get started. This reduced early drop-off by giving users a reason to take their first action instead of a reason to leave.</p>
     </div>
   </div>
 
-  <!-- Design System Section -->
-  <div class="design-system-section">
-    <div class="design-system-content reveal">
-      <img src="https://framerusercontent.com/images/1psSFIoavS441qunNsSCz7KXIRc.png?width=4200" alt="Design system with atomic components" style="width: 100%; border-radius: 8px;">
+  <!-- Design system — red band -->
+  <div class="red-band reveal">
+    <img src="https://framerusercontent.com/images/1psSFIoavS441qunNsSCz7KXIRc.png?width=4200" alt="Design system with atomic components" style="width:100%; border-radius:8px;">
+  </div>
+
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Profile Card Explorations</h2>
+  </div>
+  <div class="img-blk reveal">
+    <img src="https://framerusercontent.com/images/Fgmr4ciRsaWMZztQ0drPociYv4.png?width=3600" alt="Profile card explorations">
+  </div>
+
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Outcome</h2>
+    <div class="sblk-body">
+      <p><strong>DAU Growth:</strong> Contribution of iOS to overall DAU increased by 21%, showing a significant lift in daily engagement after the redesign.</p>
+      <p><strong>Retention Improvement:</strong> Retention rate improved from 40% to 55% within just 40 days, reflecting stronger stickiness and user satisfaction.</p>
+      <p><strong>Ratings Boost:</strong> The iOS app rating jumped from 4.1 to 4.6, driven by the modern design and improved usability. New users especially highlighted the design as a reason for their positive reviews.</p>
+      <p><strong>Positive User Feedback:</strong> Reviews on the App Store praised the cleaner interface, smoother navigation, and the overall improved experience. Many users specifically mentioned the redesign as a "fresh start" for the app.</p>
+      <p><strong>Team Enablement:</strong> The new design system not only improved the user experience but also accelerated development speed, making future iterations and feature launches more seamless.</p>
     </div>
   </div>
 
-  <!-- Profile Card Variations Section -->
-  <div class="section profile-variations-section reveal">
-    <div class="section-label">PROFILE CARD EXPLORATIONS</div>
-    <img src="https://framerusercontent.com/images/Fgmr4ciRsaWMZztQ0drPociYv4.png?width=3600" alt="Profile card explorations" style="width: 100%; border-radius: 8px; margin-top: 32px;">
-  </div>
-
-  <!-- Results Section -->
-  <div class="section results-section reveal">
-    <div class="section-label">WHAT CHANGED AFTER THE REDESIGN</div>
-    <div class="results-body">
-      <p>DAU Growth: Contribution of iOS to overall DAU increased by 21%, showing a significant lift in daily engagement after the redesign.</p>
-      <p>Retention Improvement: Retention rate improved from 40% to 55% within just 40 days, reflecting stronger stickiness and user satisfaction.</p>
-      <p>Ratings Boost: The iOS app rating jumped from 4.1 to 4.6, driven by the modern design and improved usability. New users especially highlighted the design as a reason for their positive reviews.</p>
-      <p>Positive User Feedback: Reviews on the App Store praised the cleaner interface, smoother navigation, and the overall improved experience. Many users specifically mentioned the redesign as a "fresh start" for the app.</p>
-      <p>Foundation for Future Revamps: This redesign set the stage for upcoming improvements in FY 2022–23, including rethinking the browsing experience, adding new monetization features, and introducing Free Chat on Jeevansathi.</p>
-      <p>Increased Trust and Perception: The polished UI gave the brand a more premium feel, strengthening user trust and aligning the app with modern expectations of dating platforms.</p>
-      <p>Team Enablement: The new design system not only improved the user experience but also accelerated development speed, making future iterations and feature launches more seamless.</p>
-    </div>
-  </div>
-
-  <!-- Key Takeaways Section -->
-  <div class="section reveal">
-    <div class="section-label">KEY TAKEAWAYS</div>
-    <div class="section-body">
-      <p>Process is not overhead — it is insurance. The time we spent building the design system before designing screens felt slow at first. It saved us weeks of rework and set up two years of faster product development. Shortcuts at the foundation level compound into problems at every layer above.</p>
-      <p style="margin-top: 16px;">Quantitative data tells you where the problem is. Qualitative data tells you why. Our retention and DAU numbers showed us iOS was underperforming. User interviews told us the app made people feel like the company didn't care about them. We needed both to know what to fix and how.</p>
-      <p style="margin-top: 16px;">On a platform this complex, alignment is a design deliverable. Getting the visual exploration done early and sharing it openly meant that every decision that followed had genuine buy-in, not reluctant sign-off. When stakeholders understand why a direction was chosen, they defend it. When they don't, they second-guess it at launch.</p>
-      <p style="margin-top: 16px;">Good design isn't about making things beautiful. It's about rebuilding trust, solving real problems, and creating experiences people enjoy using again.</p>
+  <div class="sblk reveal" style="padding-bottom:56px;">
+    <h2 class="sblk-head">Retrospective</h2>
+    <div class="sblk-body">
+      <p>Process is not overhead — it is insurance. The time we spent building the design system before designing screens felt slow at first. It saved us weeks of rework and set up two years of faster product development.</p>
+      <p>Quantitative data tells you where the problem is. Qualitative data tells you why. Our retention and DAU numbers showed us iOS was underperforming. User interviews told us the app made people feel like the company didn't care about them. We needed both to know what to fix and how.</p>
+      <p>On a platform this complex, alignment is a design deliverable. Getting the visual exploration done early and sharing it openly meant that every decision that followed had genuine buy-in, not reluctant sign-off.</p>
+      <p>Good design isn't about making things beautiful. It's about rebuilding trust, solving real problems, and creating experiences people enjoy using again.</p>
     </div>
   </div>
 
