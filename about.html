@@ -191,15 +191,15 @@
     /* ─── INFO ROW (Education / Tools / Connect) */
     .info-section {
       display: flex;
-      align-items: flex-start;
-      gap: 32px;
+      flex-direction: column;
+      gap: 40px;
     }
 
     .info-col {
-      flex: 1;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 48px;
     }
 
     .info-col__label {
@@ -208,7 +208,15 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 6px;
+      width: 140px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .info-col__values {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .info-col__value {
@@ -268,7 +276,9 @@
       .hero__bio { font-size: 16px; }
       .exp-outer { flex-direction: column; }
       .about-photo-wrap { width: 100%; height: 220px; }
-      .info-section { flex-direction: column; gap: 32px; }
+      .info-section { gap: 32px; }
+      .info-col { flex-direction: column; gap: 6px; }
+      .info-col__label { width: auto; padding-top: 0; margin-bottom: 4px; }
       .footer { padding: 24px 20px; flex-direction: column; gap: 16px; align-items: flex-start; }
     }
   </style>
@@ -423,11 +433,6 @@
 
       </div><!-- /exp-main -->
 
-      <!-- Right: B&W portrait -->
-      <div class="about-photo-wrap">
-        <img src="https://framerusercontent.com/images/du549tSaZzoR26H1BKE2jh6rHU4.jpg" alt="Randheer Kumar" loading="lazy" />
-      </div>
-
     </section><!-- /exp-outer -->
 
     <!-- EDUCATION / TOOLS / CONNECT -->
@@ -435,28 +440,34 @@
 
       <div class="info-col">
         <span class="info-col__label">Education</span>
-        <span class="info-col__value">B.DES</span>
-        <span class="info-col__value info-col__value--muted">NIFT–National Institute of Fashion Technology</span>
-        <span class="info-col__value info-col__value--muted">2015–2019</span>
+        <div class="info-col__values">
+          <span class="info-col__value">B.DES</span>
+          <span class="info-col__value info-col__value--muted">NIFT–National Institute of Fashion Technology</span>
+          <span class="info-col__value info-col__value--muted">2015–2019</span>
+        </div>
       </div>
 
       <div class="info-col">
         <span class="info-col__label">Tools</span>
-        <span class="info-col__value">Figma</span>
-        <span class="info-col__value">Framer</span>
-        <span class="info-col__value">Illustrator</span>
-        <span class="info-col__value">Photoshop</span>
-        <span class="info-col__value">Adobe XD</span>
-        <span class="info-col__value">After Effects</span>
+        <div class="info-col__values">
+          <span class="info-col__value">Figma</span>
+          <span class="info-col__value">Framer</span>
+          <span class="info-col__value">Illustrator</span>
+          <span class="info-col__value">Photoshop</span>
+          <span class="info-col__value">Adobe XD</span>
+          <span class="info-col__value">After Effects</span>
+        </div>
       </div>
 
       <div class="info-col">
         <span class="info-col__label">Connect Me</span>
-        <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:randheerkumar149@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">Dribbble</a>
-        <a href="https://www.instagram.com/randheerrd/" target="_blank" rel="noopener">Instagram</a>
+        <div class="info-col__values">
+          <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:randheerkumar149@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">Dribbble</a>
+          <a href="https://www.instagram.com/randheerrd/" target="_blank" rel="noopener">Instagram</a>
+        </div>
       </div>
 
     </section>
