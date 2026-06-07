@@ -31,9 +31,11 @@
     /* ─── NAV (fixed) ────────────────────────── */
     .site-nav {
       position: fixed;
-      top: 24px; left: 32px; right: 32px;
+      top: 0; left: 0; right: 0;
+      padding: 24px 64px;
       display: flex; justify-content: space-between; align-items: flex-start;
       z-index: 100;
+      background: #fff;
       transition: transform 0.3s ease;
     }
     .site-nav--hidden { transform: translateY(-120px); }
@@ -55,7 +57,7 @@
     body.menu-open .close-icon  { opacity: 1; pointer-events: auto; }
 
     /* menu panel */
-    .menu-panel { position: fixed; top: 24px; right: 32px; width: 240px; background: var(--bg); border: 1px solid var(--border); padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s cubic-bezier(0.4,0,0.2,1); z-index: 999; pointer-events: none; }
+    .menu-panel { position: fixed; top: 24px; right: 64px; width: 240px; background: var(--bg); border: 1px solid var(--border); padding: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 0; min-height: 280px; transform: translateX(calc(100% + 40px)); opacity: 0; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s cubic-bezier(0.4,0,0.2,1); z-index: 999; pointer-events: none; }
     body.menu-open .menu-panel { transform: translateX(0); opacity: 1; pointer-events: auto; }
     .menu-links-row { display: flex; flex-direction: row; align-items: flex-start; gap: 50px; width: 100%; }
     .nav-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -75,7 +77,7 @@
     /* ─── PAGE ───────────────────────────────── */
     .about-page {
       max-width: 960px;
-      padding: 130px 32px 80px;
+      padding: 130px 64px 80px;
       display: flex;
       flex-direction: column;
       gap: 80px;
@@ -244,7 +246,7 @@
     /* ─── FOOTER ─────────────────────────────── */
     .footer {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 24px 32px;
+      padding: 24px 64px;
       border-top: 1px solid var(--border);
       margin-top: 32px; width: 100%;
     }
@@ -259,15 +261,15 @@
 
     /* ─── RESPONSIVE ─────────────────────────── */
     @media (max-width: 809px) {
-      .site-nav { left: 16px; right: 16px; }
-      .menu-panel { right: 16px; width: calc(100vw - 32px); max-width: 240px; }
-      .about-page { padding: 100px 16px 60px; gap: 56px; }
+      .site-nav { padding: 24px 20px; }
+      .menu-panel { right: 20px; width: calc(100vw - 40px); max-width: 240px; }
+      .about-page { padding: 120px 20px 60px; gap: 56px; }
       .hero__title { font-size: 36px; }
       .hero__bio { font-size: 16px; }
       .exp-outer { flex-direction: column; }
       .about-photo-wrap { width: 100%; height: 220px; }
       .info-section { flex-direction: column; gap: 32px; }
-      footer { padding: 24px 16px; flex-direction: column; gap: 16px; align-items: flex-start; }
+      .footer { padding: 24px 20px; flex-direction: column; gap: 16px; align-items: flex-start; }
     }
   </style>
 </head>
