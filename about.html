@@ -45,7 +45,9 @@
       top: 24px; left: 32px; right: 32px;
       display: flex; justify-content: space-between; align-items: flex-start;
       z-index: 100;
+      transition: transform 0.3s ease;
     }
+    .site-nav--hidden { transform: translateY(-120px); }
     .nav-logo { display: flex; flex-direction: column; gap: 2px; }
     .nav-logo__name { font-size: 14px; font-weight: 400; color: var(--color-text);  line-height: 1.35; }
     .nav-logo__role { font-size: 14px; font-weight: 400; color: var(--color-muted); line-height: 1.35; }
@@ -423,6 +425,7 @@
       });
     });
   }());
+  (function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
   </script>
 </body>
 </html>

@@ -327,6 +327,7 @@
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
 (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+(function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
 </script>
 </body>
 </html>
