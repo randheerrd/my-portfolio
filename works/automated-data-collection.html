@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Automated Data Collection System — Case Study by Randheer Kumar">
+  <title>Automated Data Collection — Randheer Kumar</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./_shared.css">
+  <style>
+    /* Override shared centering */
+    .page { margin: 0; max-width: 960px; }
+
+    /* ── Hero ── */
+    .adc-hero {
+      background: #111;
+      padding: 80px 32px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      position: relative;
+    }
+    .adc-hero__eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 40px;
+    }
+    .adc-hero__title {
+      font-size: 52px;
+      font-weight: 400;
+      color: #fff;
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+    }
+    .adc-hero__sub {
+      position: absolute;
+      bottom: 28px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Intro two-col ── */
+    .adc-intro {
+      display: flex;
+      gap: 120px;
+      padding: 56px 0 48px;
+      align-items: flex-start;
+    }
+    .adc-intro__body { flex: 1; min-width: 0; }
+    .adc-intro__meta {
+      width: 200px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── Image blocks ── */
+    .adc-img {
+      width: 100%;
+      background: #111;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .adc-img img { width: 100%; display: block; }
+    .adc-img--placeholder {
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.08);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* ── Bullet list ── */
+    .adc-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 680px;
+    }
+    .adc-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      line-height: 1.5;
+    }
+    .adc-list li::before {
+      content: "—";
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* ── Carousel ── */
+    .adc-carousel { margin-top: 40px; }
+    .adc-carousel__track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .adc-carousel__track::-webkit-scrollbar { display: none; }
+    .adc-carousel__slide {
+      flex-shrink: 0;
+      width: 100%;
+      scroll-snap-align: start;
+      background: #f4f4f4;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .adc-carousel__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .adc-carousel__nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .adc-carousel__btn {
+      width: 36px; height: 36px;
+      background: var(--color-text-primary);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px;
+      transition: opacity .15s;
+      font-family: inherit;
+    }
+    .adc-carousel__btn:hover { opacity: 0.6; }
+
+    /* ── Responsive ── */
+    @media (max-width: 809px) {
+      .adc-hero { padding: 64px 16px 48px; min-height: 320px; }
+      .adc-hero__title { font-size: 32px; }
+      .adc-intro { flex-direction: column; gap: 40px; }
+      .adc-intro__meta { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
+  </a>
+  <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+    <div class="burger-icon"><span></span><span></span></div>
+    <div class="close-icon"></div>
+  </button>
+</nav>
+
+<nav class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-links-row">
+    <div class="nav-links">
+      <a href="../"><p>Home</p></a>
+      <a href="../about.html"><p>About</p></a>
+      <a href="../work.html"><p>Work</p></a>
+      <a href="../playground.html"><p>Playground</p></a>
+    </div>
+    <div class="close-btn-col" id="closeBtn" role="button" aria-label="Close menu">
+      <div class="x-icon"></div>
+    </div>
+  </div>
+  <div class="menu-spacer"></div>
+  <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
+</nav>
+
+<!-- Hero (full-width, outside page container) -->
+<div class="adc-hero">
+  <p class="adc-hero__eyebrow">PortfolioIQ</p>
+  <h1 class="adc-hero__title">Automated Data<br>Collection System</h1>
+  <p class="adc-hero__sub">Sr. Product Designer · Web App · 2024</p>
+</div>
+
+<main class="page">
+
+  <!-- Intro -->
+  <div class="adc-intro reveal">
+    <div class="adc-intro__body">
+      <div class="section-label">Introduction</div>
+      <div class="section-body">
+        <p>PortfolioIQ needed a reliable and scalable way to collect data on portfolio companies. Analysts were spending hours manually pulling data from public sources, news articles, and company websites — copying it into spreadsheets and CRM tools. There was no standardised process, leading to inconsistencies and duplicated effort across the team.</p>
+        <p>The goal was to build an Automated Data Collection system that could gather, structure, and surface relevant company data automatically — reducing manual effort and ensuring the team always had accurate, up-to-date information.</p>
+      </div>
+    </div>
+    <div class="adc-intro__meta">
+      <div class="case-meta-item">
+        <div class="meta-label">Client</div>
+        <div class="meta-val">PortfolioIQ</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="meta-label">Year</div>
+        <div class="meta-val">2024</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="meta-label">Role</div>
+        <div class="meta-val">UI/UX Designer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover image -->
+  <div class="adc-img adc-img--placeholder reveal">cover image</div>
+
+  <!-- The Problem -->
+  <div class="section reveal">
+    <div class="divider"></div>
+    <div style="padding-top: 40px;">
+      <div class="section-label">The Problem</div>
+      <div class="section-body">
+        <p>Analysts at PortfolioIQ were manually gathering data from dozens of sources for each portfolio company — pulling from Crunchbase, news sites, LinkedIn, and internal documents. This process was slow, error-prone, and created bottlenecks during reporting cycles and board meeting preparation.</p>
+        <p>Without a centralised, automated pipeline, data stayed siloed in individual spreadsheets, making it hard to track changes over time or compare companies at scale.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Design Goals -->
+  <div class="section reveal">
+    <div class="divider"></div>
+    <div style="padding-top: 40px;">
+      <div class="section-label">Design Goals</div>
+      <div class="section-body">
+        <p>The core UX objective was to create a system that surfaced the right data at the right time — without overwhelming the user. Analysts needed to configure collection rules, monitor ingestion status, and review flagged items without needing engineering support.</p>
+      </div>
+      <ul class="adc-list">
+        <li>Reduce manual data entry and research time for analysts.</li>
+        <li>Provide transparency into what data is being collected and from where.</li>
+        <li>Allow easy configuration of sources and update frequency.</li>
+        <li>Surface anomalies and new signals automatically.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="adc-carousel reveal">
+    <div class="adc-carousel__track" id="adc-track">
+      <div class="adc-carousel__slide"></div>
+      <div class="adc-carousel__slide"></div>
+      <div class="adc-carousel__slide"></div>
+      <div class="adc-carousel__slide"></div>
+    </div>
+    <div class="adc-carousel__nav">
+      <button class="adc-carousel__btn" id="adc-prev">&#8592;</button>
+      <button class="adc-carousel__btn" id="adc-next">&#8594;</button>
+    </div>
+  </div>
+
+  <!-- Impact -->
+  <div class="section reveal">
+    <div class="divider"></div>
+    <div style="padding-top: 40px;">
+      <div class="section-label">Impact on Workflow</div>
+      <div class="section-body">
+        <p>The Automated Data Collection system significantly reduced the time analysts spent on manual research. With sources configured once, updates flowed in continuously — giving the team a live view of portfolio activity without switching tools.</p>
+        <p>For the business, it improved data coverage across the portfolio, reduced reporting preparation time, and positioned PortfolioIQ as a more intelligent and proactive platform for its users.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second image -->
+  <div class="adc-img adc-img--placeholder reveal" style="margin-top: 40px;">detail image</div>
+
+  <!-- Closing -->
+  <div class="section reveal" style="padding: 56px 0 40px;">
+    <div class="section-body">
+      <p>The Automated Data Collection system helped transform PortfolioIQ from a reactive reporting tool into a proactive intelligence platform. By removing manual research bottlenecks and centralising data ingestion, we gave analysts and partners a faster, more reliable way to stay informed — without the overhead of maintaining spreadsheets or chasing down sources.</p>
+    </div>
+  </div>
+
+  <!-- Next work -->
+  <a class="next-work reveal" href="./chat-ai.html">
+    <div>
+      <div class="next-label">NEXT PROJECT</div>
+      <div class="next-title">Chat-AI →</div>
+    </div>
+  </a>
+
+  <footer class="footer">
+    <span class="footer-copy">©2026 randheer kumar</span>
+    <nav class="footer-links" aria-label="Social links">
+      <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GITHUB</a>
+      <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+      <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+    </nav>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var track = document.getElementById('adc-track');
+  var prev  = document.getElementById('adc-prev');
+  var next  = document.getElementById('adc-next');
+  function scroll(dir) {
+    var w = (track.firstElementChild.offsetWidth + 12);
+    track.scrollBy({ left: dir * w, behavior: 'smooth' });
+  }
+  prev.addEventListener('click', function(){ scroll(-1); });
+  next.addEventListener('click', function(){ scroll(1); });
+}());
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
+(function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+</script>
+</body>
+</html>
