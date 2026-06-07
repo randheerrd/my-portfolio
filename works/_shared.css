@@ -190,7 +190,7 @@ body.menu-open .menu-panel {
 .doc-sub2  { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-top: 6px; max-width: 480px; font-style: italic; }
 
 /* ─── META GRID ─── */
-.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 24px; padding: 36px 0 48px; border-top: 1px solid var(--color-border); }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 24px; padding: 36px 0 48px; }
 .meta-lbl  { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 8px; }
 .meta-val  { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
 
