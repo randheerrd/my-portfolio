@@ -29,8 +29,10 @@
 
     /* ── Nav ──────────────────────────────────── */
     .site-nav {
+      position: fixed;
+      top: 24px; left: 32px; right: 32px;
       display: flex; align-items: flex-start; justify-content: space-between;
-      padding: 24px 32px;
+      z-index: 100;
     }
     .nav-logo { display: flex; flex-direction: column; gap: 2px; }
     .nav-logo__name { font-size: 14px; font-weight: 400; color: var(--primary); line-height: 1.35; }
@@ -68,7 +70,7 @@
     .menu-cta:hover { opacity: .8; }
 
     /* ── Page ─────────────────────────────────── */
-    .main { padding-top: 0; }
+    .main { padding-top: 72px; }
 
     .pg-head { padding: 24px 32px 16px; }
     .label { font-size: 12px; text-transform: uppercase; color: var(--secondary); }
@@ -133,7 +135,7 @@
       .pg-grid { column-count: 2; }
     }
     @media (max-width: 809px) {
-      .site-nav { padding: 20px 16px; }
+      .site-nav { left: 16px; right: 16px; }
       .menu-panel { right: 16px; width: calc(100vw - 32px); max-width: 240px; }
       .pg-head { padding: 20px 16px 12px; }
       .footer { padding: 20px 16px; }
