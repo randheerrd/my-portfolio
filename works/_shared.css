@@ -249,5 +249,6 @@ body.menu-open .menu-panel {
   .num-item  { grid-template-columns: 18px 1fr; gap: 10px; }
   .quote-blk p { font-size: 18px; }
   .img-blk, .img-blk--dark { margin-top: 32px; }
+  .img-blk img, .img-blk--dark img { height: auto !important; object-fit: contain !important; }
   .sblk { padding-top: 40px; }
 }
