@@ -183,7 +183,7 @@ body.menu-open .menu-panel {
 .menu-cta:hover { opacity: 0.8; }
 
 /* ─── PAGE LAYOUT ─── */
-.page { padding: 0 64px 0; max-width: 960px; margin: 0; }
+.page { padding: 0 64px 0; max-width: 960px; margin: 0 auto; }
 
 /* ─── CASE STUDY HERO ─── */
 .doc-hero  { padding: 164px 0 48px; }
