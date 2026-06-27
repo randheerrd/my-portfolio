@@ -150,7 +150,7 @@
     }
 
     /* ─── Skills ─────────────── */
-    .skills { padding: 60px 0 48px; }
+    .skills { padding: 72px 0 0; }
     .skills .label { padding-bottom: 24px; }
     .skills-title { font-size: 28px; font-weight: 500; color: var(--primary); line-height: 1.2; margin-bottom: 32px; }
     .skills-table { border: 1px solid var(--border); overflow: hidden; }
@@ -164,7 +164,7 @@
     .skill-desc { font-size: 14px; color: var(--muted); line-height: 1.6; flex: 1; }
 
     /* ─── Works ──────────────── */
-    .works { margin-top: 72px; padding-bottom: 80px; }
+    .works { padding-top: 72px; }
     .works .label { padding-bottom: 8px; }
 
     /* Header row */
@@ -238,7 +238,7 @@
     .info-role { font-size: 14px; line-height: 1.4; color: var(--muted); }
 
     /* ─── Projects ─────────────── */
-    .projects { padding: 60px 0 32px; }
+    .projects { padding: 72px 0 0; }
     .projects .label { padding-bottom: 16px; }
 
     /* Horizontal card: image left 220×120, text right — no borders, Framer uses gap */
@@ -294,8 +294,9 @@
     /* ─── Tablet (810–1199px) ─── */
     @media (max-width: 1199px) {
       .hero-text { font-size: 18px; }
+      .hero-current { font-size: 18px; }
       .info-section { padding: 50px 0 32px; }
-      .projects { padding: 50px 0 32px; }
+      .projects { padding-top: 72px; }
     }
 
     /* ─── Mobile (≤809px) ─────── */
@@ -305,9 +306,10 @@
       .menu-panel { right: 20px; width: calc(100vw - 40px); max-width: 240px; }
       .hero { padding-top: 156px; }
       .hero-text { font-size: 18px; max-width: 100%; }
+      .hero-current { font-size: 18px; }
 
       .works-hdr { display: none; }
-      .works { padding-bottom: 80px; }
+      .works { padding-top: 72px; }
       .work-row  { margin: 0 -20px; padding: 0 20px; height: 48px; gap: 0; justify-content: space-between; }
       .work-l    { max-width: none; flex: none; }
       .work-r    { flex: none; justify-content: flex-end; }
@@ -316,8 +318,8 @@
       .divider { margin: 0 -20px; }
 
       .info-section { padding: 40px 0 32px; }
-      .projects { padding: 40px 0 32px; }
-      .skills { padding: 40px 0 32px; }
+      .projects { padding-top: 72px; }
+      .skills { padding-top: 72px; }
       .skill-row { flex-direction: column; gap: 8px; padding: 20px; }
       .skill-name { width: 100%; }
       .proj-card { flex-direction: column; }
