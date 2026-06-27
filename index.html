@@ -112,7 +112,7 @@
     .hero-text {
       font-size: 20px; font-weight: 400;
       line-height: 1.2; letter-spacing: 0;
-      max-width: 464px;
+      max-width: 468px;
     }
     /* Two-tone: .hero-text wraps two color segments.
        JS splits each into char spans; colors are read from
@@ -125,6 +125,8 @@
       transform: translateY(10px);
     }
     .hero-text .word { white-space: nowrap; }
+    /* space chars sit directly on .hero-text — inline + normal whitespace so they collapse at line breaks */
+    .hero-text > .char { display: inline; white-space: normal; }
 
     .hero-current {
       margin-top: 10px;
