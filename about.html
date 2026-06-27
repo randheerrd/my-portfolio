@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="About Randheer Kumar — Product Designer with a product focused, data driven approach." />
-  <title>About — Randheer Kumar</title>
+  <meta name="description" content="About Randheer Kumar | Product Designer with a product focused, data driven approach." />
+  <title>About | Randheer Kumar</title>
 
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet" />
@@ -253,6 +253,20 @@
     .info-col a:hover::after { width: 100%; }
 
     /* ─── FOOTER ─────────────────────────────── */
+    /* ─── Skills ─────────────── */
+    .skills { padding: 60px 0 48px; }
+    .skills-label { font-size: 12px; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+    .skills-title { font-size: 28px; font-weight: 500; color: var(--text); line-height: 1.2; margin-bottom: 32px; }
+    .skills-table { border: 1px solid var(--border); overflow: hidden; }
+    .skill-row {
+      display: flex; gap: 40px; align-items: flex-start;
+      padding: 24px 28px;
+      border-top: 1px solid var(--border);
+    }
+    .skill-row:first-child { border-top: none; }
+    .skill-name { font-size: 14px; font-weight: 500; color: var(--text); width: 220px; flex-shrink: 0; line-height: 1.5; }
+    .skill-desc { font-size: 14px; color: var(--muted); line-height: 1.6; flex: 1; }
+
     .footer {
       display: flex; justify-content: space-between; align-items: center;
       padding: 24px 64px;
@@ -281,6 +295,9 @@
       .info-col { flex-direction: column; gap: 6px; }
       .info-col__label { width: auto; padding-top: 0; margin-bottom: 4px; }
       .footer { padding: 24px 20px; flex-direction: column; gap: 16px; align-items: flex-start; }
+      .skills { padding: 40px 0 32px; }
+      .skill-row { flex-direction: column; gap: 8px; padding: 20px; }
+      .skill-name { width: 100%; }
     }
   </style>
 </head>
@@ -435,6 +452,37 @@
       </div><!-- /exp-main -->
 
     </section><!-- /exp-outer -->
+
+    <!-- ─── What I'm good at ─── -->
+    <section class="skills reveal">
+      <p class="skills-label">WHAT I'M GOOD AT</p>
+      <div class="skills-table">
+        <div class="skill-row">
+          <div class="skill-name">Design systems at scale</div>
+          <div class="skill-desc">Own the design system at Synaptic. Components and tokens are so well structured and mapped that engineers hit about 95% design fidelity from a single prompt, no detailed handoff needed.</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Zero-to-one ownership</div>
+          <div class="skill-desc">Shipped real products and features from zero to one across four platforms: Naukrigulf, the Jeevansathi iOS app, Synaptic's mobile app, and PortfolioIQ.</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">AI-native building</div>
+          <div class="skill-desc">Direct Claude Code, Codex, Replit, and Lovable to ship real, working software. One self-built product picked up 18 organic signups with zero ad spend.</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Research before pixels</div>
+          <div class="skill-desc">Start from primary sources, not assumptions, competitive teardowns and persona work grounded in what's actually true, not what's convenient.</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Brand, illustration, and motion</div>
+          <div class="skill-desc">Trained at NIFT, shaped early by branding and packaging work at Duet Design Studio and Phool.co, still runs Synaptic's marketing design today.</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Team and cross-functional leadership</div>
+          <div class="skill-desc">Lead a team of three across visual and marketing design, and work closely with engineering through implementation rather than handing off a file.</div>
+        </div>
+      </div>
+    </section>
 
     <!-- EDUCATION / TOOLS / CONNECT -->
     <section class="info-section reveal">

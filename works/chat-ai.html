@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <meta name="description" content="Chat-AI — Case Study by Randheer Kumar">
-  <title>Chat-AI — Randheer Kumar</title>
+  <meta name="description" content="Chat-AI | Case Study by Randheer Kumar">
+  <title>Chat-AI | Randheer Kumar</title>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
@@ -46,7 +46,7 @@
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
     <h1 class="doc-title">Chat-AI for PortfolioIQ</h1>
-    <p class="doc-sub">Designing a conversational intelligence layer that lets analysts and partners query their entire portfolio in plain English — no exports, no dashboards, no waiting.</p>
+    <p class="doc-sub">Designing a conversational intelligence layer that lets analysts and partners query their entire portfolio in plain English, no exports, no dashboards, no waiting.</p>
     <p class="doc-sub2">A story of turning manual, Excel-heavy workflows into instant, data-grounded conversations.</p>
   </header>
 
@@ -74,9 +74,9 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Introduction</h2>
     <div class="sblk-body">
-      <p>PortfolioIQ is an investment intelligence platform used by analysts and partners to track and act on portfolio company data. The platform already had strong company profiles and a data collection pipeline — but extracting insight from that data still required manual work.</p>
-      <p>Analysts who wanted to answer a simple question — "Which of our companies grew ARR fastest last quarter?" — had to export to Excel, build pivot tables, and format charts before sharing a single number. Partners had no self-service path at all.</p>
-      <p><strong>Chat-AI is the conversational layer we built on top of that data. Ask a question in plain English. Get a structured, data-grounded answer — with charts, breakdowns, and follow-up capability — in seconds.</strong></p>
+      <p>PortfolioIQ is an investment intelligence platform used by analysts and partners to track and act on portfolio company data. The platform already had strong company profiles and a data collection pipeline, but extracting insight from that data still required manual work.</p>
+      <p>Analysts who wanted to answer a simple question. "Which of our companies grew ARR fastest last quarter?", had to export to Excel, build pivot tables, and format charts before sharing a single number. Partners had no self-service path at all.</p>
+      <p><strong>Chat-AI is the conversational layer we built on top of that data. Ask a question in plain English. Get a structured, data-grounded answer, with charts, breakdowns, and follow-up capability, in seconds.</strong></p>
     </div>
   </div>
 
@@ -89,7 +89,7 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Problem</h2>
     <div class="sblk-body">
-      <p>The data existed in PortfolioIQ. The problem was access. Getting answers required knowing where to look, how the schema was structured, and how to build a query — skills analysts had, but not partners, and not in the middle of a meeting.</p>
+      <p>The data existed in PortfolioIQ. The problem was access. Getting answers required knowing where to look, how the schema was structured, and how to build a query, skills analysts had, but not partners, and not in the middle of a meeting.</p>
       <p>The problem had three distinct layers, each pointing at a different kind of failure in the existing experience.</p>
     </div>
     <div class="num-list">
@@ -131,21 +131,21 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Research &amp; Context</h2>
     <div class="sblk-body">
-      <p>I ran structured sessions with three analysts and two partners, focusing specifically on moments where they needed data but couldn't get it fast enough. I wasn't looking for feature requests — I was mapping the gap between the question and the answer.</p>
+      <p>I ran structured sessions with three analysts and two partners, focusing specifically on moments where they needed data but couldn't get it fast enough. I wasn't looking for feature requests. I was mapping the gap between the question and the answer.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Most questions were asked too late or not at all</h4>
-          <p>Analysts said they often thought of a data question mid-meeting but didn't ask it because they knew the lookup would take 10–15 minutes. The friction wasn't in the answer — it was in the cost of asking.</p>
+          <p>Analysts said they often thought of a data question mid-meeting but didn't ask it because they knew the lookup would take 10–15 minutes. The friction wasn't in the answer, it was in the cost of asking.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Trust in AI output required source visibility</h4>
-          <p>Both analysts and partners were skeptical of AI-generated numbers without seeing where they came from. A response that showed "ARR grew 14.6%" was not trusted on its own — but the same number with a company-by-company breakdown was accepted immediately.</p>
+          <p>Both analysts and partners were skeptical of AI-generated numbers without seeing where they came from. A response that showed "ARR grew 14.6%" was not trusted on its own, but the same number with a company-by-company breakdown was accepted immediately.</p>
         </div>
       </div>
       <div class="num-item">
@@ -159,7 +159,7 @@
         <div class="num-n">04</div>
         <div class="num-body">
           <h4>Partners wanted autonomy, not reports</h4>
-          <p>Partners weren't asking for better-formatted reports — they wanted to explore the data themselves, at their own pace, without scheduling a call with an analyst. The self-service aspect was the core value proposition for this user group.</p>
+          <p>Partners weren't asking for better-formatted reports, they wanted to explore the data themselves, at their own pace, without scheduling a call with an analyst. The self-service aspect was the core value proposition for this user group.</p>
         </div>
       </div>
     </div>
@@ -174,28 +174,28 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Design Goals</h2>
     <div class="sblk-body">
-      <p>Three goals shaped every design decision. They were chosen based on the research findings and validated against the team's constraints — a tight timeline, a shared codebase with the rest of PortfolioIQ, and a user base that was skeptical of AI features.</p>
+      <p>Three goals shaped every design decision. They were chosen based on the research findings and validated against the team's constraints, a tight timeline, a shared codebase with the rest of PortfolioIQ, and a user base that was skeptical of AI features.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Zero-setup querying</h4>
-          <p>Analysts should be able to ask any question about portfolio data in plain English without knowing the underlying data schema. No SQL, no filters, no export steps — just a question and an answer.</p>
+          <p>Analysts should be able to ask any question about portfolio data in plain English without knowing the underlying data schema. No SQL, no filters, no export steps, just a question and an answer.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Trustworthy responses with visible sources</h4>
-          <p>Every answer needed to show its work — where the number came from, which companies contributed, and how confident the system was. An answer without a source would be treated like a hallucination, regardless of accuracy.</p>
+          <p>Every answer needed to show its work, where the number came from, which companies contributed, and how confident the system was. An answer without a source would be treated like a hallucination, regardless of accuracy.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Progressive complexity</h4>
-          <p>Simple questions should get simple answers. Complex ones should expand naturally — first a summary, then a chart, then a table, then a drill-down — without requiring the analyst to specify the format upfront.</p>
+          <p>Simple questions should get simple answers. Complex ones should expand naturally, first a summary, then a chart, then a table, then a drill-down, without requiring the analyst to specify the format upfront.</p>
         </div>
       </div>
     </div>
@@ -216,7 +216,7 @@
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Chat interface over a new analytics dashboard</h4>
-          <p>The obvious solution was a new BI dashboard — filters, saved views, charts. We rejected it. A new dashboard requires learning, configuration, and buy-in. A chat interface requires nothing: analysts already know how to ask questions. The interface disappeared and the data came forward.</p>
+          <p>The obvious solution was a new BI dashboard, filters, saved views, charts. We rejected it. A new dashboard requires learning, configuration, and buy-in. A chat interface requires nothing: analysts already know how to ask questions. The interface disappeared and the data came forward.</p>
         </div>
       </div>
       <div class="num-item">
@@ -230,14 +230,14 @@
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Explicit uncertainty over false confidence</h4>
-          <p>When the system doesn't have enough data to answer confidently, it says so explicitly — rather than fabricating a number. Early prototypes always returned an answer. Testing showed this destroyed trust faster than any other failure mode. Honest uncertainty built more credibility than confident inaccuracy.</p>
+          <p>When the system doesn't have enough data to answer confidently, it says so explicitly, rather than fabricating a number. Early prototypes always returned an answer. Testing showed this destroyed trust faster than any other failure mode. Honest uncertainty built more credibility than confident inaccuracy.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">04</div>
         <div class="num-body">
           <h4>Persistent chat history for institutional memory</h4>
-          <p>Conversations are saved, searchable, and shareable. An analyst who asked "What's our exposure to late-stage SaaS companies?" three weeks ago can find it, share it with a partner, and pick up where they left off — or see how the answer has changed with new data.</p>
+          <p>Conversations are saved, searchable, and shareable. An analyst who asked "What's our exposure to late-stage SaaS companies?" three weeks ago can find it, share it with a partner, and pick up where they left off, or see how the answer has changed with new data.</p>
         </div>
       </div>
     </div>
@@ -253,7 +253,7 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Outcome</h2>
     <div class="sblk-body">
-      <p>Chat-AI became one of PortfolioIQ's most-used features within the first month of launch. Partners who previously had to request reports from analysts started querying the portfolio themselves — directly, at any hour, without scheduling a call.</p>
+      <p>Chat-AI became one of PortfolioIQ's most-used features within the first month of launch. Partners who previously had to request reports from analysts started querying the portfolio themselves, directly, at any hour, without scheduling a call.</p>
       <p>Analyst-generated ad hoc reports dropped significantly as self-service usage increased. More importantly, the nature of meetings changed: instead of presenting pre-prepared data, analysts and partners started exploring questions together in real time, using Chat-AI as a shared thinking tool rather than a reporting layer.</p>
     </div>
   </div>
@@ -268,8 +268,8 @@
   <div class="sblk reveal" style="padding-bottom: 56px;">
     <h2 class="sblk-head">Retrospective</h2>
     <div class="sblk-body">
-      <p>The hardest part wasn't designing the chat interface — it was deciding what the system should say when it didn't know the answer. We went through four versions of the uncertainty state before landing on language that felt honest without feeling broken. The framing that worked: "I don't have enough data to answer this confidently — here's what I do know."</p>
-      <p>If I were doing this again, I'd invest more time in the onboarding experience. First-time users consistently under-used the feature because they didn't know what kinds of questions it could answer. A set of starter prompts tuned to each user's actual portfolio data — not generic examples — would have made the first session far more valuable.</p>
+      <p>The hardest part wasn't designing the chat interface, it was deciding what the system should say when it didn't know the answer. We went through four versions of the uncertainty state before landing on language that felt honest without feeling broken. The framing that worked: "I don't have enough data to answer this confidently, here's what I do know."</p>
+      <p>If I were doing this again, I'd invest more time in the onboarding experience. First-time users consistently under-used the feature because they didn't know what kinds of questions it could answer. A set of starter prompts tuned to each user's actual portfolio data, not generic examples, would have made the first session far more valuable.</p>
     </div>
   </div>
 

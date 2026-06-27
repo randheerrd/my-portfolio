@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <meta name="description" content="Automated Data Collection System — Case Study by Randheer Kumar">
-  <title>Automated Data Collection — Randheer Kumar</title>
+  <meta name="description" content="Automated Data Collection System | Case Study by Randheer Kumar">
+  <title>Automated Data Collection | Randheer Kumar</title>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
@@ -81,7 +81,7 @@
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
     <h1 class="doc-title">Automated Data Collection System</h1>
-    <p class="doc-sub">Designing a configurable, analyst-owned data pipeline for PortfolioIQ — so investment teams always have fresh company signals without the manual research overhead.</p>
+    <p class="doc-sub">Designing a configurable, analyst-owned data pipeline for PortfolioIQ, so investment teams always have fresh company signals without the manual research overhead.</p>
     <p class="doc-sub2">A story of building trust into automation for people whose job depends on getting the numbers right.</p>
   </header>
 
@@ -110,8 +110,8 @@
     <h2 class="sblk-head">Introduction</h2>
     <div class="sblk-body">
       <p>PortfolioIQ is an investment intelligence platform that helps analysts and partners at investment firms track, manage, and act on portfolio company data. The platform covers deal flow, company profiles, reporting, and team collaboration.</p>
-      <p>This case study covers one specific feature within that platform — an Automated Data Collection system. Analysts were spending hours every week manually pulling signals from public sources and copying them into spreadsheets. There was no standardised process, no shared record, and no way to catch what you didn't already know to look for.</p>
-      <p><strong>My challenge was to design a transparent, configurable collection pipeline that non-technical analysts could own themselves — and trust enough to use in board presentations.</strong></p>
+      <p>This case study covers one specific feature within that platform, an Automated Data Collection system. Analysts were spending hours every week manually pulling signals from public sources and copying them into spreadsheets. There was no standardised process, no shared record, and no way to catch what you didn't already know to look for.</p>
+      <p><strong>My challenge was to design a transparent, configurable collection pipeline that non-technical analysts could own themselves, and trust enough to use in board presentations.</strong></p>
     </div>
   </div>
 
@@ -122,9 +122,9 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Why We Built This</h2>
     <div class="sblk-body">
-      <p>PortfolioIQ already had strong company profile pages. The problem was keeping them current. Updating a profile meant an analyst manually searching for funding announcements, leadership changes, product news, and market signals — then copying it in. For a portfolio of 40+ companies, that was a full-time job hiding inside a part-time task.</p>
+      <p>PortfolioIQ already had strong company profile pages. The problem was keeping them current. Updating a profile meant an analyst manually searching for funding announcements, leadership changes, product news, and market signals, then copying it in. For a portfolio of 40+ companies, that was a full-time job hiding inside a part-time task.</p>
       <p>The platform team had two options: integrate with a third-party data provider, or build a configurable collection layer that analysts could own themselves. The third-party route was fast but expensive, coverage was patchy for early-stage companies, and it locked PortfolioIQ into someone else's data model.</p>
-      <p>Building in-house meant more work upfront — but the team could tune it precisely for how their users operated, and make it a differentiator rather than a commodity integration. We chose to build.</p>
+      <p>Building in-house meant more work upfront, but the team could tune it precisely for how their users operated, and make it a differentiator rather than a commodity integration. We chose to build.</p>
     </div>
   </div>
 
@@ -132,21 +132,21 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Research</h2>
     <div class="sblk-body">
-      <p>Before designing anything, I needed to understand where the real friction was — not just what the team assumed it was. I spent time with three analysts, shadowing their weekly research routines and mapping every tool they touched. The goal was to find the pattern underneath the complaints.</p>
+      <p>Before designing anything, I needed to understand where the real friction was, not just what the team assumed it was. I spent time with three analysts, shadowing their weekly research routines and mapping every tool they touched. The goal was to find the pattern underneath the complaints.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>3–4 hours per company, per week on manual gathering</h4>
-          <p>Searching, verifying, and copying data into PortfolioIQ — before any actual analysis began. Across a 40+ company portfolio, this was the team's single largest hidden cost.</p>
+          <p>Searching, verifying, and copying data into PortfolioIQ, before any actual analysis began. Across a 40+ company portfolio, this was the team's single largest hidden cost.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>No two analysts followed the same process</h4>
-          <p>Different sources, different update cadences, no shared standard. There was no institutional method — just individual habits that couldn't be audited or improved.</p>
+          <p>Different sources, different update cadences, no shared standard. There was no institutional method, just individual habits that couldn't be audited or improved.</p>
         </div>
       </div>
       <div class="num-item">
@@ -160,14 +160,14 @@
         <div class="num-n">04</div>
         <div class="num-body">
           <h4>Missed signals were discovered after the fact</h4>
-          <p>Funding rounds, key hires, pivots — sometimes surfacing after a board meeting where they would have mattered. The reactive process created real professional risk.</p>
+          <p>Funding rounds, key hires, pivots, sometimes surfacing after a board meeting where they would have mattered. The reactive process created real professional risk.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">05</div>
         <div class="num-body">
           <h4>Confidence in the data was universally low</h4>
-          <p>When asked "how confident are you in the company data in PortfolioIQ right now?" — all three analysts said low to medium. This wasn't a data access problem. It was a process problem.</p>
+          <p>When asked "how confident are you in the company data in PortfolioIQ right now?", all three analysts said low to medium. This wasn't a data access problem. It was a process problem.</p>
         </div>
       </div>
     </div>
@@ -185,28 +185,28 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Competitor Insights</h2>
     <div class="sblk-body">
-      <p>Before committing to a direction, I mapped how competing and adjacent tools handled data collection — looking for what they did well and where the gaps were for an investment-focused context.</p>
+      <p>Before committing to a direction, I mapped how competing and adjacent tools handled data collection, looking for what they did well and where the gaps were for an investment-focused context.</p>
     </div>
     <div class="card-grid-3">
       <div class="card-cell">
         <div class="card-cell__cat">Data Providers</div>
         <div class="card-cell__name">Crunchbase, PitchBook, Harmonic</div>
-        <div class="card-cell__note">Broad, well-structured datasets — but coverage drops sharply for early-stage companies. Data is static from the platform's perspective; you query it, you don't configure it.</div>
+        <div class="card-cell__note">Broad, well-structured datasets, but coverage drops sharply for early-stage companies. Data is static from the platform's perspective; you query it, you don't configure it.</div>
       </div>
       <div class="card-cell">
         <div class="card-cell__cat">CRM-Adjacent</div>
         <div class="card-cell__name">Affinity, Attio</div>
-        <div class="card-cell__note">Strong relationship intelligence for deal flow and contacts. Built for sourcing, not ongoing portfolio monitoring. Enrichment is fixed — users can't define what signals they care about.</div>
+        <div class="card-cell__note">Strong relationship intelligence for deal flow and contacts. Built for sourcing, not ongoing portfolio monitoring. Enrichment is fixed, users can't define what signals they care about.</div>
       </div>
       <div class="card-cell">
         <div class="card-cell__cat">Portfolio Monitoring</div>
         <div class="card-cell__name">Visible, Carta</div>
-        <div class="card-cell__note">Focused on financial reporting and founder-submitted updates. Good for structured data, but entirely dependent on the company proactively sharing — no passive collection.</div>
+        <div class="card-cell__note">Focused on financial reporting and founder-submitted updates. Good for structured data, but entirely dependent on the company proactively sharing, no passive collection.</div>
       </div>
     </div>
     <div class="gap-blk">
       <div class="gap-lbl">The Gap</div>
-      <div class="gap-text">None of them gave analysts direct control over <em>what</em> was being collected and <em>from where</em>. A self-serve, source-configurable layer built around how investment analysts actually research — not how data providers package their APIs — didn't exist.</div>
+      <div class="gap-text">None of them gave analysts direct control over <em>what</em> was being collected and <em>from where</em>. A self-serve, source-configurable layer built around how investment analysts actually research, not how data providers package their APIs, didn't exist.</div>
     </div>
   </div>
 
@@ -214,28 +214,28 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Strategy</h2>
     <div class="sblk-body">
-      <p>With research and the competitive landscape clear, I mapped the collection pipeline end-to-end — from source to analyst action — and identified where trust broke down. Three design principles shaped every decision that followed.</p>
+      <p>With research and the competitive landscape clear, I mapped the collection pipeline end-to-end, from source to analyst action, and identified where trust broke down. Three design principles shaped every decision that followed.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Transparency over automation</h4>
-          <p>Analysts using this data in board decks and investor updates need to trust it. Black-box automation would have been rejected. Every collection job had to be auditable — source, timestamp, confidence, and status all visible at a glance.</p>
+          <p>Analysts using this data in board decks and investor updates need to trust it. Black-box automation would have been rejected. Every collection job had to be auditable, source, timestamp, confidence, and status all visible at a glance.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Self-serve from day one</h4>
-          <p>If source configuration required an engineering ticket, adoption would die. The UI had to let a non-technical analyst add a news feed, adjust update frequency, or pause a source — without any support.</p>
+          <p>If source configuration required an engineering ticket, adoption would die. The UI had to let a non-technical analyst add a news feed, adjust update frequency, or pause a source, without any support.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Review as a feature, not friction</h4>
-          <p>Rather than auto-committing everything, a lightweight review queue for flagged and low-confidence items became the trust layer — keeping the record clean while giving analysts final say over what reaches their company profiles.</p>
+          <p>Rather than auto-committing everything, a lightweight review queue for flagged and low-confidence items became the trust layer, keeping the record clean while giving analysts final say over what reaches their company profiles.</p>
         </div>
       </div>
     </div>
@@ -248,28 +248,28 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Customised for PortfolioIQ Users</h2>
     <div class="sblk-body">
-      <p>This wasn't a generic data pipeline UI. Every decision was shaped around how investment analysts specifically work — the way they think about companies, how they scan information, and what they need to feel confident presenting data to partners and LPs.</p>
+      <p>This wasn't a generic data pipeline UI. Every decision was shaped around how investment analysts specifically work, the way they think about companies, how they scan information, and what they need to feel confident presenting data to partners and LPs.</p>
     </div>
     <div class="card-grid-2">
       <div class="card-cell">
         <div class="card-cell__cat">Language</div>
         <div class="card-cell__name">Named, not numbered</div>
-        <div class="card-cell__note">Sources are labelled by company and type — "TechCorp · Funding News" — not technical endpoint names. Analysts think in companies, not configurations.</div>
+        <div class="card-cell__note">Sources are labelled by company and type. "TechCorp · Funding News", not technical endpoint names. Analysts think in companies, not configurations.</div>
       </div>
       <div class="card-cell">
         <div class="card-cell__cat">Classification</div>
         <div class="card-cell__name">Signal types, not raw data</div>
-        <div class="card-cell__note">Ingested items are classified before they reach the analyst — Funding, Leadership Change, Product Update, Market News. This mirrors how analysts already categorise what they care about.</div>
+        <div class="card-cell__note">Ingested items are classified before they reach the analyst. Funding, Leadership Change, Product Update, Market News. This mirrors how analysts already categorise what they care about.</div>
       </div>
       <div class="card-cell">
         <div class="card-cell__cat">Review UX</div>
         <div class="card-cell__name">Built for scanning, not deliberating</div>
-        <div class="card-cell__note">The review queue is designed for speed. Approve or dismiss in one click per row. The target was a full queue reviewed in under 5 minutes — and we hit it in testing.</div>
+        <div class="card-cell__note">The review queue is designed for speed. Approve or dismiss in one click per row. The target was a full queue reviewed in under 5 minutes, and we hit it in testing.</div>
       </div>
       <div class="card-cell">
         <div class="card-cell__cat">Scope</div>
         <div class="card-cell__name">Portfolio-wide view</div>
-        <div class="card-cell__note">Alongside the company-level feed, analysts can switch to a portfolio-wide view to see what's changed across all companies that week — a view unique to PortfolioIQ's context.</div>
+        <div class="card-cell__note">Alongside the company-level feed, analysts can switch to a portfolio-wide view to see what's changed across all companies that week, a view unique to PortfolioIQ's context.</div>
       </div>
     </div>
   </div>
@@ -278,21 +278,21 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">How It Works</h2>
     <div class="sblk-body">
-      <p>The system is a five-step pipeline — from analyst-defined source to verified company record. Each step was designed with a specific failure mode in mind, based on what we'd seen break in the manual process.</p>
+      <p>The system is a five-step pipeline, from analyst-defined source to verified company record. Each step was designed with a specific failure mode in mind, based on what we'd seen break in the manual process.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Configure Sources</h4>
-          <p>Analysts define which sources to monitor per company — news feeds, funding databases, hiring signals, social profiles, custom URLs. Rules filter by keyword, source type, and update frequency. No engineering required.</p>
+          <p>Analysts define which sources to monitor per company, news feeds, funding databases, hiring signals, social profiles, custom URLs. Rules filter by keyword, source type, and update frequency. No engineering required.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Automated Ingestion</h4>
-          <p>Collection jobs run on a defined schedule. Every run is logged with its status, timestamp, number of items collected, and any errors. Nothing runs invisibly — every job has a record.</p>
+          <p>Collection jobs run on a defined schedule. Every run is logged with its status, timestamp, number of items collected, and any errors. Nothing runs invisibly, every job has a record.</p>
         </div>
       </div>
       <div class="num-item">
@@ -313,7 +313,7 @@
         <div class="num-n">05</div>
         <div class="num-body">
           <h4>Centralised Record</h4>
-          <p>Verified data lives on the company profile — shared across the team, filterable by signal type and date, and exportable for board reports and LP updates.</p>
+          <p>Verified data lives on the company profile, shared across the team, filterable by signal type and date, and exportable for board reports and LP updates.</p>
         </div>
       </div>
     </div>
@@ -339,28 +339,28 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Key Design Decisions</h2>
     <div class="sblk-body">
-      <p>A few decisions shaped the system in ways that weren't obvious upfront — each one came out of a conflict between what seemed logical in the abstract and what actually worked for the analysts using it.</p>
+      <p>A few decisions shaped the system in ways that weren't obvious upfront, each one came out of a conflict between what seemed logical in the abstract and what actually worked for the analysts using it.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Rule-based config over AI-first suggestions</h4>
-          <p>We prototyped an AI-powered source suggester. Analysts found it useful for discovery but didn't trust it as the primary config mechanism — they wanted to know exactly what the system was watching. We kept AI for signal classification, where mistakes are recoverable, and made source config explicit and manual where it counted.</p>
+          <p>We prototyped an AI-powered source suggester. Analysts found it useful for discovery but didn't trust it as the primary config mechanism, they wanted to know exactly what the system was watching. We kept AI for signal classification, where mistakes are recoverable, and made source config explicit and manual where it counted.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Review queue as the trust layer</h4>
-          <p>Auto-committing all ingested data felt too risky for a team presenting this in board meetings. The review queue gave analysts a moment of accountability without adding real overhead. The key was making it fast — a one-click action per row, not a modal review for each item.</p>
+          <p>Auto-committing all ingested data felt too risky for a team presenting this in board meetings. The review queue gave analysts a moment of accountability without adding real overhead. The key was making it fast, a one-click action per row, not a modal review for each item.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Inline source health, not a separate dashboard</h4>
-          <p>Early designs put source status in a separate "System Health" page. Analysts ignored it entirely. Moving status indicators inline — visible next to each configured source on the company page — meant problems were caught immediately, not discovered later when data had already gone stale.</p>
+          <p>Early designs put source status in a separate "System Health" page. Analysts ignored it entirely. Moving status indicators inline, visible next to each configured source on the company page, meant problems were caught immediately, not discovered later when data had already gone stale.</p>
         </div>
       </div>
     </div>
@@ -373,8 +373,8 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Outcome</h2>
     <div class="sblk-body">
-      <p>With sources configured once, analysts stopped re-researching companies from scratch each cycle. Reporting prep time dropped significantly, and for the first time the whole team had a shared view of portfolio activity — rather than siloed spreadsheets that were out of date before they were shared.</p>
-      <p>The system also surfaced signals the team had previously missed — funding announcements, key hires, product launches — because it was watching continuously rather than on-demand. The shift was less about efficiency and more about confidence: analysts trusted the data they were bringing into conversations.</p>
+      <p>With sources configured once, analysts stopped re-researching companies from scratch each cycle. Reporting prep time dropped significantly, and for the first time the whole team had a shared view of portfolio activity, rather than siloed spreadsheets that were out of date before they were shared.</p>
+      <p>The system also surfaced signals the team had previously missed, funding announcements, key hires, product launches, because it was watching continuously rather than on-demand. The shift was less about efficiency and more about confidence: analysts trusted the data they were bringing into conversations.</p>
     </div>
   </div>
 
@@ -382,7 +382,7 @@
   <div class="sblk reveal" style="padding-bottom: 56px;">
     <h2 class="sblk-head">Retrospective</h2>
     <div class="sblk-body">
-      <p>Source configuration started too technical — the first version looked like a developer tool and didn't resonate with analysts at all. We went through two rounds of simplification before the mental model clicked. Earlier, more frequent testing with actual analysts — not just product and engineering team members — would have caught this in week two instead of week six.</p>
+      <p>Source configuration started too technical, the first version looked like a developer tool and didn't resonate with analysts at all. We went through two rounds of simplification before the mental model clicked. Earlier, more frequent testing with actual analysts, not just product and engineering team members, would have caught this in week two instead of week six.</p>
       <p>The broader lesson: investment analysts are sophisticated users, but not technical ones. The gap between "this makes sense to an engineer" and "this makes sense to someone who tracks companies for a living" is wider than it looks from the inside.</p>
     </div>
   </div>
