@@ -253,3 +253,66 @@ body.menu-open .menu-panel {
   .sblk { padding-top: 40px; }
   .footer { padding: 24px 20px; }
 }
+
+
+/* ─── SCROLL TOC ─── */
+.page-toc {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+  padding: 12px 4px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease;
+}
+@media (min-width: 1100px) {
+  .page-toc { display: block; }
+}
+.page-toc:hover {
+  background: #fff;
+  border-color: var(--color-border);
+  padding: 16px 16px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.toc-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.25s ease, opacity 0.2s ease, color 0.15s;
+}
+.page-toc:hover .toc-label {
+  max-width: 220px;
+  opacity: 1;
+}
+.toc-item.active .toc-label {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.toc-dash {
+  flex-shrink: 0;
+  width: 20px;
+  height: 1.5px;
+  background: #ccc;
+  transition: background 0.2s, width 0.2s;
+}
+.toc-item.active .toc-dash {
+  background: var(--color-text-primary);
+  width: 32px;
+}
