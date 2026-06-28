@@ -233,7 +233,7 @@ body.menu-open .menu-panel {
 /* ─── NEXT WORK ─── */
 .next-work { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-top: 1px solid var(--color-border); margin-top: 60px; }
 .next-label { font-size: 12px; text-transform: uppercase; color: var(--color-text-secondary); }
-.next-title { font-size: 20px; color: var(--color-text-primary); margin-top: 4px; }
+.next-title { font-size: 14px; color: var(--color-text-primary); margin-top: 4px; }
 
 /* ─── ANIMATIONS ─── */
 .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
