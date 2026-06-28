@@ -11,6 +11,41 @@
   <style>
     .page { margin: 0 auto; max-width: 960px; }
 
+    /* ── Password gate ── */
+    #pw-gate {
+      position: fixed; inset: 0;
+      background: #fff;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999;
+      gap: 8px;
+    }
+    #pw-gate .gate-label {
+      font-size: 12px; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--color-text-secondary);
+      margin-bottom: 8px;
+    }
+    #pw-gate input {
+      font-family: 'Switzer', sans-serif;
+      font-size: 14px; color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      padding: 10px 14px; width: 260px;
+      outline: none; background: #fff;
+    }
+    #pw-gate input:focus { border-color: var(--color-text-primary); }
+    #pw-gate .gate-btn {
+      font-family: 'Switzer', sans-serif;
+      font-size: 14px; font-weight: 400;
+      background: var(--color-text-primary); color: #fff;
+      border: none; padding: 10px 14px; width: 260px;
+      cursor: pointer; transition: opacity .15s;
+    }
+    #pw-gate .gate-btn:hover { opacity: .8; }
+    #pw-gate .gate-err {
+      font-size: 12px; color: #c0392b;
+      min-height: 16px;
+    }
+
     /* ── Card grids (3-col for competitors, 2-col for customisation) ── */
     .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
     .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
@@ -33,7 +68,7 @@
     .adc-carousel { margin-top: 48px; }
     .adc-carousel__track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
     .adc-carousel__track::-webkit-scrollbar { display: none; }
-    .adc-carousel__slide { flex-shrink: 0; width: 100%; scroll-snap-align: start; aspect-ratio: 16/9; overflow: hidden; background: #f2f2f2; background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size: 24px 24px; display: flex; align-items: flex-end; padding: 16px 20px; }
+    .adc-carousel__slide { flex-shrink: 0; width: 100%; scroll-snap-align: start; aspect-ratio: 16/9; overflow: hidden; background: #f2f2f2; }
     .adc-carousel__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .adc-slide__label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #bbb; }
     .adc-carousel__ctrl { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
@@ -80,16 +115,16 @@
 
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
-    <h1 class="doc-title">Automated Data Collection System</h1>
-    <p class="doc-sub">Designing a configurable, analyst-owned data pipeline for PortfolioIQ, so investment teams always have fresh company signals without the manual research overhead.</p>
-    <p class="doc-sub2">A story of building trust into automation for people whose job depends on getting the numbers right.</p>
+    <h1 class="doc-title">Automated Data Collection</h1>
+    <p class="doc-sub">Designing a structured request system that lets investment teams collect portfolio metrics, files, and reports from companies on a defined schedule, without the chasing.</p>
+    <p class="doc-sub2">A workflow design problem at the intersection of investor operations and portfolio company experience.</p>
   </header>
 
   <!-- ── Meta ── -->
   <div class="meta-grid reveal">
     <div>
-      <div class="meta-lbl">Client</div>
-      <div class="meta-val">PortfolioIQ</div>
+      <div class="meta-lbl">Company</div>
+      <div class="meta-val">Synaptic</div>
     </div>
     <div>
       <div class="meta-lbl">Year</div>
@@ -109,167 +144,68 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Introduction</h2>
     <div class="sblk-body">
-      <p>PortfolioIQ is an investment intelligence platform that helps analysts and partners at investment firms track, manage, and act on portfolio company data. The platform covers deal flow, company profiles, reporting, and team collaboration.</p>
-      <p>This case study covers one specific feature within that platform, an Automated Data Collection system. Analysts were spending hours every week manually pulling signals from public sources and copying them into spreadsheets. There was no standardised process, no shared record, and no way to catch what you didn't already know to look for.</p>
-      <p><strong>My challenge was to design a transparent, configurable collection pipeline that non-technical analysts could own themselves, and trust enough to use in board presentations.</strong></p>
+      <p>PortfolioIQ is an investment intelligence platform used by VC and PE firms to manage portfolio company relationships, track performance, and prepare for board meetings. The platform spans deal flow, company profiles, reporting, and team collaboration.</p>
+      <p>Data Collection is a core feature within PortfolioIQ. It lets investment teams build structured request templates, define the exact metrics and files they need, and send those requests to portfolio companies on a recurring schedule. Companies respond through a dedicated portal, and the data is automatically extracted and mapped into the platform, available to the full investment team immediately.</p>
+      <p><strong>My challenge was to design the end-to-end experience: from how analysts configure and send requests, to how portfolio companies receive and respond to them.</strong></p>
     </div>
   </div>
 
-  <!-- Cover image -->
-  <div class="img-blk--dark reveal"><div class="img-ph">Dashboard Overview</div></div>
+  <!-- Workflow diagram -->
+  <div class="img-blk--dark reveal"><img src="../media/adc/slide-workflow.png" alt="Data Collection workflow: Build forms, reach out to companies, companies fill or upload, data extracted and available on platform"></div>
 
-  <!-- ── Why We Built This ── -->
+  <!-- ── The Problem ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Why We Built This</h2>
+    <h2 class="sblk-head">The Problem</h2>
     <div class="sblk-body">
-      <p>PortfolioIQ already had strong company profile pages. The problem was keeping them current. Updating a profile meant an analyst manually searching for funding announcements, leadership changes, product news, and market signals, then copying it in. For a portfolio of 40+ companies, that was a full-time job hiding inside a part-time task.</p>
-      <p>The platform team had two options: integrate with a third-party data provider, or build a configurable collection layer that analysts could own themselves. The third-party route was fast but expensive, coverage was patchy for early-stage companies, and it locked PortfolioIQ into someone else's data model.</p>
-      <p>Building in-house meant more work upfront, but the team could tune it precisely for how their users operated, and make it a differentiator rather than a commodity integration. We chose to build.</p>
+      <p>VCs often deal with inconsistent, delayed data and scattered information across emails and spreadsheets. Without a standard format, investment teams spend significant time manually collecting and re-collecting data from each company, every reporting cycle.</p>
+      <p>Companies don't know what format is expected, send data differently each time, and the investor team is left reconciling it manually. The result is a hectic, inefficient process that creates real professional risk: analysts going into board meetings with data they don't fully trust, or missing signals entirely because the last update was months old.</p>
     </div>
   </div>
+
+  <div class="img-blk--dark reveal"><img src="../media/adc/slide-problem.png" alt="The Problem: VCs deal with inconsistent, delayed data across emails and spreadsheets"></div>
 
   <!-- ── Research ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Research</h2>
     <div class="sblk-body">
-      <p>Before designing anything, I needed to understand where the real friction was, not just what the team assumed it was. I spent time with three analysts, shadowing their weekly research routines and mapping every tool they touched. The goal was to find the pattern underneath the complaints.</p>
-    </div>
-    <div class="num-list">
-      <div class="num-item">
-        <div class="num-n">01</div>
-        <div class="num-body">
-          <h4>3–4 hours per company, per week on manual gathering</h4>
-          <p>Searching, verifying, and copying data into PortfolioIQ, before any actual analysis began. Across a 40+ company portfolio, this was the team's single largest hidden cost.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>No two analysts followed the same process</h4>
-          <p>Different sources, different update cadences, no shared standard. There was no institutional method, just individual habits that couldn't be audited or improved.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
-        <div class="num-body">
-          <h4>Most data never made it into PortfolioIQ at all</h4>
-          <p>It lived in personal Notion pages and spreadsheets, invisible to the rest of the team. The platform's company profiles were consistently out of date.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">04</div>
-        <div class="num-body">
-          <h4>Missed signals were discovered after the fact</h4>
-          <p>Funding rounds, key hires, pivots, sometimes surfacing after a board meeting where they would have mattered. The reactive process created real professional risk.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">05</div>
-        <div class="num-body">
-          <h4>Confidence in the data was universally low</h4>
-          <p>When asked "how confident are you in the company data in PortfolioIQ right now?", all three analysts said low to medium. This wasn't a data access problem. It was a process problem.</p>
-        </div>
-      </div>
+      <p>We discovered this problem through repeated conversations with investors and portfolio operators, who consistently highlighted the difficulty of getting timely, structured data from companies. The pain wasn't just anecdotal — it was structural. Every firm we spoke to had built their own workaround: custom spreadsheets, email templates, manual reminders. None of it scaled.</p>
     </div>
   </div>
 
-  <!-- Research image -->
-  <div class="img-blk reveal"><div class="img-ph">Research Notes & User Flow Mapping</div></div>
+  <div class="img-blk--dark reveal"><img src="../media/adc/slide-findings.png" alt="Problem findings: user research quotes from Sofina, MenloVC, and Battery Ventures"></div>
 
   <!-- ── Quote ── -->
   <div class="quote-blk reveal">
-    <p>"The signals existed publicly. There was just no reliable, repeatable path to get them into the system."</p>
-  </div>
-
-  <!-- ── Competitor Insights ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Competitor Insights</h2>
-    <div class="sblk-body">
-      <p>Before committing to a direction, I mapped how competing and adjacent tools handled data collection, looking for what they did well and where the gaps were for an investment-focused context.</p>
-    </div>
-    <div class="card-grid-3">
-      <div class="card-cell">
-        <div class="card-cell__cat">Data Providers</div>
-        <div class="card-cell__name">Crunchbase, PitchBook, Harmonic</div>
-        <div class="card-cell__note">Broad, well-structured datasets, but coverage drops sharply for early-stage companies. Data is static from the platform's perspective; you query it, you don't configure it.</div>
-      </div>
-      <div class="card-cell">
-        <div class="card-cell__cat">CRM-Adjacent</div>
-        <div class="card-cell__name">Affinity, Attio</div>
-        <div class="card-cell__note">Strong relationship intelligence for deal flow and contacts. Built for sourcing, not ongoing portfolio monitoring. Enrichment is fixed, users can't define what signals they care about.</div>
-      </div>
-      <div class="card-cell">
-        <div class="card-cell__cat">Portfolio Monitoring</div>
-        <div class="card-cell__name">Visible, Carta</div>
-        <div class="card-cell__note">Focused on financial reporting and founder-submitted updates. Good for structured data, but entirely dependent on the company proactively sharing, no passive collection.</div>
-      </div>
-    </div>
-    <div class="gap-blk">
-      <div class="gap-lbl">The Gap</div>
-      <div class="gap-text">None of them gave analysts direct control over <em>what</em> was being collected and <em>from where</em>. A self-serve, source-configurable layer built around how investment analysts actually research, not how data providers package their APIs, didn't exist.</div>
-    </div>
+    <p>"You have to ask portcos several times for different data in different places and they don't know where they have to do what."</p>
   </div>
 
   <!-- ── Strategy ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Strategy</h2>
     <div class="sblk-body">
-      <p>With research and the competitive landscape clear, I mapped the collection pipeline end-to-end, from source to analyst action, and identified where trust broke down. Three design principles shaped every decision that followed.</p>
+      <p>The core insight was that this isn't a data problem — it's a coordination problem. The data exists at the company level. The issue is that there's no shared process for how it gets requested, submitted, and verified. We needed to design that process, and make it easy enough that both sides would actually use it.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>Transparency over automation</h4>
-          <p>Analysts using this data in board decks and investor updates need to trust it. Black-box automation would have been rejected. Every collection job had to be auditable, source, timestamp, confidence, and status all visible at a glance.</p>
+          <h4>Investor-owned templates, not fixed forms</h4>
+          <p>Different firms care about different metrics. The request builder needed to be flexible, but structured enough that submissions could be automatically mapped into the platform. Configurability without chaos.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
-          <h4>Self-serve from day one</h4>
-          <p>If source configuration required an engineering ticket, adoption would die. The UI had to let a non-technical analyst add a news feed, adjust update frequency, or pause a source, without any support.</p>
+          <h4>Scheduled delivery, not manual sends</h4>
+          <p>If sending required an analyst to initiate it each time, it wouldn't happen consistently. The system needed to handle scheduling, reminders, and follow-ups automatically, so the investor sets it once and the cycle runs itself.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
-          <h4>Review as a feature, not friction</h4>
-          <p>Rather than auto-committing everything, a lightweight review queue for flagged and low-confidence items became the trust layer, keeping the record clean while giving analysts final say over what reaches their company profiles.</p>
+          <h4>Simple submission for the company side</h4>
+          <p>Portfolio companies report to multiple investors. Any friction in the submission flow would result in incomplete data. The company experience needed to be fast, clear, and low-effort every cycle.</p>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Strategy image -->
-  <div class="img-blk reveal"><div class="img-ph">Strategy Sketch / Pipeline Architecture</div></div>
-
-  <!-- ── Customised for PortfolioIQ ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Customised for PortfolioIQ Users</h2>
-    <div class="sblk-body">
-      <p>This wasn't a generic data pipeline UI. Every decision was shaped around how investment analysts specifically work, the way they think about companies, how they scan information, and what they need to feel confident presenting data to partners and LPs.</p>
-    </div>
-    <div class="card-grid-2">
-      <div class="card-cell">
-        <div class="card-cell__cat">Language</div>
-        <div class="card-cell__name">Named, not numbered</div>
-        <div class="card-cell__note">Sources are labelled by company and type. "TechCorp · Funding News", not technical endpoint names. Analysts think in companies, not configurations.</div>
-      </div>
-      <div class="card-cell">
-        <div class="card-cell__cat">Classification</div>
-        <div class="card-cell__name">Signal types, not raw data</div>
-        <div class="card-cell__note">Ingested items are classified before they reach the analyst. Funding, Leadership Change, Product Update, Market News. This mirrors how analysts already categorise what they care about.</div>
-      </div>
-      <div class="card-cell">
-        <div class="card-cell__cat">Review UX</div>
-        <div class="card-cell__name">Built for scanning, not deliberating</div>
-        <div class="card-cell__note">The review queue is designed for speed. Approve or dismiss in one click per row. The target was a full queue reviewed in under 5 minutes, and we hit it in testing.</div>
-      </div>
-      <div class="card-cell">
-        <div class="card-cell__cat">Scope</div>
-        <div class="card-cell__name">Portfolio-wide view</div>
-        <div class="card-cell__note">Alongside the company-level feed, analysts can switch to a portfolio-wide view to see what's changed across all companies that week, a view unique to PortfolioIQ's context.</div>
       </div>
     </div>
   </div>
@@ -278,60 +214,51 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">How It Works</h2>
     <div class="sblk-body">
-      <p>The system is a five-step pipeline, from analyst-defined source to verified company record. Each step was designed with a specific failure mode in mind, based on what we'd seen break in the manual process.</p>
+      <p>The system is a three-step request builder for investors, a structured submission portal for portfolio companies, and a live tracking view that updates as responses come in.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>Configure Sources</h4>
-          <p>Analysts define which sources to monitor per company, news feeds, funding databases, hiring signals, social profiles, custom URLs. Rules filter by keyword, source type, and update frequency. No engineering required.</p>
+          <h4>Define the request schedule</h4>
+          <p>The investor names the request, sets the frequency (monthly, quarterly, or yearly), defines send and due dates relative to the period end, and selects which portfolio companies to include. The system handles delivery and reminders from there.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
-          <h4>Automated Ingestion</h4>
-          <p>Collection jobs run on a defined schedule. Every run is logged with its status, timestamp, number of items collected, and any errors. Nothing runs invisibly, every job has a record.</p>
+          <h4>Configure metrics, files, and questions</h4>
+          <p>The investor selects which metrics they want reported, which documents to request (board deck, cap table, forecasts, and so on), and can add free-form questions for qualitative context. Everything is selectable from a standard library or defined custom.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
-          <h4>Processing &amp; Classification</h4>
-          <p>Raw data is parsed, deduplicated, and classified by signal type. Each item receives a confidence score based on source reliability and content clarity before it reaches any analyst.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">04</div>
-        <div class="num-body">
-          <h4>Review Queue</h4>
-          <p>Flagged items and anything below the confidence threshold surface in the review queue. Analysts approve, dismiss, or edit. Everything above the threshold is committed automatically. In testing, a typical queue took 3–4 minutes to clear.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">05</div>
-        <div class="num-body">
-          <h4>Centralised Record</h4>
-          <p>Verified data lives on the company profile, shared across the team, filterable by signal type and date, and exportable for board reports and LP updates.</p>
+          <h4>Set up the email template and reminders</h4>
+          <p>The outgoing email is editable with dynamic variables: company name, due date, period, and request details. Automated reminders fire N days before the deadline, reducing the need for manual follow-up entirely.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Carousel -->
+  <!-- UI Screens carousel -->
   <div class="adc-carousel reveal">
     <div class="adc-carousel__track" id="adc-track">
-      <div class="adc-carousel__slide"><span class="adc-slide__label">Source Configuration</span></div>
-      <div class="adc-carousel__slide"><span class="adc-slide__label">Collection Dashboard</span></div>
-      <div class="adc-carousel__slide"><span class="adc-slide__label">Review Queue</span></div>
-      <div class="adc-carousel__slide"><span class="adc-slide__label">Company Data Feed</span></div>
-      <div class="adc-carousel__slide"><span class="adc-slide__label">Portfolio Overview</span></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/01-data-collection-list.png" alt="Data Collection: list of all requests"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/02-define-request.png" alt="Step 1: Define Request Schedule"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/03-add-metrics.png" alt="Step 2: Add Metrics and files"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/04-add-metrics-2.png" alt="Step 2: Metrics, files, and questions configured"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/05-additional-config.png" alt="Step 3: Email template and reminders"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/06-investor-requests.png" alt="Portfolio company: all incoming investor requests"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/07-request-detail.png" alt="Portfolio company: filling in the request form"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/08-response-view.png" alt="Investor: reviewing a submitted response"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/09-quarterly-table.png" alt="Investor: quarterly updates tracking table"></div>
+      <div class="adc-carousel__slide"><img src="../media/adc/10-metrics-tab.png" alt="Company metrics tab with time-series data"></div>
     </div>
     <div class="adc-carousel__ctrl">
       <button class="adc-carousel__btn" id="adc-prev">&#8592;</button>
       <button class="adc-carousel__btn" id="adc-next">&#8594;</button>
-      <span class="adc-carousel__count" id="adc-count">1 / 5</span>
+      <span class="adc-carousel__count" id="adc-count">1 / 10</span>
     </div>
   </div>
 
@@ -339,42 +266,42 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Key Design Decisions</h2>
     <div class="sblk-body">
-      <p>A few decisions shaped the system in ways that weren't obvious upfront, each one came out of a conflict between what seemed logical in the abstract and what actually worked for the analysts using it.</p>
+      <p>Several decisions shaped the final design in ways that weren't obvious at the start.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>Rule-based config over AI-first suggestions</h4>
-          <p>We prototyped an AI-powered source suggester. Analysts found it useful for discovery but didn't trust it as the primary config mechanism, they wanted to know exactly what the system was watching. We kept AI for signal classification, where mistakes are recoverable, and made source config explicit and manual where it counted.</p>
+          <h4>A 3-step wizard, not a single long form</h4>
+          <p>Request configuration spans schedule, content, and communication. Presenting this as one scrollable form felt overwhelming in early prototypes. Breaking it into three focused steps, each with a single job, improved completion rates and reduced configuration errors in testing.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
-          <h4>Review queue as the trust layer</h4>
-          <p>Auto-committing all ingested data felt too risky for a team presenting this in board meetings. The review queue gave analysts a moment of accountability without adding real overhead. The key was making it fast, a one-click action per row, not a modal review for each item.</p>
+          <h4>Status at the company level, not the request level</h4>
+          <p>Early versions showed overall request completion as a single percentage. But analysts need to know which specific companies haven't responded. The tracking view was redesigned to surface per-company status (Draft, Scheduled, Delivered, Opened, Responded, Verified) with inline fill rate, so analysts could see exactly who needed a follow-up.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
-          <h4>Inline source health, not a separate dashboard</h4>
-          <p>Early designs put source status in a separate "System Health" page. Analysts ignored it entirely. Moving status indicators inline, visible next to each configured source on the company page, meant problems were caught immediately, not discovered later when data had already gone stale.</p>
+          <h4>Prior period data visible during submission</h4>
+          <p>Portfolio companies often use last quarter's submission as a reference when filling in new data. Showing the prior period column greyed out in the metrics table meant companies could work faster and with fewer errors, without the investor team having to re-explain context each cycle.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Final UI image -->
-  <div class="img-blk--dark reveal"><div class="img-ph">Company Profile · Live Data Feed</div></div>
+  <!-- Tracking table -->
+  <div class="img-blk reveal"><img src="../media/adc/09-quarterly-table.png" alt="Quarterly Updates: per-company status tracking across all periods"></div>
 
   <!-- ── Outcome ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Outcome</h2>
     <div class="sblk-body">
-      <p>With sources configured once, analysts stopped re-researching companies from scratch each cycle. Reporting prep time dropped significantly, and for the first time the whole team had a shared view of portfolio activity, rather than siloed spreadsheets that were out of date before they were shared.</p>
-      <p>The system also surfaced signals the team had previously missed, funding announcements, key hires, product launches, because it was watching continuously rather than on-demand. The shift was less about efficiency and more about confidence: analysts trusted the data they were bringing into conversations.</p>
+      <p>Investment teams moved from ad hoc email chains to a structured, scheduled pipeline. Analysts could see exactly which companies had responded, what was still pending, and where data was incomplete, without sending a single manual follow-up. Reporting prep time dropped significantly.</p>
+      <p>For portfolio companies, the submission experience replaced fragmented email threads with a single, structured form. Companies knew what was expected of them each cycle and could complete their submission in one session rather than across multiple back-and-forth exchanges.</p>
     </div>
   </div>
 
@@ -382,8 +309,8 @@
   <div class="sblk reveal" style="padding-bottom: 56px;">
     <h2 class="sblk-head">Retrospective</h2>
     <div class="sblk-body">
-      <p>Source configuration started too technical, the first version looked like a developer tool and didn't resonate with analysts at all. We went through two rounds of simplification before the mental model clicked. Earlier, more frequent testing with actual analysts, not just product and engineering team members, would have caught this in week two instead of week six.</p>
-      <p>The broader lesson: investment analysts are sophisticated users, but not technical ones. The gap between "this makes sense to an engineer" and "this makes sense to someone who tracks companies for a living" is wider than it looks from the inside.</p>
+      <p>The hardest part wasn't the investor side — it was designing for two distinct user types with fundamentally different contexts. The investor configures once and monitors many; the portfolio company responds many times to many investors. Those two mental models required entirely different UX approaches inside the same workflow.</p>
+      <p>If I were doing this again, I'd run dedicated testing sessions with portfolio company operators earlier. Most of our early research was investor-facing, which shaped the configuration experience well but left us iterating on the submission portal longer than needed.</p>
     </div>
   </div>
 
@@ -434,5 +361,41 @@
 (function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
 </script>
 <script src="./_toc.js"></script>
+
+<!-- ── Password gate ── -->
+<div id="pw-gate">
+  <p class="gate-label">This project is protected</p>
+  <input id="pw-input" type="password" placeholder="Enter password" autocomplete="off">
+  <button class="gate-btn" id="pw-btn">Unlock</button>
+  <p class="gate-err" id="pw-err"></p>
+</div>
+
+<script>
+(function () {
+  var KEY = 'adc_unlocked';
+  var gate = document.getElementById('pw-gate');
+
+  if (sessionStorage.getItem(KEY) === '1') { gate.remove(); return; }
+
+  var input = document.getElementById('pw-input');
+  var btn   = document.getElementById('pw-btn');
+  var err   = document.getElementById('pw-err');
+
+  function attempt() {
+    if (input.value === 'randheerrd') {
+      sessionStorage.setItem(KEY, '1');
+      gate.remove();
+    } else {
+      err.textContent = 'Incorrect password.';
+      input.value = '';
+      input.focus();
+    }
+  }
+
+  btn.addEventListener('click', attempt);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
+  input.focus();
+}());
+</script>
 </body>
 </html>
