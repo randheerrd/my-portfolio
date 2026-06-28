@@ -76,9 +76,19 @@
     .adc-carousel__btn:hover { opacity: 0.6; }
     .adc-carousel__count { font-size: 12px; color: var(--color-text-secondary); }
 
+    /* ── Workflow flow ── */
+    .flow { display: flex; align-items: stretch; margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
+    .flow-step { flex: 1; padding: 20px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .flow-step + .flow-step { border-left: 1px solid var(--color-border); }
+    .flow-step__n { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); margin-bottom: 4px; }
+    .flow-step__label { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; }
+    .flow-step__note { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+
     @media (max-width: 809px) {
       .card-grid-3 { grid-template-columns: 1fr; }
       .card-grid-2 { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--color-border); }
     }
   </style>
 </head>
@@ -150,8 +160,34 @@
     </div>
   </div>
 
-  <!-- Workflow diagram -->
-  <div class="img-blk--dark reveal"><img src="../media/adc/slide-workflow.png" alt="Data Collection workflow: Build forms, reach out to companies, companies fill or upload, data extracted and available on platform"></div>
+  <!-- Workflow flow diagram -->
+  <div class="flow reveal">
+    <div class="flow-step">
+      <div class="flow-step__n">Investor</div>
+      <div class="flow-step__label">Build request template</div>
+      <div class="flow-step__note">Define metrics, files, and questions to collect</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step__n">System</div>
+      <div class="flow-step__label">Reach out to portco PoCs</div>
+      <div class="flow-step__note">Email with secure link and automated reminders</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step__n">Portfolio company</div>
+      <div class="flow-step__label">Fill form or upload docs</div>
+      <div class="flow-step__note">Structured submission through the portal</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step__n">System</div>
+      <div class="flow-step__label">Extract and map data</div>
+      <div class="flow-step__note">Metrics populated, documents parsed automatically</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step__n">Result</div>
+      <div class="flow-step__label">Available on platform</div>
+      <div class="flow-step__note">Instantly visible to the full investment team</div>
+    </div>
+  </div>
 
   <!-- ── The Problem ── -->
   <div class="sblk reveal">
@@ -162,7 +198,6 @@
     </div>
   </div>
 
-  <div class="img-blk--dark reveal"><img src="../media/adc/slide-problem.png" alt="The Problem: VCs deal with inconsistent, delayed data across emails and spreadsheets"></div>
 
   <!-- ── Research ── -->
   <div class="sblk reveal">
@@ -172,7 +207,21 @@
     </div>
   </div>
 
-  <div class="img-blk--dark reveal"><img src="../media/adc/slide-findings.png" alt="Problem findings: user research quotes from Sofina, MenloVC, and Battery Ventures"></div>
+  <!-- Research quotes -->
+  <div class="card-grid-3 reveal">
+    <div class="card-cell">
+      <div class="card-cell__note">"You have to ask portcos several times for different data in different places and they don't know where they have to do what. I think that's the most painful experience for the investment team."</div>
+      <div class="card-cell__cat" style="margin-top: 16px;">Benjamin · Sofina</div>
+    </div>
+    <div class="card-cell">
+      <div class="card-cell__note">"We don't have any software that we are currently using to reach out to portfolio companies to collect data, nor do we have a good tool to put them into, where we can actually visualise data and put it all together."</div>
+      <div class="card-cell__cat" style="margin-top: 16px;">MenloVC</div>
+    </div>
+    <div class="card-cell">
+      <div class="card-cell__note">"Our pain point was collecting data from companies. They seem to have the most advanced solution for that one specific problem."</div>
+      <div class="card-cell__cat" style="margin-top: 16px;">Akochiashvili · Battery Ventures</div>
+    </div>
+  </div>
 
   <!-- ── Quote ── -->
   <div class="quote-blk reveal">
