@@ -141,6 +141,15 @@
     .pipeline-node__sub { font-size: 10px; color: var(--color-text-secondary); text-align: center; margin-top: 3px; line-height: 1.4; max-width: 90px; }
     .pipeline-arrow { display: flex; align-items: center; padding-top: 30px; color: var(--color-border); font-size: 18px; flex-shrink: 0; }
 
+    /* ── Typography hierarchy — match other case studies ── */
+    .sblk-body { line-height: 1.65; }
+    .sblk-body.muted { color: var(--color-text-secondary); }
+    .sblk-body.muted strong { color: var(--color-text-primary); font-weight: 500; }
+    .num-body p { color: var(--color-text-secondary); line-height: 1.65; }
+    .num-body strong { color: var(--color-text-primary); font-weight: 500; }
+    .lede { font-size: 15px; color: var(--color-text-secondary); line-height: 1.75; margin-top: 24px; }
+    .lede strong { color: var(--color-text-primary); font-weight: 500; }
+
     @media (max-width: 809px) {
       .comp-grid { grid-template-columns: 1fr; }
       .principle-grid { grid-template-columns: 1fr; }
@@ -197,7 +206,7 @@
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
     <h1 class="doc-title">Design System</h1>
-    <p class="doc-sub">A two-tier token architecture, a fully mapped component library with Figma Code Connect, and a sync pipeline that makes the system the single source of truth for design, engineering, and AI code generation simultaneously.</p>
+    <p class="doc-sub">Built to be read by humans and AI agents equally — a two-tier token architecture, fully mapped component library with Figma Code Connect, and a sync pipeline that turns a Figma frame into production React in a single prompt.</p>
     <p class="doc-sub2">"The prompt is not the moat. The structure is."</p>
   </header>
 
@@ -219,14 +228,23 @@
       <div class="meta-lbl">Type</div>
       <div class="meta-val">Design Infrastructure</div>
     </div>
+    <div>
+      <div class="meta-lbl">Duration</div>
+      <div class="meta-val">4 months</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Team</div>
+      <div class="meta-val">Solo designer, 2 engineering collaborators</div>
+    </div>
   </div>
 
   <!-- ── Introduction ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Introduction</h2>
-    <div class="sblk-body">
-      <p>PortfolioIQ is a multi-surface product spanning an investor dashboard, a portfolio company submission portal, LP reporting views, and a growing set of data ingestion tools. Each surface had accumulated its own design decisions independently. Spacing values were copy-pasted from screenshots. Colours were hardcoded. Button styles existed in five slightly different forms across the codebase. What presented as a design inconsistency problem was actually a systems infrastructure problem.</p>
-      <p>I led the design system from the ground up: token architecture, component library, Figma library governance, Code Connect mapping, and the documentation contract with engineering. The benchmark I held every decision to: could an engineer build a new page correctly without me in the room — and could an AI agent do the same. Traditional design systems are built for human consistency. This one was built to serve both.</p>
+    <div class="sblk-body muted">
+      <p>Most design systems are built for human consistency. This one was built to serve humans and AI agents equally — from the token naming conventions to the component API contracts. The benchmark I held every decision to: could an engineer build a new page correctly without me in the room, and could an AI agent do the same thing from a Figma frame alone.</p>
+      <p>PortfolioIQ is a multi-surface product spanning an investor dashboard, a portfolio company submission portal, LP reporting views, and a growing set of data ingestion tools. Each surface had accumulated its own design decisions independently. Spacing values were copy-pasted from screenshots. Colours were hardcoded. Button styles existed in five slightly different forms across the codebase. What presented as a design inconsistency problem was actually a systems infrastructure problem — one that required a solution any collaborator, human or AI, could consume without a designer in the loop.</p>
+      <p>I led the system from the ground up: token architecture, component library, Figma library governance, Code Connect mapping, and the documentation contract with engineering.</p>
     </div>
   </div>
 
@@ -353,7 +371,14 @@
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Solution: own the token layer, delegate the behaviour layer</h4>
-          <p>Ant Design exposes its entire visual language through a theme token system — <code>colorPrimary</code>, <code>borderRadius</code>, <code>fontSizeBase</code>, and roughly 60 others. I mapped every Ant Design token to our semantic token values, overriding them through the <code>theme.token</code> configuration. The visual layer was ours. The behaviour layer was Ant Design's. The result: a distinct product identity built on production-grade component behaviour — without rebuilding what already worked.</p>
+          <p>Ant Design exposes its entire visual language through a theme token system — <code>colorPrimary</code>, <code>borderRadius</code>, <code>fontSize</code>, and roughly 60 others. I mapped every Ant Design token to our semantic token values, overriding them through the <code>theme.token</code> configuration. The visual layer was ours. The behaviour layer was Ant Design's. The result: a distinct product identity built on production-grade component behaviour — without rebuilding what already worked.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Why not Material UI, Radix, or Shadcn</h4>
+          <p>Material UI carries too strong a visual fingerprint — its default language is Google's, and fighting that in a rebrand costs more than the component quality saves. Radix UI is headless and unstyled, which means you own all the CSS; that eliminates the accessibility benefit if you're writing every interaction state from scratch. Shadcn is not a library at all — you copy the component code into your repo, which means no central update source and no upgrade path. Ant Design was the one option that offered fully built, accessible, opinionated components with a clean override contract at the theme level. The behaviour comes for free. The visual identity stays ours.</p>
         </div>
       </div>
     </div>
@@ -371,33 +396,26 @@
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>Audit: extract every colour and spacing value in the codebase</h4>
-          <p>Ran a script across the entire CSS layer. 43 unique colour values. Spacing values ranging from 3px to 76px with no discernible pattern. This snapshot was the baseline — every visual decision that had been made without a system to reference.</p>
+          <h4>Collapse: group by intent, not by value</h4>
+          <p>For each of the 43 colour values found in the audit, I asked: what is this visually for? They collapsed to 6 semantic intents. Spacing values collapsed to a 4-step scale — 4, 8, 16, 24px — which covered roughly 90% of all spacing decisions in the codebase. Everything outside that scale became a candidate for removal.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>Collapse: group by intent, not by value</h4>
-          <p>For each value found, I asked: what is this visually for? 43 colours collapsed to 6 semantic intents. Spacing values collapsed to a 4-step scale — 4, 8, 16, 24px — which covered roughly 90% of all spacing decisions in the codebase. Everything outside that scale became a candidate for removal.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
         <div class="num-body">
           <h4>Name: intent first, value never</h4>
           <p><code>color-text-secondary</code>, not <code>grey-400</code>. This was non-negotiable. Value-named tokens create a hidden dependency between the name and the raw value — rename the colour and the token name becomes incorrect. Intent-named tokens stay true even if the underlying value changes in a rebrand. It also makes tokens readable to engineers and AI agents alike.</p>
         </div>
       </div>
       <div class="num-item">
-        <div class="num-n">04</div>
+        <div class="num-n">03</div>
         <div class="num-body">
           <h4>Map: Figma Variables → CSS properties → Ant Design tokens</h4>
           <p>Tokens authored in Figma Variables. Exported via Style Dictionary into CSS custom properties. Each CSS property then mapped to its Ant Design theme counterpart: <code>colorText</code> → <code>color-text-primary</code>, <code>colorBorder</code> → <code>color-border</code>, <code>borderRadius</code> → <code>0</code>. One Figma change, one export run, and every component across every surface updates.</p>
         </div>
       </div>
       <div class="num-item">
-        <div class="num-n">05</div>
+        <div class="num-n">04</div>
         <div class="num-body">
           <h4>Document: not just what it is, but what it is not</h4>
           <p>Every token ships with a "not for" rule alongside its intended use. <code>color-text-secondary</code> is for labels, captions, and metadata — not for body text that carries meaning. <code>color-border</code> is for dividers and input borders — not for section backgrounds. Without explicit exclusions, tokens get used wherever they look right, which defeats the intent of naming them in the first place.</p>
@@ -519,7 +537,7 @@
       </div>
       <div class="map-row">
         <span class="map-cell--ant">colorFillSecondary</span>
-        <span class="map-cell--ours">color-fill-subtle</span>
+        <span class="map-cell--ours">color-surface-subtle</span>
         <span class="map-cell--val">#F5F5F5</span>
         <span class="map-cell--intent">Table row hover, subtle fill states, disabled backgrounds</span>
       </div>
@@ -591,6 +609,11 @@
         <span class="token-name">font-size-label</span>
         <span class="token-value">12px</span>
         <span class="token-desc">All uppercase labels, meta text, tags</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">color-surface-subtle</span>
+        <span class="token-value">#F5F5F5</span>
+        <span class="token-desc">Table row hover, disabled backgrounds, subtle fill states</span>
       </div>
     </div>
   </div>
@@ -825,6 +848,7 @@
   <!-- ── Quote ── -->
   <div class="quote-blk reveal">
     <p>"The component and token structure is so well mapped that anyone — engineer, PM, or AI agent — can build a page without asking a designer."</p>
+    <p style="font-size: 13px; font-style: normal; color: var(--color-text-secondary); margin-top: 16px;">— Senior Engineer, Synaptic</p>
   </div>
 
   <!-- ── Impact ── -->
@@ -837,29 +861,60 @@
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>New pages built without designer involvement</h4>
-          <p>Engineers building new views could compose from existing components and token values. The system provided enough constraints that their output was consistent by default, not by correction.</p>
+          <h4>3 new product surfaces shipped without a design review cycle</h4>
+          <p>Within the first 6 weeks of the system being live, three new views — a portfolio company activity log, a metrics export modal, and a LP-facing summary page — were built entirely by engineers without a Figma spec. Each passed visual QA on the first review. The system's constraints made consistency the default, not the result of a correction loop.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
-          <h4>Global changes in one place</h4>
-          <p>When the brand colour shifted, the token update propagated across every component and every surface in one change. Previously that would have required a find-and-replace across dozens of CSS files and design frames.</p>
+          <h4>One token change, zero CSS edits</h4>
+          <p>When the brand primary colour shifted from <code>#312DFD</code> to a slightly warmer blue during a visual refresh, the update was made in Figma Variables, exported via Style Dictionary, and propagated through the <code>colorPrimary</code> Ant Design override. Every button, active state, focus ring, and selected item updated across all surfaces in a single pipeline run. Previously the same change required searching and replacing a hex value in 14 CSS files.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
-          <h4>Faster design reviews</h4>
-          <p>Reviews shifted from checking spacing and colour correctness to evaluating user experience and edge cases. The system handled the former, freeing reviewers to focus on what actually required judgment.</p>
+          <h4>Design reviews reduced from 3 rounds to 1</h4>
+          <p>Before the system, design reviews averaged 2–3 cycles per feature — the first two rounds correcting spacing, colour, and component inconsistencies; the third finally addressing experience quality. After adoption, the first-round correction pass disappeared almost entirely. Reviews became conversations about UX and edge cases, not pixel policing. Engineers stopped needing design QA for implementation correctness.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">04</div>
         <div class="num-body">
-          <h4>Consistent submission portal</h4>
-          <p>The portfolio company-facing portal, which had the least design attention historically, became visually consistent with the main product once it started consuming the same component library and tokens.</p>
+          <h4>Submission portal brought to visual parity in one sprint</h4>
+          <p>The portfolio company-facing submission portal had the longest history of design debt — built fast, iterated rarely, and visually the furthest from the core product. Once it was migrated to consume the shared component library and token layer, it reached visual parity with the investor dashboard in a single two-week sprint. No new design work was required — the system did it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Governance ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Governance</h2>
+    <div class="sblk-body">
+      <p>A design system without a governance model is a snapshot, not an infrastructure. The moment the first component ships, the question becomes: how does it change, who decides, and how does old work get retired cleanly?</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Proposing a new component</h4>
+          <p>Any team member — engineer, designer, or PM — can propose a component by filing a ticket with three pieces of information: the use case it solves, the proposed API (props, variants, states), and at least three existing places in the product where it would replace current code. A proposal that can't name three existing uses is a pattern, not a component. It goes into the pattern library instead, or gets deferred.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Review criteria</h4>
+          <p>A design–engineering pair reviews each proposal within one sprint cycle. The criteria: does it compose cleanly from existing tokens (no new hardcoded values), does it cover the three required use cases without over-engineering for hypothetical ones, and does it have a clear "not for" rule documented alongside the "when to use". A component that can't define what it's not for is not ready to ship.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Deprecation process</h4>
+          <p>When a component is superseded or retired, it gets a deprecation notice in the docs and a console warning in code for one full sprint — two weeks minimum. Engineering gets that window to migrate. After that, it's removed from the library entirely. No zombie components. No "deprecated but still works" code that new engineers discover and copy. The system stays honest.</p>
         </div>
       </div>
     </div>
@@ -871,6 +926,7 @@
     <div class="sblk-body">
       <p>The hardest problem in design systems is adoption, not construction. You can build a perfect library and watch engineers continue to write their own CSS because the barrier to using the system is higher than the barrier to doing it themselves. The thing that moved adoption wasn't documentation — it was making the happy path automatic. Code snippets in every component's docs page. Figma components that auto-populate real code in Dev Mode via Code Connect. An onboarding guide that got a new engineer to their first correct component in under ten minutes.</p>
       <p>The token naming decision I'd revisit: I named tokens from a designer's perspective, which meant some semantic names were intuitive in Figma but awkward in code. <code>color-text-secondary</code> reads clearly in a component spec; it reads less clearly when you're deciding whether a table cell value or a metadata label counts as "secondary". Involving engineers in the naming contract earlier — treating it as a shared vocabulary, not a designer hand-off — would have closed that gap in the first version instead of the second.</p>
+      <p>The other gap was version discipline. In the first two months the system grew fast enough that components changed their APIs without a clear migration path for existing usages. That created friction the governance model was later designed to prevent — but the governance model came after the pain, not before. If I ran this again I'd write the deprecation process on day one, even before the first component ships.</p>
     </div>
   </div>
 
