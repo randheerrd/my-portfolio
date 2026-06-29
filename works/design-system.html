@@ -150,6 +150,30 @@
     .lede { font-size: 15px; color: var(--color-text-secondary); line-height: 1.75; margin-top: 24px; }
     .lede strong { color: var(--color-text-primary); font-weight: 500; }
 
+    /* ── AI pillar cards ── */
+    .ai-pillars { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); overflow: hidden; }
+    .ai-pillar { background: var(--color-white); padding: 28px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .ai-pillar__n { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .ai-pillar__title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; }
+    .ai-pillar__body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; flex: 1; }
+    .ai-pillar__demo { margin-top: 16px; padding: 14px; background: #f7f7f7; display: flex; flex-direction: column; gap: 8px; }
+    .ai-pillar__demo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ai-pillar__demo-bad { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: #c0392b; }
+    .ai-pillar__demo-arr { font-size: 11px; color: var(--color-text-secondary); flex-shrink: 0; }
+    .ai-pillar__demo-good { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-primary); font-weight: 500; }
+    .ai-pillar__demo-caption { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ── Token → intent chain ── */
+    .intent-chain { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
+    .intent-row { display: grid; grid-template-columns: 28px 110px 190px 1fr; align-items: center; padding: 12px 20px; border-top: 1px solid var(--color-border); gap: 20px; }
+    .intent-row:first-child { border-top: none; }
+    .intent-row--head { background: #f5f5f5; }
+    .intent-row--head span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .intent-swatch { width: 28px; height: 28px; border: 1px solid rgba(0,0,0,.08); flex-shrink: 0; }
+    .intent-raw { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-secondary); }
+    .intent-name { font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-primary); font-weight: 500; }
+    .intent-use { font-size: 12px; color: var(--color-text-secondary); line-height: 1.55; }
+
     @media (max-width: 809px) {
       .comp-grid { grid-template-columns: 1fr; }
       .principle-grid { grid-template-columns: 1fr; }
@@ -169,6 +193,10 @@
       .anatomy__prop:nth-child(3n) { border-right: 1px solid var(--color-border); }
       .anatomy__prop:nth-child(2n) { border-right: none; }
       .ai-sees { grid-template-columns: 1fr; }
+      .ai-pillars { grid-template-columns: 1fr; }
+      .intent-row { grid-template-columns: 28px 1fr; }
+      .intent-row .intent-name { display: none; }
+      .intent-row--head span:nth-child(3) { display: none; }
     }
   </style>
 </head>
@@ -680,6 +708,101 @@
     <div class="sblk-body">
       <p>The next generation of design systems will not be judged by how many components they have. They will be judged by how well an AI agent can read them, reason with them, and act on them correctly. A system that only serves human eyes is already half-obsolete.</p>
       <p>This system was structured so an AI agent can connect to Figma, read a frame, and generate production-ready code in a single prompt — using real components with real props and real tokens. No pixel-measuring. No guessing. No manual inspection. Three things make that possible working together: semantic design tokens, Figma Code Connect, and the Figma MCP server. The design system becomes the lingua franca between design intent and AI output.</p>
+    </div>
+  </div>
+
+  <!-- AI: three mechanisms illustrated -->
+  <div class="ai-pillars reveal">
+    <div class="ai-pillar">
+      <div class="ai-pillar__n">Mechanism 01</div>
+      <div class="ai-pillar__title">Semantic tokens give AI a vocabulary</div>
+      <div class="ai-pillar__body">AI reads a hex value and gets nothing. It reads a token name and gets intent — what the value is for, when to use it, and when not to. Without named tokens, AI guesses. With them, AI reasons. The same value that an engineer uses by convention becomes something AI can apply by rule.</div>
+      <div class="ai-pillar__demo">
+        <div class="ai-pillar__demo-row">
+          <span class="ai-pillar__demo-bad">#312DFD</span>
+          <span class="ai-pillar__demo-arr">→</span>
+          <span class="ai-pillar__demo-good">color-brand-primary</span>
+        </div>
+        <div class="ai-pillar__demo-caption">AI now knows: primary actions only. Not borders, not text, not decoration.</div>
+      </div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar__n">Mechanism 02</div>
+      <div class="ai-pillar__title">Code Connect resolves design to real code</div>
+      <div class="ai-pillar__body">Without Code Connect, every Figma component becomes a new component AI invents from scratch — custom CSS, hardcoded values, no type safety. With it, a Figma Button resolves directly to <code>Button.tsx</code> with the exact props already typed. AI reuses; it doesn't recreate.</div>
+      <div class="ai-pillar__demo">
+        <div class="ai-pillar__demo-row">
+          <span class="ai-pillar__demo-bad">Button (Figma)</span>
+          <span class="ai-pillar__demo-arr">→</span>
+          <span class="ai-pillar__demo-good">&lt;Button variant="primary" /&gt;</span>
+        </div>
+        <div class="ai-pillar__demo-caption">Real component. Real props. Production-ready, not a recreation.</div>
+      </div>
+    </div>
+    <div class="ai-pillar">
+      <div class="ai-pillar__n">Mechanism 03</div>
+      <div class="ai-pillar__title">MCP server turns a frame into structured data</div>
+      <div class="ai-pillar__body">Without MCP, AI looks at a screenshot and guesses pixel values. With the Figma MCP server, AI reads component names, variable bindings, and layout hierarchy as structured JSON — the same information a developer reads in the inspect panel, but machine-consumable.</div>
+      <div class="ai-pillar__demo">
+        <div class="ai-pillar__demo-row">
+          <span class="ai-pillar__demo-bad">screenshot.png</span>
+          <span class="ai-pillar__demo-arr">→</span>
+          <span class="ai-pillar__demo-good">{ name: "Button", fill: "color-brand-primary" }</span>
+        </div>
+        <div class="ai-pillar__demo-caption">Design intent as structured data, not pixels to guess from.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Token → AI intent chain -->
+  <div class="intent-chain reveal">
+    <div class="intent-row intent-row--head">
+      <span></span>
+      <span>Raw value</span>
+      <span>Semantic token</span>
+      <span>What AI understands</span>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:#121212;"></div>
+      <div class="intent-raw">#121212</div>
+      <div class="intent-name">color-text-primary</div>
+      <div class="intent-use">Full-weight text — headings, body copy, active states. AI applies this where content carries primary meaning.</div>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:#A5A5A5;"></div>
+      <div class="intent-raw">#A5A5A5</div>
+      <div class="intent-name">color-text-secondary</div>
+      <div class="intent-use">Supporting information — labels, captions, placeholder text. Never for primary content or any interactive element.</div>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:#312DFD;"></div>
+      <div class="intent-raw">#312DFD</div>
+      <div class="intent-name">color-brand-primary</div>
+      <div class="intent-use">Brand assertion — primary buttons, active nav, focus rings. Only where the brand needs to assert itself visually.</div>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:#EBEAEF;"></div>
+      <div class="intent-raw">#EBEAEF</div>
+      <div class="intent-name">color-border</div>
+      <div class="intent-use">Structural edges — card outlines, table dividers, input borders. Not for tinting backgrounds or decorative lines.</div>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:#F5F5F5;"></div>
+      <div class="intent-raw">#F5F5F5</div>
+      <div class="intent-name">color-surface-subtle</div>
+      <div class="intent-use">Recessed surfaces — table row hover, disabled states, background fills. Never the default container background.</div>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:#CBFF52; border-color:rgba(0,0,0,.12);"></div>
+      <div class="intent-raw">#CBFF52</div>
+      <div class="intent-name">color-brand-secondary</div>
+      <div class="intent-use">Accent signals — status highlights, success indicators, callouts. Sparingly; never as a dominant surface or background colour.</div>
+    </div>
+    <div class="intent-row">
+      <div class="intent-swatch" style="background:transparent; border: 1.5px solid #121212;"></div>
+      <div class="intent-raw">0px</div>
+      <div class="intent-name">radius-none</div>
+      <div class="intent-use">All corners, everywhere — buttons, inputs, cards, modals. No rounding. Brand identity is built on sharp geometry.</div>
     </div>
   </div>
 
