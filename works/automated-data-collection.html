@@ -64,18 +64,19 @@
     .img-blk      .img-ph { background: #f2f2f2; background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size: 24px 24px; color: #ccc; }
     .img-blk--dark .img-ph { background: #111; background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; color: rgba(255,255,255,.08); }
 
-    /* ── Typography — 3-level hierarchy ── */
-    /* 1. Headings + h4 titles = #121212 (shared.css, untouched)  */
-    /* 2. Section body context = #6B6B6B (readable but subordinate) */
-    /* 3. Bullet explanations + labels = #A5A5A5 (clearly secondary) */
+    /* ── Typography — 2 levels only: dark + gray ── */
+    /* Dark (#121212) = headings, h4 titles, key insight paragraphs  */
+    /* Gray (#A5A5A5) = explanatory detail, lede, bullet descriptions */
     .doc-sub   { color: var(--color-text-secondary); line-height: 1.6; }
-    .sblk-body { color: #6B6B6B; line-height: 1.65; }
+    .sblk-body { color: var(--color-text-primary); line-height: 1.65; }
     .sblk-body strong { color: var(--color-text-primary); font-weight: 500; }
+    .sblk-body.muted { color: var(--color-text-secondary); }
+    .sblk-body.muted strong { color: var(--color-text-primary); font-weight: 500; }
     .num-body p { color: var(--color-text-secondary); line-height: 1.65; }
-    .num-body strong { color: #6B6B6B; font-weight: 500; }
+    .num-body strong { color: var(--color-text-primary); font-weight: 500; }
 
     /* ── Lede ── */
-    .lede { font-size: 15px; color: #6B6B6B; line-height: 1.75; margin-top: 24px; }
+    .lede { font-size: 15px; color: var(--color-text-secondary); line-height: 1.75; margin-top: 24px; }
     .lede strong { color: var(--color-text-primary); font-weight: 500; }
     .lede em { font-style: italic; color: var(--color-text-primary); }
 
@@ -220,7 +221,7 @@
   <!-- ── Introduction ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Introduction</h2>
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <p>PortfolioIQ is an investment intelligence platform used by <strong>VC and PE firms</strong> to manage portfolio company relationships, track performance, and prepare for board meetings.</p>
       <p>Data Collection lets investment teams <strong>build structured request templates</strong>, send them to portfolio companies on a recurring schedule, and have data <strong>automatically extracted</strong> into the platform the moment a company responds.</p>
       <p class="lede">My challenge was the <strong>end-to-end experience</strong>: how analysts configure requests, how companies respond, and how a submission becomes something the investment team can actually trust. That last part was <strong>the real project</strong>. Getting a company to fill out a form was the easy 20%. Designing a system that could represent <em>where every request actually stood</em>, for two audiences who didn't share a mental model, was <strong>the other 80%</strong>.</p>
@@ -355,7 +356,7 @@
   <!-- ── Personas ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Personas</h2>
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <p>Two roles sat on either side of every request. <strong>They never saw the same screen</strong>, didn't share the same language, and had fundamentally different definitions of what the system was for.</p>
     </div>
     <div class="persona-grid">
@@ -520,7 +521,7 @@
   <!-- ── How It Works ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">How It Works</h2>
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <p>The system is a three-step request builder for investors, a structured submission portal for portfolio companies, and a live tracking view that updates as responses come in.</p>
     </div>
   </div>
@@ -533,7 +534,7 @@
 
   <!-- Step 01 -->
   <div class="sblk reveal">
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <div class="num-item" style="margin-top: 0;">
         <div class="num-n">01</div>
         <div class="num-body">
@@ -550,7 +551,7 @@
 
   <!-- Step 02 -->
   <div class="sblk reveal">
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <div class="num-item" style="margin-top: 0;">
         <div class="num-n">02</div>
         <div class="num-body">
@@ -573,7 +574,7 @@
 
   <!-- Step 03 -->
   <div class="sblk reveal">
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <div class="num-item" style="margin-top: 0;">
         <div class="num-n">03</div>
         <div class="num-body">
@@ -591,7 +592,7 @@
   <!-- Company side -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Company Side</h2>
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <p>Companies receive a <strong>secure link by email, no account required</strong>. They see all pending investor requests in one place and fill in metrics or upload files directly in the form.</p>
     </div>
   </div>
@@ -615,7 +616,7 @@
   <!-- ── Key Design Decisions ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Key Design Decisions</h2>
-    <div class="sblk-body">
+    <div class="sblk-body muted">
       <p>Several decisions shaped the final design in ways that weren't obvious at the start.</p>
     </div>
     <div class="num-list">
