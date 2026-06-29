@@ -223,6 +223,44 @@
     </div>
   </div>
 
+  <!-- ── Research & Discovery ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Research & Discovery</h2>
+    <div class="sblk-body">
+      <p>Before writing a single token, I ran an audit. I needed to understand not just what was inconsistent, but why — because a system that doesn't address the root cause just adds another layer of inconsistency on top.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Codebase audit: 43 colour values for 5 visual intents</h4>
+          <p>I extracted every unique colour value from the CSS codebase. The result was 43 distinct hex values. When I grouped them by visual intent — primary text, secondary text, border, brand, surface — they collapsed to 5 or 6 meaningful categories. The product looked inconsistent not because of taste differences between engineers, but because there was no shared vocabulary for the same visual intent. Everyone was solving the same problem independently.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>12 button implementations across 5 surfaces</h4>
+          <p>The Button is the simplest component in any product. Ours had 12 implementations. Some used <code>background: #312DFD</code> directly. Others overrode Ant Design's default via CSS class. One used an inline style block. None were the same component. Every inconsistency had a logical reason — a deadline, a missing spec, a "I'll clean this up later." The system had to make those workarounds unnecessary, not just deprecated.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Engineers weren't careless — consistency was just expensive</h4>
+          <p>I spoke with four engineers about their process. The common answer: "I'd use the right spacing if I knew what it was." The problem wasn't attitude — it was friction. Opening Figma to check a spacing value took longer than guessing <code>12px</code> and moving on. This changed how I framed the system's job: not documentation for the diligent, but path-of-least-resistance for the busy.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Key insight: the right choice must be cheaper than the wrong one</h4>
+          <p>Every system decision that followed came back to this question: is the correct choice also the easiest choice? If using the design system required more steps than writing custom CSS, the system would fail regardless of its quality. This reframing changed what I optimised for — not the Figma library, but the developer experience of consuming it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Before / After -->
   <div class="ba-grid reveal">
     <div class="ba-cell ba-cell--before">
@@ -274,12 +312,81 @@
     </div>
   </div>
 
+  <!-- ── Foundation Decision ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Foundation Decision</h2>
+    <div class="sblk-body">
+      <p>The decision whether to build components from scratch or build on an existing library was the most consequential one in the project. I chose Ant Design as the foundation — not because it was the obvious choice, but because it was the right tradeoff for this team at this stage.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>What Ant Design gave us</h4>
+          <p>Complete component behaviour, tested at scale. Accessible interactions built in. Data table sorting, form validation patterns, date pickers, modal focus traps — all solved, all maintained by a large open-source community. Building that from scratch would have taken months and created a maintenance burden with no design value. The engineering team already understood the Ant Design React API, which removed the learning curve of adopting a new system entirely.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>The problem: Ant Design has its own visual opinions</h4>
+          <p>Ant Design is opinionated. Its default language — rounded corners, specific blue hues, dense spacing, rounded badges — was not PortfolioIQ's visual language. Adopting it without control would mean shipping a product that looked like a slightly customised Ant Design app. That was the risk I needed to solve architecturally before writing a single component.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Solution: own the token layer, delegate the behaviour layer</h4>
+          <p>Ant Design exposes its entire visual language through a theme token system — <code>colorPrimary</code>, <code>borderRadius</code>, <code>fontSizeBase</code>, and roughly 60 others. I mapped every Ant Design token to our semantic token values, overriding them through the <code>theme.token</code> configuration. The visual layer was ours. The behaviour layer was Ant Design's. The result: a distinct product identity built on production-grade component behaviour — without rebuilding what already worked.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ── Token Architecture ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Token Architecture</h2>
     <div class="sblk-body">
         <p>I chose a two-tier model deliberately over the common three-tier (global → alias → component) approach. A three-tier system adds expressive power, but for a product at this scale it also adds cognitive overhead for every engineer referencing the system. Two tiers — primitive values and semantic intent — covers every use case we had without the maintenance complexity.</p>
       <p>Tokens are authored in Figma Variables, exported via Style Dictionary, and consumed as CSS custom properties in the codebase. One change in Figma propagates to every component and every surface through the sync pipeline. Engineers never touch the primitive layer directly.</p>
+    </div>
+
+    <div class="num-list" style="margin-top: 28px;">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Audit: extract every colour and spacing value in the codebase</h4>
+          <p>Ran a script across the entire CSS layer. 43 unique colour values. Spacing values ranging from 3px to 76px with no discernible pattern. This snapshot was the baseline — every visual decision that had been made without a system to reference.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Collapse: group by intent, not by value</h4>
+          <p>For each value found, I asked: what is this visually for? 43 colours collapsed to 6 semantic intents. Spacing values collapsed to a 4-step scale — 4, 8, 16, 24px — which covered roughly 90% of all spacing decisions in the codebase. Everything outside that scale became a candidate for removal.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Name: intent first, value never</h4>
+          <p><code>color-text-secondary</code>, not <code>grey-400</code>. This was non-negotiable. Value-named tokens create a hidden dependency between the name and the raw value — rename the colour and the token name becomes incorrect. Intent-named tokens stay true even if the underlying value changes in a rebrand. It also makes tokens readable to engineers and AI agents alike.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Map: Figma Variables → CSS properties → Ant Design tokens</h4>
+          <p>Tokens authored in Figma Variables. Exported via Style Dictionary into CSS custom properties. Each CSS property then mapped to its Ant Design theme counterpart: <code>colorText</code> → <code>color-text-primary</code>, <code>colorBorder</code> → <code>color-border</code>, <code>borderRadius</code> → <code>0</code>. One Figma change, one export run, and every component across every surface updates.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">05</div>
+        <div class="num-body">
+          <h4>Document: not just what it is, but what it is not</h4>
+          <p>Every token ships with a "not for" rule alongside its intended use. <code>color-text-secondary</code> is for labels, captions, and metadata — not for body text that carries meaning. <code>color-border</code> is for dividers and input borders — not for section backgrounds. Without explicit exclusions, tokens get used wherever they look right, which defeats the intent of naming them in the first place.</p>
+        </div>
+      </div>
     </div>
 
   <!-- Token layer diagram -->
