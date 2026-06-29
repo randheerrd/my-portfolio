@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Design System | Case Study by Randheer Kumar">
+  <title>Design System | Randheer Kumar</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./_shared.css">
+  <style>
+    .page { margin: 0 auto; max-width: 960px; }
+
+    /* ── Token table ── */
+    .token-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .token-row { display: grid; grid-template-columns: 180px 120px 1fr; align-items: center; padding: 14px 20px; border-top: 1px solid var(--color-border); gap: 24px; }
+    .token-row:first-child { border-top: none; }
+    .token-row--header { background: transparent; }
+    .token-row--header span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .token-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); font-family: 'SF Mono', 'Fira Code', monospace; }
+    .token-swatch { width: 28px; height: 28px; border: 1px solid var(--color-border); flex-shrink: 0; }
+    .token-value { font-size: 12px; color: var(--color-text-secondary); font-family: 'SF Mono', 'Fira Code', monospace; }
+    .token-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ── Component grid ── */
+    .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .comp-cell { padding: 24px 20px; background: var(--color-white); display: flex; flex-direction: column; gap: 8px; }
+    .comp-cell__name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .comp-cell__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+    .comp-cell__tag { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+
+    /* ── Before/After ── */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .ba-cell { padding: 24px 22px; background: var(--color-white); }
+    .ba-cell__label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); margin-bottom: 16px; }
+    .ba-cell__list { display: flex; flex-direction: column; gap: 10px; }
+    .ba-cell__item { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; padding-left: 14px; position: relative; }
+    .ba-cell__item::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 1px; background: var(--color-text-secondary); }
+    .ba-cell--after .ba-cell__item { color: var(--color-text-primary); }
+    .ba-cell--after .ba-cell__item::before { background: var(--color-text-primary); width: 8px; }
+
+    /* ── Principle cards ── */
+    .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .principle-cell { padding: 28px 22px; background: var(--color-white); display: flex; flex-direction: column; gap: 10px; }
+    .principle-cell__n { font-size: 32px; font-weight: 500; color: var(--color-border); line-height: 1; }
+    .principle-cell__title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .principle-cell__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
+
+    /* ── AI pipeline ── */
+    .ai-flow { display: flex; align-items: stretch; margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
+    .ai-step { flex: 1; padding: 20px 18px; background: var(--color-white); display: flex; flex-direction: column; gap: 6px; }
+    .ai-step + .ai-step { border-left: 1px solid var(--color-border); }
+    .ai-step__tag { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .ai-step__label { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; }
+    .ai-step__note { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+    .ai-step--highlight { background: var(--color-text-primary); }
+    .ai-step--highlight .ai-step__tag { color: rgba(255,255,255,.5); }
+    .ai-step--highlight .ai-step__label { color: #fff; }
+    .ai-step--highlight .ai-step__note { color: rgba(255,255,255,.6); }
+
+    /* ── Comparison rows ── */
+    .compare-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .compare-row { display: grid; grid-template-columns: 160px 1fr 1fr; border-top: 1px solid var(--color-border); }
+    .compare-row:first-child { border-top: none; }
+    .compare-row--header .compare-cell { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); padding: 12px 16px; }
+    .compare-cell { padding: 14px 16px; font-size: 13px; line-height: 1.5; }
+    .compare-cell:first-child { font-size: 12px; color: var(--color-text-secondary); border-right: 1px solid var(--color-border); }
+    .compare-cell--bad { color: var(--color-text-secondary); border-right: 1px solid var(--color-border); }
+    .compare-cell--good { color: var(--color-text-primary); font-weight: 500; }
+
+    /* ── Token layer architecture ── */
+    .tok-arch { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
+    .tok-layer { padding: 20px 24px; }
+    .tok-layer + .tok-layer { border-top: 1px solid var(--color-border); }
+    .tok-layer__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .tok-layer__badge { font-size: 9px; text-transform: uppercase; letter-spacing: .12em; padding: 3px 8px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
+    .tok-layer__note { font-size: 12px; line-height: 1.5; }
+    .tok-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tok-chip { font-size: 11px; padding: 5px 10px; border: 1px solid; font-family: 'SF Mono','Courier New',monospace; line-height: 1; }
+    .tok-layer--prim { background: #f5f5f5; }
+    .tok-layer--prim .tok-layer__badge,.tok-layer--prim .tok-layer__note { color: var(--color-text-secondary); }
+    .tok-layer--prim .tok-layer__badge { border-color: var(--color-border); }
+    .tok-layer--prim .tok-chip { border-color: #ddd; background: #fff; color: var(--color-text-secondary); }
+    .tok-layer--sem { background: #fff; }
+    .tok-layer--sem .tok-layer__badge { border-color: var(--color-text-primary); color: var(--color-text-primary); }
+    .tok-layer--sem .tok-layer__note { color: var(--color-text-secondary); }
+    .tok-layer--sem .tok-chip { border-color: var(--color-border); color: var(--color-text-primary); }
+    .tok-layer--comp { background: var(--color-text-primary); }
+    .tok-layer--comp .tok-layer__badge { border-color: rgba(255,255,255,.25); color: rgba(255,255,255,.6); }
+    .tok-layer--comp .tok-layer__note { color: rgba(255,255,255,.45); }
+    .tok-layer--comp .tok-chip { border-color: rgba(255,255,255,.18); color: #fff; background: rgba(255,255,255,.06); }
+    .tok-arch__connector { padding: 6px 24px; background: var(--color-border); display: flex; align-items: center; gap: 8px; }
+    .tok-arch__connector span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+
+    /* ── Component anatomy ── */
+    .anatomy { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
+    .anatomy__stage { padding: 48px 32px; background: #f7f7f7; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .demo-btn { display: inline-flex; align-items: center; padding: 10px 20px; background: var(--color-text-primary); color: #fff; font-family: 'Switzer',sans-serif; font-size: 14px; font-weight: 400; border: none; cursor: default; }
+    .demo-btn--ghost { background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); }
+    .demo-badge { display: inline-flex; align-items: center; padding: 4px 10px; font-family: 'Switzer',sans-serif; font-size: 11px; font-weight: 400; border: 1px solid var(--color-border); color: var(--color-text-secondary); cursor: default; }
+    .anatomy__grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .anatomy__prop { padding: 16px 20px; border-top: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+    .anatomy__prop:nth-child(3n) { border-right: none; }
+    .anatomy__prop-key { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); margin-bottom: 6px; }
+    .anatomy__prop-token { font-size: 12px; font-weight: 500; color: var(--color-text-primary); font-family: 'SF Mono',monospace; margin-bottom: 3px; }
+    .anatomy__prop-val { font-size: 11px; color: var(--color-text-secondary); font-family: 'SF Mono',monospace; }
+
+    /* ── What AI sees ── */
+    .ai-sees { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); overflow: hidden; }
+    .ai-sees__col { background: #fff; display: flex; flex-direction: column; }
+    .ai-sees__head { padding: 12px 18px; border-bottom: 1px solid var(--color-border); }
+    .ai-sees__head-label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); display: block; margin-bottom: 3px; }
+    .ai-sees__head-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .ai-sees__code { padding: 20px 18px; font-family: 'SF Mono','Courier New',monospace; font-size: 11px; line-height: 2; flex: 1; }
+    .ai-sees__code .dim { color: #ccc; }
+    .ai-sees__code .bad { color: #c0392b; }
+    .ai-sees__code .ok { color: var(--color-text-primary); font-weight: 500; }
+    .ai-sees__code .key { color: var(--color-text-secondary); }
+    .ai-sees__result { padding: 14px 18px; border-top: 1px solid var(--color-border); font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+    .ai-sees__result strong { color: var(--color-text-primary); display: block; margin-bottom: 2px; font-size: 12px; }
+
+    /* ── Pipeline SVG ── */
+    .pipeline { margin-top: 28px; border: 1px solid var(--color-border); padding: 32px 24px; background: #fff; overflow-x: auto; }
+    .pipeline-inner { display: flex; align-items: flex-start; gap: 0; min-width: 560px; }
+    .pipeline-node { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
+    .pipeline-node__box { width: 80px; height: 80px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; background: #fff; position: relative; z-index: 1; flex-shrink: 0; }
+    .pipeline-node__box--dark { background: var(--color-text-primary); border-color: var(--color-text-primary); }
+    .pipeline-node__icon { font-size: 22px; line-height: 1; }
+    .pipeline-node__label { font-size: 11px; font-weight: 500; color: var(--color-text-primary); text-align: center; margin-top: 10px; line-height: 1.4; }
+    .pipeline-node__sub { font-size: 10px; color: var(--color-text-secondary); text-align: center; margin-top: 3px; line-height: 1.4; max-width: 90px; }
+    .pipeline-arrow { display: flex; align-items: center; padding-top: 30px; color: var(--color-border); font-size: 18px; flex-shrink: 0; }
+
+    @media (max-width: 809px) {
+      .comp-grid { grid-template-columns: 1fr; }
+      .principle-grid { grid-template-columns: 1fr; }
+      .ba-grid { grid-template-columns: 1fr; }
+      .token-row { grid-template-columns: 1fr 80px; }
+      .token-row .token-desc { display: none; }
+      .ai-flow { flex-direction: column; }
+      .ai-step + .ai-step { border-left: none; border-top: 1px solid var(--color-border); }
+      .compare-row { grid-template-columns: 1fr 1fr; }
+      .compare-row .compare-cell:first-child { display: none; }
+      .anatomy__grid { grid-template-columns: 1fr 1fr; }
+      .anatomy__prop:nth-child(3n) { border-right: 1px solid var(--color-border); }
+      .anatomy__prop:nth-child(2n) { border-right: none; }
+      .ai-sees { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
+  </a>
+  <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+    <div class="burger-icon"><span></span><span></span></div>
+    <div class="close-icon"></div>
+  </button>
+</nav>
+
+<nav class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-links-row">
+    <div class="nav-links">
+      <a href="../"><p>Home</p></a>
+      <a href="../about.html"><p>About</p></a>
+      <a href="../work.html"><p>Work</p></a>
+      <a href="../playground.html"><p>Playground</p></a>
+    </div>
+    <div class="close-btn-col" id="closeBtn" role="button" aria-label="Close menu">
+      <div class="x-icon"></div>
+    </div>
+  </div>
+  <div class="menu-spacer"></div>
+  <a class="menu-cta" href="https://drive.google.com/file/d/1bVnT0uN91wvPkeuUbEuzktk1Bm7NFJ84/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
+</nav>
+
+<main class="page">
+
+  <!-- ── Hero ── -->
+  <header class="doc-hero reveal">
+    <h1 class="doc-title">Design System</h1>
+    <p class="doc-sub">A two-tier token architecture, a fully mapped component library with Figma Code Connect, and a sync pipeline that makes the system the single source of truth for design, engineering, and AI code generation simultaneously.</p>
+    <p class="doc-sub2">"The prompt is not the moat. The structure is."</p>
+  </header>
+
+  <!-- ── Meta ── -->
+  <div class="meta-grid reveal">
+    <div>
+      <div class="meta-lbl">Company</div>
+      <div class="meta-val">Synaptic</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Year</div>
+      <div class="meta-val">2023–2024</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Role</div>
+      <div class="meta-val">Design System Lead</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Type</div>
+      <div class="meta-val">Design Infrastructure</div>
+    </div>
+  </div>
+
+  <!-- ── Introduction ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Introduction</h2>
+    <div class="sblk-body">
+      <p>PortfolioIQ is a multi-surface product spanning an investor dashboard, a portfolio company submission portal, LP reporting views, and a growing set of data ingestion tools. Each surface had accumulated its own design decisions independently. Spacing values were copy-pasted from screenshots. Colours were hardcoded. Button styles existed in five slightly different forms across the codebase. What presented as a design inconsistency problem was actually a systems infrastructure problem.</p>
+      <p>I led the design system from the ground up: token architecture, component library, Figma library governance, Code Connect mapping, and the documentation contract with engineering. The benchmark I held every decision to: could an engineer build a new page correctly without me in the room — and could an AI agent do the same. Traditional design systems are built for human consistency. This one was built to serve both.</p>
+    </div>
+  </div>
+
+  <!-- ── The Problem ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">The Problem</h2>
+    <div class="sblk-body">
+      <p>Without a shared system, each feature was a negotiation. Engineers made spacing decisions because there was no rule to follow. Designers hand-crafted components that already existed three screens away. Every design review surfaced inconsistencies that slowed shipping and eroded trust in the product's visual quality.</p>
+      <p>The problem compounded with scale: as the product grew from two surfaces to five, the cost of inconsistency grew with it. A button change had to happen in 12 places. A border radius decision was different on every page.</p>
+    </div>
+  </div>
+
+  <!-- Before / After -->
+  <div class="ba-grid reveal">
+    <div class="ba-cell ba-cell--before">
+      <div class="ba-cell__label">Before</div>
+      <div class="ba-cell__list">
+        <div class="ba-cell__item">Button styles defined per page</div>
+        <div class="ba-cell__item">Spacing values copied from screenshots</div>
+        <div class="ba-cell__item">Colour values hardcoded in CSS</div>
+        <div class="ba-cell__item">No shared type scale</div>
+        <div class="ba-cell__item">Design handoff as annotated screenshots</div>
+        <div class="ba-cell__item">New engineer spends days understanding visual logic</div>
+      </div>
+    </div>
+    <div class="ba-cell ba-cell--after">
+      <div class="ba-cell__label">After</div>
+      <div class="ba-cell__list">
+        <div class="ba-cell__item">Single Button component with variant props</div>
+        <div class="ba-cell__item">4-step spacing scale applied everywhere</div>
+        <div class="ba-cell__item">Semantic colour tokens, one change propagates everywhere</div>
+        <div class="ba-cell__item">Type scale with named roles, not arbitrary sizes</div>
+        <div class="ba-cell__item">Handoff is a Figma component with linked code</div>
+        <div class="ba-cell__item">New engineer builds a page in hours, not days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Principles ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Design Principles</h2>
+    <div class="sblk-body">
+      <p>Three principles shaped every decision in the system, from token naming to component API design.</p>
+    </div>
+    <div class="principle-grid">
+      <div class="principle-cell">
+        <div class="principle-cell__n">01</div>
+        <div class="principle-cell__title">Tokens before components</div>
+        <div class="principle-cell__desc">Every visual decision lives in a token first. Components consume tokens, never raw values. This means a single token change propagates correctly everywhere, with no hunting for hardcoded colours or spacing values.</div>
+      </div>
+      <div class="principle-cell">
+        <div class="principle-cell__n">02</div>
+        <div class="principle-cell__title">Components as contracts</div>
+        <div class="principle-cell__desc">A component encodes more than visual properties. It encodes intent: when to use it, when not to, what states it supports, what it should never do. A component without that contract is just a picture — unusable by an engineer and unreadable by an AI agent.</div>
+      </div>
+      <div class="principle-cell">
+        <div class="principle-cell__n">03</div>
+        <div class="principle-cell__title">Intent over description</div>
+        <div class="principle-cell__desc">Tokens are named for what they mean, not what they look like. <code>color-text-secondary</code>, not <code>color-grey-500</code>. This makes the system adaptable: you can retheme or adjust values without breaking the naming contract with the engineers using it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Token Architecture ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Token Architecture</h2>
+    <div class="sblk-body">
+        <p>I chose a two-tier model deliberately over the common three-tier (global → alias → component) approach. A three-tier system adds expressive power, but for a product at this scale it also adds cognitive overhead for every engineer referencing the system. Two tiers — primitive values and semantic intent — covers every use case we had without the maintenance complexity.</p>
+      <p>Tokens are authored in Figma Variables, exported via Style Dictionary, and consumed as CSS custom properties in the codebase. One change in Figma propagates to every component and every surface through the sync pipeline. Engineers never touch the primitive layer directly.</p>
+    </div>
+
+  <!-- Token layer diagram -->
+  <div class="tok-arch reveal">
+    <div class="tok-layer tok-layer--comp">
+      <div class="tok-layer__head">
+        <span class="tok-layer__badge">Layer 3</span>
+        <span class="tok-layer__note">Components — consume semantic tokens, never raw values</span>
+      </div>
+      <div class="tok-chips">
+        <span class="tok-chip">Button</span>
+        <span class="tok-chip">Input</span>
+        <span class="tok-chip">Badge</span>
+        <span class="tok-chip">Metric Card</span>
+        <span class="tok-chip">Data Table</span>
+        <span class="tok-chip">Page Header</span>
+        <span class="tok-chip">Step Wizard</span>
+      </div>
+    </div>
+    <div class="tok-arch__connector"><span>↓ consumes</span></div>
+    <div class="tok-layer tok-layer--sem">
+      <div class="tok-layer__head">
+        <span class="tok-layer__badge">Layer 2</span>
+        <span class="tok-layer__note">Semantic tokens — named for intent. What engineers, designers, and AI work with.</span>
+      </div>
+      <div class="tok-chips">
+        <span class="tok-chip">color-text-primary</span>
+        <span class="tok-chip">color-text-secondary</span>
+        <span class="tok-chip">color-border</span>
+        <span class="tok-chip">color-brand-primary</span>
+        <span class="tok-chip">space-4</span>
+        <span class="tok-chip">space-8</span>
+        <span class="tok-chip">space-16</span>
+        <span class="tok-chip">space-24</span>
+        <span class="tok-chip">font-size-body</span>
+        <span class="tok-chip">font-size-label</span>
+      </div>
+    </div>
+    <div class="tok-arch__connector"><span>↓ references</span></div>
+    <div class="tok-layer tok-layer--prim">
+      <div class="tok-layer__head">
+        <span class="tok-layer__badge">Layer 1</span>
+        <span class="tok-layer__note">Primitive tokens — raw values. Internal only, never used directly in code or components.</span>
+      </div>
+      <div class="tok-chips">
+        <span class="tok-chip">#121212</span>
+        <span class="tok-chip">#A5A5A5</span>
+        <span class="tok-chip">#EBEAEF</span>
+        <span class="tok-chip">#312DFD</span>
+        <span class="tok-chip">#CBFF52</span>
+        <span class="tok-chip">#FFFFFF</span>
+        <span class="tok-chip">4px</span>
+        <span class="tok-chip">8px</span>
+        <span class="tok-chip">16px</span>
+        <span class="tok-chip">24px</span>
+        <span class="tok-chip">14px</span>
+        <span class="tok-chip">12px</span>
+      </div>
+    </div>
+  </div>
+
+    <div class="token-table">
+      <div class="token-row token-row--header">
+        <span>Token</span>
+        <span>Value</span>
+        <span>Usage</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">color-text-primary</span>
+        <span class="token-value">#121212</span>
+        <span class="token-desc">All primary text, headings, active states</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">color-text-secondary</span>
+        <span class="token-value">#A5A5A5</span>
+        <span class="token-desc">Labels, captions, supporting information</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">color-border</span>
+        <span class="token-value">#EBEAEF</span>
+        <span class="token-desc">All dividers, card borders, input borders</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">color-brand-primary</span>
+        <span class="token-value">#312DFD</span>
+        <span class="token-desc">CTAs, active nav items, links</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">color-brand-secondary</span>
+        <span class="token-value">#CBFF52</span>
+        <span class="token-desc">Accent highlights, status indicators</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">space-4</span>
+        <span class="token-value">4px</span>
+        <span class="token-desc">Tight internal padding, icon gaps</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">space-8</span>
+        <span class="token-value">8px</span>
+        <span class="token-desc">Component internal spacing</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">space-16</span>
+        <span class="token-value">16px</span>
+        <span class="token-desc">Card padding, section gaps</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">space-24</span>
+        <span class="token-value">24px</span>
+        <span class="token-desc">Layout breathing room, row padding</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">font-size-body</span>
+        <span class="token-value">14px</span>
+        <span class="token-desc">All body copy, table cells, descriptions</span>
+      </div>
+      <div class="token-row">
+        <span class="token-name">font-size-label</span>
+        <span class="token-value">12px</span>
+        <span class="token-desc">All uppercase labels, meta text, tags</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Component Library ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Component Library</h2>
+    <div class="sblk-body">
+      <p>Each component ships with a defined API: typed props, supported variants, interaction states, and explicit non-supported cases documented as well as supported ones. If an engineer has to open the source file to understand how to use a component, the documentation has failed. That was the standard I held every component to.</p>
+      <p>Components are mapped to their Figma counterparts via Code Connect, so Figma's Dev Mode shows the real code reference alongside the design properties. No more inspecting paddings from a screenshot — the link from design to code is direct and maintained as part of the component lifecycle.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Atoms</div>
+        <div class="comp-cell__name">Button</div>
+        <div class="comp-cell__desc">Primary, secondary, ghost, destructive. Size variants: sm, md, lg. Full loading and disabled states documented.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Atoms</div>
+        <div class="comp-cell__name">Input</div>
+        <div class="comp-cell__desc">Text, number, password, search. Error, focus, disabled states. Label, helper text, and error message slots.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Atoms</div>
+        <div class="comp-cell__name">Badge</div>
+        <div class="comp-cell__desc">Status badges used across request states: Draft, Scheduled, Delivered, Responded, Verified. Colour-coded with semantic tokens.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Molecules</div>
+        <div class="comp-cell__name">Data Table</div>
+        <div class="comp-cell__desc">Sortable columns, column visibility control, row selection, and pagination. Used across portfolio, metrics, and collection views.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Molecules</div>
+        <div class="comp-cell__name">Dropdown Select</div>
+        <div class="comp-cell__desc">Single and multi-select with search. Checkbox variant for bulk selection. Used in request builder and filter panels.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Molecules</div>
+        <div class="comp-cell__name">Metric Card</div>
+        <div class="comp-cell__desc">Displays a single KPI with period-over-period trend, sparkline option, and empty state. Composes from token values only.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Organisms</div>
+        <div class="comp-cell__name">Page Header</div>
+        <div class="comp-cell__desc">Title, subtitle, breadcrumb, and action slot. Consistent across all product surfaces with no per-page overrides.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Organisms</div>
+        <div class="comp-cell__name">Step Wizard</div>
+        <div class="comp-cell__desc">Multi-step flow with progress indicator, back navigation, and validation gating. Used in the Data Collection request builder.</div>
+      </div>
+      <div class="comp-cell">
+        <div class="comp-cell__tag">Patterns</div>
+        <div class="comp-cell__name">Empty States</div>
+        <div class="comp-cell__desc">Consistent illustration + copy pattern for zero-data views. Prevents each engineer from inventing their own blank-state layout.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Built for AI ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Built for AI</h2>
+    <div class="sblk-body">
+      <p>The next generation of design systems will not be judged by how many components they have. They will be judged by how well an AI agent can read them, reason with them, and act on them correctly. A system that only serves human eyes is already half-obsolete.</p>
+      <p>This system was structured so an AI agent can connect to Figma, read a frame, and generate production-ready code in a single prompt — using real components with real props and real tokens. No pixel-measuring. No guessing. No manual inspection. Three things make that possible working together: semantic design tokens, Figma Code Connect, and the Figma MCP server. The design system becomes the lingua franca between design intent and AI output.</p>
+    </div>
+  </div>
+
+  <!-- AI pipeline flow -->
+  <div class="ai-flow reveal">
+    <div class="ai-step">
+      <div class="ai-step__tag">Step 1</div>
+      <div class="ai-step__label">Figma MCP Server</div>
+      <div class="ai-step__note">AI agent connects to Figma and reads the frame: components, variables, spacing, hierarchy — all as structured data, not a screenshot.</div>
+    </div>
+    <div class="ai-step">
+      <div class="ai-step__tag">Step 2</div>
+      <div class="ai-step__label">Semantic tokens</div>
+      <div class="ai-step__note">Variables are named for intent. The agent reads <code>color-text-secondary</code> and knows exactly when and where to apply it — no guessing from a hex value.</div>
+    </div>
+    <div class="ai-step">
+      <div class="ai-step__tag">Step 3</div>
+      <div class="ai-step__label">Code Connect mapping</div>
+      <div class="ai-step__note">Every Figma component is linked to its FE counterpart. The agent sees a Button in Figma and knows it maps to <code>Button.tsx</code> with the exact props.</div>
+    </div>
+    <div class="ai-step ai-step--highlight">
+      <div class="ai-step__tag">Result</div>
+      <div class="ai-step__label">One prompt, production code</div>
+      <div class="ai-step__note">The agent generates code using real components and real tokens. No recreation, no inspection, no handoff bottleneck.</div>
+    </div>
+  </div>
+
+  <!-- What AI sees -->
+  <div class="ai-sees reveal">
+    <div class="ai-sees__col">
+      <div class="ai-sees__head">
+        <span class="ai-sees__head-label">Without this system</span>
+        <div class="ai-sees__head-title">AI generates from scratch</div>
+      </div>
+      <div class="ai-sees__code">
+        <span class="dim">// AI sees a blue rectangle<br></span>
+        <span class="key">background:</span> <span class="bad">#312DFD</span>;<br>
+        <span class="key">color:</span> <span class="bad">#ffffff</span>;<br>
+        <span class="key">padding:</span> <span class="bad">10px 14px</span>;<br>
+        <span class="key">border-radius:</span> <span class="bad">4px</span>;<br>
+        <span class="key">font-size:</span> <span class="bad">14px</span>;<br>
+        <span class="dim"><br>// Invents a new component</span><br>
+        <span class="bad">const NewButton = () =&gt; (</span><br>
+        <span class="bad">&nbsp;&nbsp;&lt;button style={{...}}&gt;</span><br>
+        <span class="bad">&nbsp;&nbsp;&nbsp;&nbsp;{children}</span><br>
+        <span class="bad">&nbsp;&nbsp;&lt;/button&gt;</span><br>
+        <span class="bad">)</span>
+      </div>
+      <div class="ai-sees__result">
+        <strong>Output: throwaway code</strong>
+        Hardcoded values, new component that duplicates Button.tsx, breaks on theme change.
+      </div>
+    </div>
+    <div class="ai-sees__col">
+      <div class="ai-sees__head">
+        <span class="ai-sees__head-label">With this system</span>
+        <div class="ai-sees__head-title">AI reads intent, reuses real code</div>
+      </div>
+      <div class="ai-sees__code">
+        <span class="dim">// Figma → MCP → Code Connect<br></span>
+        <span class="dim">// Component: Button (primary)<br></span>
+        <span class="dim">// Token mapping applied<br><br></span>
+        <span class="key">import</span> <span class="ok">{ Button }</span> <span class="key">from</span> <span class="ok">'@/components/ui'</span>;<br><br>
+        <span class="dim">// Props resolved from Figma<br></span>
+        <span class="ok">&lt;Button</span><br>
+        <span class="ok">&nbsp;&nbsp;variant=<span class="dim">"primary"</span></span><br>
+        <span class="ok">&nbsp;&nbsp;size=<span class="dim">"md"</span></span><br>
+        <span class="ok">&gt;</span><br>
+        <span class="ok">&nbsp;&nbsp;Create Request</span><br>
+        <span class="ok">&lt;/Button&gt;</span>
+      </div>
+      <div class="ai-sees__result">
+        <strong>Output: shippable code</strong>
+        Reuses existing component, tokens resolve automatically, works across all themes.
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison table -->
+  <div class="compare-table reveal">
+    <div class="compare-row compare-row--header">
+      <div class="compare-cell"></div>
+      <div class="compare-cell">Without this system</div>
+      <div class="compare-cell">With this system</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">AI reads a button</div>
+      <div class="compare-cell compare-cell--bad">Generates a new button component with hardcoded styles</div>
+      <div class="compare-cell compare-cell--good">Reuses Button.tsx with correct variant prop</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">AI reads a colour</div>
+      <div class="compare-cell compare-cell--bad">Outputs raw hex value — breaks on theme changes</div>
+      <div class="compare-cell compare-cell--good">Outputs token reference — updates everywhere automatically</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">AI reads spacing</div>
+      <div class="compare-cell compare-cell--bad">Measures pixels from the frame, invents arbitrary values</div>
+      <div class="compare-cell compare-cell--good">Applies space-16 or space-24 from the token scale</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">New page</div>
+      <div class="compare-cell compare-cell--bad">Designer required to spec every detail, developer re-implements</div>
+      <div class="compare-cell compare-cell--good">Single prompt generates a shippable starting point</div>
+    </div>
+  </div>
+
+  <!-- Component anatomy -->
+  <div class="anatomy reveal">
+    <div class="anatomy__stage">
+      <button class="demo-btn">Create Request</button>
+      <button class="demo-btn demo-btn--ghost">Cancel</button>
+      <span class="demo-badge">Quarterly</span>
+      <span class="demo-badge" style="color: #27ae60; border-color: #27ae60;">Verified</span>
+      <span class="demo-badge" style="color: #8e44ad; border-color: #8e44ad;">New</span>
+    </div>
+    <div class="anatomy__grid">
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Background</div>
+        <div class="anatomy__prop-token">color-text-primary</div>
+        <div class="anatomy__prop-val">→ #121212</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Text color</div>
+        <div class="anatomy__prop-token">color-white</div>
+        <div class="anatomy__prop-val">→ #FFFFFF</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Font size</div>
+        <div class="anatomy__prop-token">font-size-body</div>
+        <div class="anatomy__prop-val">→ 14px</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Padding (H)</div>
+        <div class="anatomy__prop-token">space-16</div>
+        <div class="anatomy__prop-val">→ 16px</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Padding (V)</div>
+        <div class="anatomy__prop-token">space-8</div>
+        <div class="anatomy__prop-val">→ 8px</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Border radius</div>
+        <div class="anatomy__prop-token">radius-none</div>
+        <div class="anatomy__prop-val">→ 0px</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Ghost border</div>
+        <div class="anatomy__prop-token">color-border</div>
+        <div class="anatomy__prop-val">→ #EBEAEF</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Ghost text</div>
+        <div class="anatomy__prop-token">color-text-primary</div>
+        <div class="anatomy__prop-val">→ #121212</div>
+      </div>
+      <div class="anatomy__prop">
+        <div class="anatomy__prop-key">Label size</div>
+        <div class="anatomy__prop-token">font-size-label</div>
+        <div class="anatomy__prop-val">→ 12px</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quote ── -->
+  <div class="quote-blk reveal">
+    <p>"The component and token structure is so well mapped that anyone — engineer, PM, or AI agent — can build a page without asking a designer."</p>
+  </div>
+
+  <!-- ── Impact ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Impact</h2>
+    <div class="sblk-body">
+      <p>The clearest signal wasn't the Figma file or the documentation — it was the rate at which engineers started shipping UIs that didn't need a design review. When the system is doing its job, new screens look right without anyone checking them against a design spec.</p>
+    </div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>New pages built without designer involvement</h4>
+          <p>Engineers building new views could compose from existing components and token values. The system provided enough constraints that their output was consistent by default, not by correction.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Global changes in one place</h4>
+          <p>When the brand colour shifted, the token update propagated across every component and every surface in one change. Previously that would have required a find-and-replace across dozens of CSS files and design frames.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Faster design reviews</h4>
+          <p>Reviews shifted from checking spacing and colour correctness to evaluating user experience and edge cases. The system handled the former, freeing reviewers to focus on what actually required judgment.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Consistent submission portal</h4>
+          <p>The portfolio company-facing portal, which had the least design attention historically, became visually consistent with the main product once it started consuming the same component library and tokens.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Retrospective ── -->
+  <div class="sblk reveal" style="padding-bottom: 56px;">
+    <h2 class="sblk-head">Retrospective</h2>
+    <div class="sblk-body">
+      <p>The hardest problem in design systems is adoption, not construction. You can build a perfect library and watch engineers continue to write their own CSS because the barrier to using the system is higher than the barrier to doing it themselves. The thing that moved adoption wasn't documentation — it was making the happy path automatic. Code snippets in every component's docs page. Figma components that auto-populate real code in Dev Mode via Code Connect. An onboarding guide that got a new engineer to their first correct component in under ten minutes.</p>
+      <p>The token naming decision I'd revisit: I named tokens from a designer's perspective, which meant some semantic names were intuitive in Figma but awkward in code. <code>color-text-secondary</code> reads clearly in a component spec; it reads less clearly when you're deciding whether a table cell value or a metadata label counts as "secondary". Involving engineers in the naming contract earlier — treating it as a shared vocabulary, not a designer hand-off — would have closed that gap in the first version instead of the second.</p>
+    </div>
+  </div>
+
+  <a class="next-work reveal" href="./automated-data-collection.html">
+    <div>
+      <div class="next-label">NEXT PROJECT</div>
+      <div class="next-title">Automated Data Collection →</div>
+    </div>
+  </a>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-copy">©2026 randheer kumar</span>
+  <nav class="footer-links" aria-label="Social links">
+    <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GITHUB</a>
+    <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+  </nav>
+</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
+(function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+(function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
+</script>
+<script src="./_toc.js"></script>
+</body>
+</html>
