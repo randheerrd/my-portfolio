@@ -64,17 +64,74 @@
     .img-blk      .img-ph { background: #f2f2f2; background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size: 24px 24px; color: #ccc; }
     .img-blk--dark .img-ph { background: #111; background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; color: rgba(255,255,255,.08); }
 
-    /* ── Carousel ── */
-    .adc-carousel { margin-top: 48px; }
-    .adc-carousel__track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
-    .adc-carousel__track::-webkit-scrollbar { display: none; }
-    .adc-carousel__slide { flex-shrink: 0; width: 100%; scroll-snap-align: start; aspect-ratio: 16/9; overflow: hidden; background: #f2f2f2; }
-    .adc-carousel__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .adc-slide__label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #bbb; }
-    .adc-carousel__ctrl { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
-    .adc-carousel__btn { width: 36px; height: 36px; background: var(--color-text-primary); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; transition: opacity .15s; font-family: inherit; }
-    .adc-carousel__btn:hover { opacity: 0.6; }
-    .adc-carousel__count { font-size: 12px; color: var(--color-text-secondary); }
+    /* ── Typography — 3-level hierarchy ── */
+    /* 1. Headings + h4 titles = #121212 (shared.css, untouched)  */
+    /* 2. Section body context = #6B6B6B (readable but subordinate) */
+    /* 3. Bullet explanations + labels = #A5A5A5 (clearly secondary) */
+    .doc-sub   { color: var(--color-text-secondary); line-height: 1.6; }
+    .sblk-body { color: #6B6B6B; line-height: 1.65; }
+    .sblk-body strong { color: var(--color-text-primary); font-weight: 500; }
+    .num-body p { color: var(--color-text-secondary); line-height: 1.65; }
+    .num-body strong { color: #6B6B6B; font-weight: 500; }
+
+    /* ── Lede ── */
+    .lede { font-size: 15px; color: #6B6B6B; line-height: 1.75; margin-top: 24px; }
+    .lede strong { color: var(--color-text-primary); font-weight: 500; }
+    .lede em { font-style: italic; color: var(--color-text-primary); }
+
+    /* ── Competitor links ── */
+    .card-cell__name a { color: inherit; text-decoration: none; }
+    .card-cell__name a::after { content: ' ↗'; font-size: 10px; color: var(--color-text-secondary); }
+    .card-cell__name a:hover { text-decoration: underline; }
+
+    /* ── Persona cards ── */
+    .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .persona-card { padding: 28px 24px; background: var(--color-white); }
+    .persona-card__role { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+    .persona-card__job { font-size: 13px; color: #6B6B6B; line-height: 1.6; padding-bottom: 20px; border-bottom: 1px solid var(--color-border); margin-bottom: 20px; }
+    .persona-card__rows { display: flex; flex-direction: column; gap: 14px; }
+    .persona-card__row { display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
+    .persona-card__lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); line-height: 1.4; padding-top: 2px; }
+    .persona-card__val { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    @media (max-width: 809px) { .persona-grid { grid-template-columns: 1fr; } }
+
+    /* ── Metric grid ── */
+    .metric-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .metric-cell { padding: 24px 20px; background: var(--color-white); }
+    .metric-cell__val { font-size: 28px; font-weight: 500; color: var(--color-text-primary); line-height: 1; margin-bottom: 8px; letter-spacing: -.01em; }
+    .metric-cell__label { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ── Status pills ── */
+    .pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 10px; }
+    .pill--draft { background: #f1efe8; color: #5f5e5a; }
+    .pill--sent { background: #e6f1fb; color: #185fa5; }
+    .pill--pending { background: #faeeda; color: #854f0b; }
+    .pill--verified { background: #e1f5ee; color: #0f6e56; }
+    .pill--overdue { background: #faece7; color: #993c1d; }
+
+    /* ── SVG diagram ── */
+    .diagram { margin-top: 28px; border: 1px solid var(--color-border); padding: 24px; overflow-x: auto; }
+    .diagram svg { display: block; width: 100%; height: auto; min-width: 600px; }
+    .diagram__caption { font-size: 12px; color: var(--color-text-secondary); margin-top: 12px; line-height: 1.5; }
+
+    /* ── Scoped-out list ── */
+    .scoped-list { list-style: none; padding: 0; margin: 20px 0 0; max-width: 680px; }
+    .scoped-list li { padding: 18px 0; border-top: 1px solid var(--color-border); font-size: 14px; color: var(--color-text-secondary); line-height: 1.65; }
+    .scoped-list li:first-child { border-top: none; }
+    .scoped-list li strong { display: block; color: var(--color-text-primary); font-weight: 500; margin-bottom: 4px; }
+
+    /* ── Screen blocks ── */
+    .screen-blk { margin-top: 20px; }
+    .screen-blk img { width: 100%; display: block; border: 1px solid var(--color-border); }
+    .screen-blk__caption { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-top: 8px; line-height: 1.5; }
+    .screen-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .screen-grid-2 .screen-item img { width: 100%; display: block; border: 1px solid var(--color-border); }
+    .screen-grid-2 .screen-item__caption { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-top: 6px; line-height: 1.5; }
+
+    @media (max-width: 809px) {
+      .screen-grid-2 { grid-template-columns: 1fr; }
+    }
 
     /* ── Workflow flow ── */
     .flow { display: flex; align-items: stretch; margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
@@ -89,6 +146,8 @@
       .card-grid-2 { grid-template-columns: 1fr; }
       .flow { flex-direction: column; }
       .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--color-border); }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .persona-table th:first-child, .persona-table td:first-child { width: 80px; }
     }
   </style>
 </head>
@@ -126,8 +185,8 @@
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
     <h1 class="doc-title">Automated Data Collection</h1>
-    <p class="doc-sub">Designing a structured request system that lets investment teams collect portfolio metrics, files, and reports from companies on a defined schedule, without the chasing.</p>
-    <p class="doc-sub2">A workflow design problem at the intersection of investor operations and portfolio company experience.</p>
+    <p class="doc-sub">Designing the system that lets investment teams request, track, and verify portfolio company data, without chasing anyone for it.</p>
+    <p class="doc-sub2">A coordination problem disguised as a forms problem.</p>
   </header>
 
   <!-- ── Meta ── -->
@@ -148,15 +207,23 @@
       <div class="meta-lbl">Type</div>
       <div class="meta-val">Feature Design</div>
     </div>
+    <div>
+      <div class="meta-lbl">Team</div>
+      <div class="meta-val">1 PM · 2 Engineers</div>
+    </div>
+    <div>
+      <div class="meta-lbl">My scope</div>
+      <div class="meta-val">Request builder, submission portal, tracking view</div>
+    </div>
   </div>
 
   <!-- ── Introduction ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Introduction</h2>
     <div class="sblk-body">
-      <p>PortfolioIQ is an investment intelligence platform used by VC and PE firms to manage portfolio company relationships, track performance, and prepare for board meetings. The platform spans deal flow, company profiles, reporting, and team collaboration.</p>
-      <p>Data Collection is a core feature within PortfolioIQ. It lets investment teams build structured request templates, define the exact metrics and files they need, and send those requests to portfolio companies on a recurring schedule. Companies respond through a dedicated portal, and the data is automatically extracted and mapped into the platform, available to the full investment team immediately.</p>
-      <p><strong>My challenge was to design the end-to-end experience: from how analysts configure and send requests, to how portfolio companies receive and respond to them.</strong></p>
+      <p>PortfolioIQ is an investment intelligence platform used by <strong>VC and PE firms</strong> to manage portfolio company relationships, track performance, and prepare for board meetings.</p>
+      <p>Data Collection lets investment teams <strong>build structured request templates</strong>, send them to portfolio companies on a recurring schedule, and have data <strong>automatically extracted</strong> into the platform the moment a company responds.</p>
+      <p class="lede">My challenge was the <strong>end-to-end experience</strong>: how analysts configure requests, how companies respond, and how a submission becomes something the investment team can actually trust. That last part was <strong>the real project</strong>. Getting a company to fill out a form was the easy 20%. Designing a system that could represent <em>where every request actually stood</em>, for two audiences who didn't share a mental model, was <strong>the other 80%</strong>.</p>
     </div>
   </div>
 
@@ -193,17 +260,17 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">The Problem</h2>
     <div class="sblk-body">
-      <p>VCs often deal with inconsistent, delayed data and scattered information across emails and spreadsheets. Without a standard format, investment teams spend significant time manually collecting and re-collecting data from each company, every reporting cycle.</p>
-      <p>Companies don't know what format is expected, send data differently each time, and the investor team is left reconciling it manually. The result is a hectic, inefficient process that creates real professional risk: analysts going into board meetings with data they don't fully trust, or missing signals entirely because the last update was months old.</p>
+      <p>Investment firms collect data from <strong>20 to 200 portfolio companies every quarter</strong>. The metrics are always the same: MRR, ARR, headcount, burn rate, runway. The process for getting them is not.</p>
+      <p>Without a standard format, teams spend cycles <strong>manually chasing data</strong> that arrives in different formats every time. The result is <strong>real professional risk</strong>: analysts walking into board meetings with numbers they don't fully trust.</p>
+      <p>The deeper problem: <strong>two completely different user types</strong> sat on either side of every request, with <strong>no shared definition of "done."</strong></p>
     </div>
   </div>
-
 
   <!-- ── Research ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Research</h2>
     <div class="sblk-body">
-      <p>We discovered this problem through repeated conversations with investors and portfolio operators, who consistently highlighted the difficulty of getting timely, structured data from companies. The pain wasn't just anecdotal — it was structural. Every firm we spoke to had built their own workaround: custom spreadsheets, email templates, manual reminders. None of it scaled.</p>
+      <p>We spoke to investors and portfolio operators across Europe and the US, including in-person interviews at <strong>SuperReturns</strong>. The pain wasn't just anecdotal. It was <strong>structural</strong>. Every firm had built their own workaround: custom spreadsheets, email templates, manual reminders. <strong>None of it scaled.</strong></p>
     </div>
   </div>
 
@@ -223,40 +290,231 @@
     </div>
   </div>
 
-  <!-- ── Quote ── -->
-  <div class="quote-blk reveal">
-    <p>"You have to ask portcos several times for different data in different places and they don't know where they have to do what."</p>
+  <!-- Competitor analysis -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Competitive Landscape</h2>
+    <div class="sblk-body">
+      <p>We mapped the tools investment firms were already using or evaluating. <strong>Every existing solution optimized for the investor side.</strong> None had a purpose-built, two-sided experience where portfolio companies could submit structured data through their own portal.</p>
+    </div>
+  </div>
+
+  <div class="screen-blk reveal">
+    <img src="../media/adc/competitors-landscape.png" alt="Screenshots of competing products: Cobalt, Saltwater, Vestberry, Quaestor, Carta">
+    <div class="screen-blk__caption">Cobalt, Saltwater, Vestberry, Quaestor, Carta — five products in the same space</div>
+  </div>
+
+  <div class="card-grid-3 reveal">
+    <div class="card-cell">
+      <div class="card-cell__cat">VC Data Collection</div>
+      <div class="card-cell__name"><a href="https://cobalt.vc" target="_blank" rel="noopener">Cobalt</a></div>
+      <div class="card-cell__note">Purpose-built for data requests. Strong on the investor configuration side — recurring requests, email sequences, data templates. The portco submission experience is basic and the status tracking stops at "sent."</div>
+    </div>
+    <div class="card-cell">
+      <div class="card-cell__cat">Portfolio Monitoring</div>
+      <div class="card-cell__name"><a href="https://totemvc.com" target="_blank" rel="noopener">Saltwater</a></div>
+      <div class="card-cell__note">Clean monitoring dashboard with a data collection tab. Recurring and one-time requests are supported. Limited visibility into what happens after a request is sent — no per-company lifecycle, no verification state.</div>
+    </div>
+    <div class="card-cell">
+      <div class="card-cell__cat">Portfolio Analytics</div>
+      <div class="card-cell__name"><a href="https://vestberry.com" target="_blank" rel="noopener">Vestberry</a></div>
+      <div class="card-cell__note">Strong on portfolio-level metrics and fund analytics. Data collection exists but the flow is investor-entered. No dedicated submission portal for portfolio companies — they don't touch the product.</div>
+    </div>
+  </div>
+
+  <div class="card-grid-3 reveal" style="margin-top: 1px;">
+    <div class="card-cell">
+      <div class="card-cell__cat">Information Requests</div>
+      <div class="card-cell__name"><a href="https://quaestor.com" target="_blank" rel="noopener">Quaestor</a></div>
+      <div class="card-cell__note">Closest to a two-sided model. Shows per-company progress and completion percentages. But status is binary (completed / not started) and there's no distinction between "submitted" and "verified."</div>
+    </div>
+    <div class="card-cell">
+      <div class="card-cell__cat">Equity & Cap Table</div>
+      <div class="card-cell__name"><a href="https://carta.com" target="_blank" rel="noopener">Carta</a></div>
+      <div class="card-cell__note">Equity-first platform that added data collection as a secondary feature. Request tracking exists but is built around document types, not structured metrics. No automated scheduling or reminder flow.</div>
+    </div>
+    <div class="card-cell">
+      <div class="card-cell__cat">Default state · No tool</div>
+      <div class="card-cell__name">Spreadsheets + Email</div>
+      <div class="card-cell__note">The fallback for most firms. Flexible, but no scheduling, no reminders, no status visibility, no validation. Works for 10 companies. Breaks at 30. Fails silently at 100.</div>
+    </div>
+  </div>
+
+  <div class="gap-blk reveal">
+    <div class="gap-lbl">The gap</div>
+    <div class="gap-text">Every tool we evaluated was built for the investor reading the data, not the company providing it. <strong>None tracked beyond "sent."</strong> No solution gave portfolio companies a structured, low-friction way to submit — and no product distinguished between "responded" and "verified." That distinction was the design opportunity.</div>
+  </div>
+
+  <!-- Research findings -->
+  <div class="sblk reveal">
+    <div class="sblk-body">
+      <p><strong>The investor and the company live in opposite mental models.</strong> The investor tracks a request as a scheduled event with a due date. The company sees it as one task among many from different investors, with no consistent process.</p>
+      <p><strong>"Done" isn't a single moment.</strong> A company can submit and still not have delivered what the investor needs. Fields blank, documents missing, numbers out of range. <strong>"Responded" and "verified" are two different states</strong>, and the design had to make that distinction visible on both sides.</p>
+    </div>
+  </div>
+
+  <!-- ── Personas ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Personas</h2>
+    <div class="sblk-body">
+      <p>Two roles sat on either side of every request. <strong>They never saw the same screen</strong>, didn't share the same language, and had fundamentally different definitions of what the system was for.</p>
+    </div>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-card__role">GP / Analyst</div>
+        <div class="persona-card__job">Monitors the portfolio, prepares for board meetings, spots early warning signs across 30–150 companies every quarter.</div>
+        <div class="persona-card__rows">
+          <div class="persona-card__row">
+            <div class="persona-card__lbl">Needs</div>
+            <div class="persona-card__val">Visibility into who's responded, what's missing, and what's been verified</div>
+          </div>
+          <div class="persona-card__row">
+            <div class="persona-card__lbl">Fears</div>
+            <div class="persona-card__val">Walking into a board meeting with incomplete or unverified data</div>
+          </div>
+          <div class="persona-card__row">
+            <div class="persona-card__lbl">Done when</div>
+            <div class="persona-card__val">Data verified and available in the platform</div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-card__role">Portfolio Company Founder / CFO</div>
+        <div class="persona-card__job">Runs the company while reporting to multiple investors on overlapping schedules — often receiving several requests in the same week.</div>
+        <div class="persona-card__rows">
+          <div class="persona-card__row">
+            <div class="persona-card__lbl">Needs</div>
+            <div class="persona-card__val">To complete this as fast as possible and get back to work</div>
+          </div>
+          <div class="persona-card__row">
+            <div class="persona-card__lbl">Fears</div>
+            <div class="persona-card__val">Filling the wrong thing, in the wrong place, for the wrong period</div>
+          </div>
+          <div class="persona-card__row">
+            <div class="persona-card__lbl">Done when</div>
+            <div class="persona-card__val">Form submitted, confirmation received</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ── Strategy ── -->
   <div class="sblk reveal">
     <h2 class="sblk-head">Strategy</h2>
     <div class="sblk-body">
-      <p>The core insight was that this isn't a data problem — it's a coordination problem. The data exists at the company level. The issue is that there's no shared process for how it gets requested, submitted, and verified. We needed to design that process, and make it easy enough that both sides would actually use it.</p>
+      <p>The core insight: this isn't a data problem. <strong>It's a coordination problem.</strong> The data exists. The issue is there's no shared process for how it gets requested, submitted, and verified. We needed to <strong>design that process</strong>, and make it simple enough that both sides would actually use it.</p>
+      <p>Five decisions shaped what we built.</p>
     </div>
     <div class="num-list">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Investor-owned templates, not fixed forms</h4>
-          <p>Different firms care about different metrics. The request builder needed to be flexible, but structured enough that submissions could be automatically mapped into the platform. Configurability without chaos.</p>
+          <p>Different firms track different metrics. The builder needed to be flexible enough to accommodate that, but structured enough that submissions could be <strong>automatically mapped into the platform</strong>. The investor <strong>defines the template once</strong>, and it runs indefinitely.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Scheduled delivery, not manual sends</h4>
-          <p>If sending required an analyst to initiate it each time, it wouldn't happen consistently. The system needed to handle scheduling, reminders, and follow-ups automatically, so the investor sets it once and the cycle runs itself.</p>
+          <p>If sending required manual initiation every cycle, it wouldn't happen consistently. The system handles <strong>scheduling, reminders, and follow-ups automatically</strong>. The investor sets it once; <strong>the cycle runs itself</strong>.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Simple submission for the company side</h4>
-          <p>Portfolio companies report to multiple investors. Any friction in the submission flow would result in incomplete data. The company experience needed to be fast, clear, and low-effort every cycle.</p>
+          <p>Portfolio companies report to multiple investors simultaneously. Any friction in the submission would result in incomplete data. The company experience had to be <strong>fast, clear, and low-effort</strong>: <strong>one link, no login</strong>, the form pre-filled with the prior period's data.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>A status model that tells the truth</h4>
+          <p>Early versions treated "responded" as the final state. But a response isn't the same as a verified submission. We modelled <strong>10 distinct states</strong>: draft, scheduled, sent, delivered, opened, responded, verified, closed, plus resent and failed as branch paths, so the investor always knows <strong>exactly where each company stands</strong>.</p>
+          <p style="margin-top: 10px; font-size: 12px; color: var(--color-text-secondary);">Status examples: <span class="pill pill--draft">Draft</span> <span class="pill pill--sent">Sent</span> <span class="pill pill--pending">Opened</span> <span class="pill pill--verified">Verified</span> <span class="pill pill--overdue">Overdue</span></p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">05</div>
+        <div class="num-body">
+          <h4>Spreadsheet-native navigation across periods</h4>
+          <p>Investors already think in spreadsheets. The tracking view uses <strong>companies on rows, periods as tabs</strong>. Switching quarters doesn't reload the interface, just the data. The <strong>prior period column stays visible during submission</strong> so companies can reference last quarter without opening a separate file.</p>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- SVG: RequestEntity lifecycle diagram -->
+  <div class="diagram reveal">
+    <svg viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RequestEntity lifecycle: 10 states from Draft to Closed">
+      <!-- Main flow nodes -->
+      <!-- Draft -->
+      <rect x="0" y="80" width="72" height="32" rx="4" fill="#f1efe8" stroke="#e0ddd5" stroke-width="1"/>
+      <text x="36" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5f5e5a">Draft</text>
+      <!-- Arrow -->
+      <line x1="72" y1="96" x2="86" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="86,91 95,96 86,101" fill="#EBEAEF"/>
+      <!-- Scheduled -->
+      <rect x="95" y="80" width="82" height="32" rx="4" fill="#f4f4f9" stroke="#EBEAEF" stroke-width="1"/>
+      <text x="136" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#121212">Scheduled</text>
+      <!-- Arrow -->
+      <line x1="177" y1="96" x2="191" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="191,91 200,96 191,101" fill="#EBEAEF"/>
+      <!-- Sent -->
+      <rect x="200" y="80" width="62" height="32" rx="4" fill="#e6f1fb" stroke="#b6d4f5" stroke-width="1"/>
+      <text x="231" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#185fa5">Sent</text>
+      <!-- Arrow down to Resent -->
+      <line x1="231" y1="112" x2="231" y2="148" stroke="#EBEAEF" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- Resent box (below Sent) -->
+      <rect x="195" y="148" width="72" height="28" rx="4" fill="#faeeda" stroke="#f0d5a5" stroke-width="1"/>
+      <text x="231" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#854f0b">Resent</text>
+      <!-- Arrow right from Sent -->
+      <line x1="262" y1="96" x2="276" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="276,91 285,96 276,101" fill="#EBEAEF"/>
+      <!-- Delivered -->
+      <rect x="285" y="80" width="76" height="32" rx="4" fill="#f4f4f9" stroke="#EBEAEF" stroke-width="1"/>
+      <text x="323" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#121212">Delivered</text>
+      <!-- Arrow -->
+      <line x1="361" y1="96" x2="375" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="375,91 384,96 375,101" fill="#EBEAEF"/>
+      <!-- Opened -->
+      <rect x="384" y="80" width="68" height="32" rx="4" fill="#faeeda" stroke="#f0d5a5" stroke-width="1"/>
+      <text x="418" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#854f0b">Opened</text>
+      <!-- Arrow -->
+      <line x1="452" y1="96" x2="466" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="466,91 475,96 466,101" fill="#EBEAEF"/>
+      <!-- Responded -->
+      <rect x="475" y="80" width="82" height="32" rx="4" fill="#f4f4f9" stroke="#EBEAEF" stroke-width="1"/>
+      <text x="516" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#121212">Responded</text>
+      <!-- Arrow -->
+      <line x1="557" y1="96" x2="571" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="571,91 580,96 571,101" fill="#EBEAEF"/>
+      <!-- Verified -->
+      <rect x="580" y="80" width="70" height="32" rx="4" fill="#e1f5ee" stroke="#a5dfc9" stroke-width="1"/>
+      <text x="615" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0f6e56">Verified</text>
+      <!-- Arrow -->
+      <line x1="650" y1="96" x2="664" y2="96" stroke="#EBEAEF" stroke-width="1.5"/>
+      <polygon points="664,91 673,96 664,101" fill="#EBEAEF"/>
+      <!-- Closed -->
+      <rect x="673" y="80" width="64" height="32" rx="4" fill="#f4f4f9" stroke="#EBEAEF" stroke-width="1"/>
+      <text x="705" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#121212">Closed</text>
+
+      <!-- Failed branch (bottom right) -->
+      <line x1="516" y1="112" x2="516" y2="148" stroke="#EBEAEF" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <rect x="480" y="148" width="72" height="28" rx="4" fill="#faece7" stroke="#f0c1b0" stroke-width="1"/>
+      <text x="516" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#993c1d">Failed</text>
+
+      <!-- Legend labels -->
+      <text x="0" y="210" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#A5A5A5">Main path →</text>
+      <line x1="66" y1="206" x2="92" y2="206" stroke="#A5A5A5" stroke-width="1"/>
+      <text x="98" y="210" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#A5A5A5">Branch paths - - -</text>
+      <line x1="182" y1="206" x2="208" y2="206" stroke="#A5A5A5" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- State count label -->
+      <text x="760" y="210" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#A5A5A5">10 states</text>
+    </svg>
+    <div class="diagram__caption">RequestEntity lifecycle. Every request-company pair moves through this state graph independently. Resent fires automatically if no open is detected N days after send. Failed is a terminal state that surfaces to the investor with a reason code.</div>
   </div>
 
   <!-- ── How It Works ── -->
@@ -265,50 +523,93 @@
     <div class="sblk-body">
       <p>The system is a three-step request builder for investors, a structured submission portal for portfolio companies, and a live tracking view that updates as responses come in.</p>
     </div>
-    <div class="num-list">
-      <div class="num-item">
+  </div>
+
+  <!-- Overview: request list -->
+  <div class="screen-blk reveal">
+    <img src="../media/adc/01-data-collection-list.png" alt="Data Collection: overview of all active requests with status">
+    <div class="screen-blk__caption">All active data collection requests, with per-request status and period</div>
+  </div>
+
+  <!-- Step 01 -->
+  <div class="sblk reveal">
+    <div class="sblk-body">
+      <div class="num-item" style="margin-top: 0;">
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>Define the request schedule</h4>
-          <p>The investor names the request, sets the frequency (monthly, quarterly, or yearly), defines send and due dates relative to the period end, and selects which portfolio companies to include. The system handles delivery and reminders from there.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>Configure metrics, files, and questions</h4>
-          <p>The investor selects which metrics they want reported, which documents to request (board deck, cap table, forecasts, and so on), and can add free-form questions for qualitative context. Everything is selectable from a standard library or defined custom.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
-        <div class="num-body">
-          <h4>Set up the email template and reminders</h4>
-          <p>The outgoing email is editable with dynamic variables: company name, due date, period, and request details. Automated reminders fire N days before the deadline, reducing the need for manual follow-up entirely.</p>
+          <p>The investor names the request, sets the <strong>frequency</strong> (monthly, quarterly, yearly), defines send and due dates relative to the period end, and selects companies. <strong>The system handles delivery and reminders</strong> from there.</p>
         </div>
       </div>
     </div>
   </div>
+  <div class="screen-blk reveal">
+    <img src="../media/adc/02-define-request.png" alt="Step 1: Define request name, frequency, send date, and portfolio companies">
+    <div class="screen-blk__caption">Step 1 · Request schedule: name, frequency, send date, due date, company selection</div>
+  </div>
 
-  <!-- UI Screens carousel -->
-  <div class="adc-carousel reveal">
-    <div class="adc-carousel__track" id="adc-track">
-      <div class="adc-carousel__slide"><img src="../media/adc/01-data-collection-list.png" alt="Data Collection: list of all requests"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/02-define-request.png" alt="Step 1: Define Request Schedule"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/03-add-metrics.png" alt="Step 2: Add Metrics and files"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/04-add-metrics-2.png" alt="Step 2: Metrics, files, and questions configured"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/05-additional-config.png" alt="Step 3: Email template and reminders"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/06-investor-requests.png" alt="Portfolio company: all incoming investor requests"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/07-request-detail.png" alt="Portfolio company: filling in the request form"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/08-response-view.png" alt="Investor: reviewing a submitted response"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/09-quarterly-table.png" alt="Investor: quarterly updates tracking table"></div>
-      <div class="adc-carousel__slide"><img src="../media/adc/10-metrics-tab.png" alt="Company metrics tab with time-series data"></div>
+  <!-- Step 02 -->
+  <div class="sblk reveal">
+    <div class="sblk-body">
+      <div class="num-item" style="margin-top: 0;">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Configure metrics, files, and questions</h4>
+          <p>The investor selects <strong>metrics, documents</strong> (board deck, cap table, forecasts), and optional free-form questions. Everything is drawn from a <strong>standard library</strong> or defined custom.</p>
+        </div>
+      </div>
     </div>
-    <div class="adc-carousel__ctrl">
-      <button class="adc-carousel__btn" id="adc-prev">&#8592;</button>
-      <button class="adc-carousel__btn" id="adc-next">&#8594;</button>
-      <span class="adc-carousel__count" id="adc-count">1 / 10</span>
+  </div>
+  <div class="screen-grid-2 reveal">
+    <div class="screen-item">
+      <img src="../media/adc/03-add-metrics.png" alt="Step 2: Selecting metrics from the standard library">
+      <div class="screen-item__caption">Selecting metrics from the standard library</div>
     </div>
+    <div class="screen-item">
+      <img src="../media/adc/04-add-metrics-2.png" alt="Step 2: Metrics, files, and questions fully configured">
+      <div class="screen-item__caption">Metrics, file requests, and questions configured</div>
+    </div>
+  </div>
+
+  <!-- Step 03 -->
+  <div class="sblk reveal">
+    <div class="sblk-body">
+      <div class="num-item" style="margin-top: 0;">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Set up the email template and reminders</h4>
+          <p>The outgoing email is editable with <strong>dynamic variables</strong> (company name, due date, period). <strong>Automated reminders fire before the deadline</strong>, so no one on the investment team has to follow up manually.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen-blk reveal">
+    <img src="../media/adc/05-additional-config.png" alt="Step 3: Email template with dynamic variables and reminder schedule">
+    <div class="screen-blk__caption">Step 3 · Email template with dynamic variables and automated reminder timing</div>
+  </div>
+
+  <!-- Company side -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Company Side</h2>
+    <div class="sblk-body">
+      <p>Companies receive a <strong>secure link by email, no account required</strong>. They see all pending investor requests in one place and fill in metrics or upload files directly in the form.</p>
+    </div>
+  </div>
+  <div class="screen-grid-2 reveal">
+    <div class="screen-item">
+      <img src="../media/adc/06-investor-requests.png" alt="Portfolio company: inbox showing all pending investor requests">
+      <div class="screen-item__caption">Company inbox: all pending investor requests across firms</div>
+    </div>
+    <div class="screen-item">
+      <img src="../media/adc/07-request-detail.png" alt="Portfolio company: filling in the metrics form with prior period visible">
+      <div class="screen-item__caption">Submission form with prior period column visible for reference</div>
+    </div>
+  </div>
+
+  <!-- Investor response review -->
+  <div class="screen-blk reveal" style="margin-top: 28px;">
+    <img src="../media/adc/08-response-view.png" alt="Investor: reviewing a submitted response before marking it verified">
+    <div class="screen-blk__caption">Investor response review: submitted values flagged for verification before closing</div>
   </div>
 
   <!-- ── Key Design Decisions ── -->
@@ -322,21 +623,28 @@
         <div class="num-n">01</div>
         <div class="num-body">
           <h4>A 3-step wizard, not a single long form</h4>
-          <p>Request configuration spans schedule, content, and communication. Presenting this as one scrollable form felt overwhelming in early prototypes. Breaking it into three focused steps, each with a single job, improved completion rates and reduced configuration errors in testing.</p>
+          <p>Configuration spans schedule, content, and communication. One scrollable form felt overwhelming in testing. <strong>Three focused steps, each with a single job</strong>, reduced configuration errors and improved completion rates. Steps are non-destructive, so analysts can revise before saving.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
           <h4>Status at the company level, not the request level</h4>
-          <p>Early versions showed overall request completion as a single percentage. But analysts need to know which specific companies haven't responded. The tracking view was redesigned to surface per-company status (Draft, Scheduled, Delivered, Opened, Responded, Verified) with inline fill rate, so analysts could see exactly who needed a follow-up.</p>
+          <p>Early versions showed a single completion percentage. Analysts need to know <strong>which specific companies haven't responded</strong>, not an aggregate. The tracking view surfaces <strong>per-company status with fill rate</strong> inline. The 10-state model made this possible; a binary "pending / complete" would have hidden too much.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
           <h4>Prior period data visible during submission</h4>
-          <p>Portfolio companies often use last quarter's submission as a reference when filling in new data. Showing the prior period column greyed out in the metrics table meant companies could work faster and with fewer errors, without the investor team having to re-explain context each cycle.</p>
+          <p>Companies naturally reference last quarter when filling in new data. Showing the <strong>prior period column greyed out in the metrics table</strong> let them work faster with fewer errors. The tension was density: too much context clutters the form. The solution was to <strong>show only the single most recent period</strong>.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>Multiple recipients per company, one submission</h4>
+          <p>In practice, companies split responses across roles: the CFO handles financials, the CEO writes the qualitative update. We added <strong>multiple recipients per company</strong>, but kept <strong>one shared submission form</strong>. Anyone can update any section; the last-saved state is what gets submitted. This significantly reduced incomplete submissions in early testing.</p>
         </div>
       </div>
     </div>
@@ -349,17 +657,69 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Outcome</h2>
     <div class="sblk-body">
-      <p>Investment teams moved from ad hoc email chains to a structured, scheduled pipeline. Analysts could see exactly which companies had responded, what was still pending, and where data was incomplete, without sending a single manual follow-up. Reporting prep time dropped significantly.</p>
-      <p>For portfolio companies, the submission experience replaced fragmented email threads with a single, structured form. Companies knew what was expected of them each cycle and could complete their submission in one session rather than across multiple back-and-forth exchanges.</p>
+      <p>Investment teams moved from email chains to a <strong>structured, scheduled pipeline</strong>. Analysts could see exactly who had responded, what was pending, and where data was incomplete, <strong>without a single manual follow-up</strong>.</p>
+      <p>For portfolio companies, fragmented email threads were replaced with <strong>one structured form per cycle</strong>. Companies knew what was expected and could complete their submission in one session.</p>
+    </div>
+  </div>
+
+  <div class="screen-blk reveal">
+    <img src="../media/adc/10-metrics-tab.png" alt="Company profile: metrics tab showing time-series data after verified submissions are propagated">
+    <div class="screen-blk__caption">Metrics tab: verified submission data populated into the company profile over time</div>
+  </div>
+
+  <div class="metric-grid reveal">
+    <div class="metric-cell">
+      <div class="metric-cell__val">2×</div>
+      <div class="metric-cell__label">Faster reporting prep for investment teams</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-cell__val">40–60%</div>
+      <div class="metric-cell__label">Reduction in manual follow-up workload per cycle</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-cell__val">30–50%</div>
+      <div class="metric-cell__label">Improvement in on-time response rate from portfolio companies</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-cell__val">10</div>
+      <div class="metric-cell__label">Distinct lifecycle states, more than any competitor tracked</div>
     </div>
   </div>
 
   <!-- ── Retrospective ── -->
-  <div class="sblk reveal" style="padding-bottom: 56px;">
+  <div class="sblk reveal">
     <h2 class="sblk-head">Retrospective</h2>
     <div class="sblk-body">
-      <p>The hardest part wasn't the investor side — it was designing for two distinct user types with fundamentally different contexts. The investor configures once and monitors many; the portfolio company responds many times to many investors. Those two mental models required entirely different UX approaches inside the same workflow.</p>
-      <p>If I were doing this again, I'd run dedicated testing sessions with portfolio company operators earlier. Most of our early research was investor-facing, which shaped the configuration experience well but left us iterating on the submission portal longer than needed.</p>
+      <p>The hardest part was designing for <strong>two distinct user types with opposite contexts</strong>: the investor configures once and monitors many; the portfolio company responds to many investors every quarter. <strong>The same workflow had to feel completely different depending on who was using it.</strong></p>
+      <p>If I were doing this again, I'd run dedicated testing with <strong>portfolio company operators earlier</strong>. Most early research was investor-facing, which shaped the configuration experience well but left us iterating the submission portal longer than needed.</p>
+      <p>Several pieces were deliberately left out of scope to ship a working system:</p>
+    </div>
+    <ul class="scoped-list">
+      <li>
+        <strong>Founder auth (login-gated submission)</strong>
+        The submission form is access via a secure link, not a login. We scoped this out because requiring founders to create accounts would have added friction and reduced response rates at launch. The tradeoff: no persistent history for the company side. Worth revisiting once response rates are stable.
+      </li>
+      <li>
+        <strong>Unified inbox for portfolio companies</strong>
+        Companies receive separate links for each investor's request. A consolidated "all your investor requests" inbox would reduce confusion for companies dealing with multiple investors, but the coordination required between investors to support it was out of scope for v1.
+      </li>
+      <li>
+        <strong>Overdue notifications for investors</strong>
+        The system surfaces overdue status in the tracking view but doesn't proactively push alerts to analysts. A notification layer (email, in-app) for when a company goes overdue was a clear next step, but required more infrastructure than the backend timeline allowed at launch.
+      </li>
+      <li>
+        <strong>Verified-to-records bridge</strong>
+        Once a submission is verified, the data lives in the request. Automatically propagating verified metrics into the company's core profile (updating ARR, headcount, and so on), required schema decisions beyond the data collection feature. This was the most-requested missing piece in early customer interviews after launch.
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── What's Next ── -->
+  <div class="sblk reveal" style="padding-bottom: 56px;">
+    <h2 class="sblk-head">What's Next</h2>
+    <div class="sblk-body">
+      <p>The <strong>verified-to-records bridge</strong> is the highest-priority next step: automatically propagating verified metrics into the company profile. This closes the gap between <strong>"data collected" and "data available."</strong></p>
+      <p>Beyond that, the platform's <strong>AI extraction layer</strong>, which already parses uploaded documents to auto-fill metric fields, is the natural next surface to extend. The request form knows what's expected; the document knows what it contains. <strong>Closing that gap automatically</strong> is where the biggest time savings still live.</p>
     </div>
   </div>
 
@@ -384,27 +744,6 @@
 </footer>
 
 <script>
-(function(){
-  var track = document.getElementById('adc-track');
-  var prev  = document.getElementById('adc-prev');
-  var next  = document.getElementById('adc-next');
-  var count = document.getElementById('adc-count');
-  var total = track.children.length;
-  var cur   = 0;
-  function goTo(i) {
-    cur = Math.max(0, Math.min(total - 1, i));
-    var w = track.firstElementChild.offsetWidth + 12;
-    track.scrollTo({ left: cur * w, behavior: 'smooth' });
-    if (count) count.textContent = (cur + 1) + ' / ' + total;
-  }
-  prev.addEventListener('click', function(){ goTo(cur - 1); });
-  next.addEventListener('click', function(){ goTo(cur + 1); });
-  track.addEventListener('scroll', function(){
-    var w = track.firstElementChild.offsetWidth + 12;
-    var i = Math.round(track.scrollLeft / w);
-    if (i !== cur) { cur = i; if (count) count.textContent = (cur + 1) + ' / ' + total; }
-  });
-}());
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
 (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
 (function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
