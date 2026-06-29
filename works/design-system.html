@@ -11,6 +11,17 @@
   <style>
     .page { margin: 0 auto; max-width: 960px; }
 
+    /* ── Ant Design mapping table ── */
+    .map-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .map-row { display: grid; grid-template-columns: 170px 170px 90px 1fr; align-items: start; padding: 12px 20px; border-top: 1px solid var(--color-border); gap: 16px; }
+    .map-row:first-child { border-top: none; }
+    .map-row--header { background: #f5f5f5; }
+    .map-row--header span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .map-cell--ant { font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-secondary); line-height: 1.6; }
+    .map-cell--ours { font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-primary); font-weight: 500; line-height: 1.6; }
+    .map-cell--val { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-secondary); line-height: 1.6; }
+    .map-cell--intent { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+
     /* ── Token table ── */
     .token-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
     .token-row { display: grid; grid-template-columns: 180px 120px 1fr; align-items: center; padding: 14px 20px; border-top: 1px solid var(--color-border); gap: 24px; }
@@ -136,6 +147,11 @@
       .ba-grid { grid-template-columns: 1fr; }
       .token-row { grid-template-columns: 1fr 80px; }
       .token-row .token-desc { display: none; }
+      .map-row { grid-template-columns: 1fr 1fr; }
+      .map-row .map-cell--ant { display: none; }
+      .map-row .map-cell--val { display: none; }
+      .map-row--header span:first-child { display: none; }
+      .map-row--header span:nth-child(3) { display: none; }
       .ai-flow { flex-direction: column; }
       .ai-step + .ai-step { border-left: none; border-top: 1px solid var(--color-border); }
       .compare-row { grid-template-columns: 1fr 1fr; }
@@ -447,6 +463,73 @@
       </div>
     </div>
   </div>
+
+    <!-- Ant Design bridge -->
+    <div class="sblk-body" style="margin-top: 40px; max-width: 680px;">
+      <p>The table below shows the direct bridge between Ant Design's internal theme tokens and our semantic layer. Every visual decision Ant Design makes internally — text colour, border, corner radius, spacing — is overridden at this level. The components stay intact. The visual language becomes ours.</p>
+    </div>
+    <div class="map-table reveal">
+      <div class="map-row map-row--header">
+        <span>Ant Design Token</span>
+        <span>Our Semantic Token</span>
+        <span>Value</span>
+        <span>Controls</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorText</span>
+        <span class="map-cell--ours">color-text-primary</span>
+        <span class="map-cell--val">#121212</span>
+        <span class="map-cell--intent">Primary text in all Ant Design components — labels, values, headings</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorTextSecondary</span>
+        <span class="map-cell--ours">color-text-secondary</span>
+        <span class="map-cell--val">#A5A5A5</span>
+        <span class="map-cell--intent">Placeholder text, helper text, supporting captions</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorBorder</span>
+        <span class="map-cell--ours">color-border</span>
+        <span class="map-cell--val">#EBEAEF</span>
+        <span class="map-cell--intent">Input borders, table dividers, card outlines</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorPrimary</span>
+        <span class="map-cell--ours">color-brand-primary</span>
+        <span class="map-cell--val">#312DFD</span>
+        <span class="map-cell--intent">Primary buttons, active states, focus rings, selected items</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">borderRadius</span>
+        <span class="map-cell--ours">radius-none</span>
+        <span class="map-cell--val">0px</span>
+        <span class="map-cell--intent">All component corner radii — overridden to sharp, no rounding</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">fontSize</span>
+        <span class="map-cell--ours">font-size-body</span>
+        <span class="map-cell--val">14px</span>
+        <span class="map-cell--intent">Base font size applied across all component text</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorBgContainer</span>
+        <span class="map-cell--ours">color-white</span>
+        <span class="map-cell--val">#FFFFFF</span>
+        <span class="map-cell--intent">Component backgrounds, dropdown surfaces, modal backgrounds</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorFillSecondary</span>
+        <span class="map-cell--ours">color-fill-subtle</span>
+        <span class="map-cell--val">#F5F5F5</span>
+        <span class="map-cell--intent">Table row hover, subtle fill states, disabled backgrounds</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">fontFamily</span>
+        <span class="map-cell--ours">font-base</span>
+        <span class="map-cell--val">'Switzer'</span>
+        <span class="map-cell--intent">Font used in all components — replaces Ant Design's default system stack</span>
+      </div>
+    </div>
 
     <div class="token-table">
       <div class="token-row token-row--header">
