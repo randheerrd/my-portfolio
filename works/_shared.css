@@ -192,9 +192,9 @@ body.menu-open .menu-panel {
 .doc-sub2  { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-top: 6px; max-width: 480px; font-style: italic; }
 
 /* ─── META GRID ─── */
-.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 24px; padding: 36px 0 48px; }
-.meta-lbl  { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 8px; }
-.meta-val  { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+.meta-grid { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 56px; row-gap: 28px; padding: 36px 0 48px; }
+.meta-lbl  { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 8px; white-space: nowrap; }
+.meta-val  { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; white-space: nowrap; }
 
 /* ─── SECTION BLOCKS ─── */
 .sblk      { padding: 56px 0 0; }
@@ -245,7 +245,8 @@ body.menu-open .menu-panel {
   .menu-panel { right: 20px; width: calc(100vw - 40px); max-width: 240px; }
   .doc-hero  { padding-top: 120px; }
   .doc-title { font-size: 32px; }
-  .meta-grid { gap: 20px; padding: 28px 0 36px; }
+  .meta-grid { grid-template-columns: repeat(2, 1fr); column-gap: 20px; row-gap: 20px; padding: 28px 0 36px; }
+  .meta-val  { white-space: normal; }
   .num-item  { grid-template-columns: 18px 1fr; gap: 10px; }
   .quote-blk p { font-size: 18px; }
   .img-blk, .img-blk--dark { margin-top: 32px; }
