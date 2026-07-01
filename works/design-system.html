@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <meta name="description" content="Design System | Case Study by Randheer Kumar">
-  <title>Design System | Randheer Kumar</title>
+  <meta name="description" content="attention·ui | Case Study by Randheer Kumar">
+  <title>attention·ui | Randheer Kumar</title>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
@@ -40,17 +40,7 @@
     .comp-cell__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
     .comp-cell__tag { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
 
-    /* ── Before/After ── */
-    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
-    .ba-cell { padding: 24px 22px; background: var(--color-white); }
-    .ba-cell__label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); margin-bottom: 16px; }
-    .ba-cell__list { display: flex; flex-direction: column; gap: 10px; }
-    .ba-cell__item { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; padding-left: 14px; position: relative; }
-    .ba-cell__item::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 1px; background: var(--color-text-secondary); }
-    .ba-cell--after .ba-cell__item { color: var(--color-text-primary); }
-    .ba-cell--after .ba-cell__item::before { background: var(--color-text-primary); width: 8px; }
-
-    /* ── Principle cards ── */
+    /* ── Principle / stat cards ── */
     .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
     .principle-cell { padding: 28px 22px; background: var(--color-white); display: flex; flex-direction: column; gap: 10px; }
     .principle-cell__n { font-size: 32px; font-weight: 500; color: var(--color-border); line-height: 1; }
@@ -130,18 +120,7 @@
     .ai-sees__result { padding: 14px 18px; border-top: 1px solid var(--color-border); font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
     .ai-sees__result strong { color: var(--color-text-primary); display: block; margin-bottom: 2px; font-size: 12px; }
 
-    /* ── Pipeline SVG ── */
-    .pipeline { margin-top: 28px; border: 1px solid var(--color-border); padding: 32px 24px; background: #fff; overflow-x: auto; }
-    .pipeline-inner { display: flex; align-items: flex-start; gap: 0; min-width: 560px; }
-    .pipeline-node { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
-    .pipeline-node__box { width: 80px; height: 80px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; background: #fff; position: relative; z-index: 1; flex-shrink: 0; }
-    .pipeline-node__box--dark { background: var(--color-text-primary); border-color: var(--color-text-primary); }
-    .pipeline-node__icon { font-size: 22px; line-height: 1; }
-    .pipeline-node__label { font-size: 11px; font-weight: 500; color: var(--color-text-primary); text-align: center; margin-top: 10px; line-height: 1.4; }
-    .pipeline-node__sub { font-size: 10px; color: var(--color-text-secondary); text-align: center; margin-top: 3px; line-height: 1.4; max-width: 90px; }
-    .pipeline-arrow { display: flex; align-items: center; padding-top: 30px; color: var(--color-border); font-size: 18px; flex-shrink: 0; }
-
-    /* ── Typography hierarchy — match other case studies ── */
+    /* ── Typography hierarchy: match other case studies ── */
     .sblk-body { line-height: 1.65; }
     .sblk-body.muted { color: var(--color-text-secondary); }
     .sblk-body.muted strong { color: var(--color-text-primary); font-weight: 500; }
@@ -149,19 +128,6 @@
     .num-body strong { color: var(--color-text-primary); font-weight: 500; }
     .lede { font-size: 15px; color: var(--color-text-secondary); line-height: 1.75; margin-top: 24px; }
     .lede strong { color: var(--color-text-primary); font-weight: 500; }
-
-    /* ── AI pillar cards ── */
-    .ai-pillars { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); overflow: hidden; }
-    .ai-pillar { background: var(--color-white); padding: 28px 22px; display: flex; flex-direction: column; gap: 10px; }
-    .ai-pillar__n { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
-    .ai-pillar__title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; }
-    .ai-pillar__body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; flex: 1; }
-    .ai-pillar__demo { margin-top: 16px; padding: 14px; background: #f7f7f7; display: flex; flex-direction: column; gap: 8px; }
-    .ai-pillar__demo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ai-pillar__demo-bad { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: #c0392b; }
-    .ai-pillar__demo-arr { font-size: 11px; color: var(--color-text-secondary); flex-shrink: 0; }
-    .ai-pillar__demo-good { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-primary); font-weight: 500; }
-    .ai-pillar__demo-caption { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
 
     /* ── Token → intent chain ── */
     .intent-chain { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
@@ -177,7 +143,6 @@
     @media (max-width: 809px) {
       .comp-grid { grid-template-columns: 1fr; }
       .principle-grid { grid-template-columns: 1fr; }
-      .ba-grid { grid-template-columns: 1fr; }
       .token-row { grid-template-columns: 1fr 80px; }
       .token-row .token-desc { display: none; }
       .map-row { grid-template-columns: 1fr 1fr; }
@@ -193,7 +158,6 @@
       .anatomy__prop:nth-child(3n) { border-right: 1px solid var(--color-border); }
       .anatomy__prop:nth-child(2n) { border-right: none; }
       .ai-sees { grid-template-columns: 1fr; }
-      .ai-pillars { grid-template-columns: 1fr; }
       .intent-row { grid-template-columns: 28px 1fr; }
       .intent-row .intent-name { display: none; }
       .intent-row--head span:nth-child(3) { display: none; }
@@ -233,36 +197,28 @@
 
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
-    <h1 class="doc-title">Design System</h1>
-    <p class="doc-sub">Built to be read by humans and AI agents equally — a two-tier token architecture, fully mapped component library with Figma Code Connect, and a sync pipeline that turns a Figma frame into production React in a single prompt.</p>
-    <p class="doc-sub2">"The prompt is not the moat. The structure is."</p>
+    <h1 class="doc-title">attention·ui</h1>
+    <p class="doc-sub">A Figma shared library that thinks in foreground and background. A shadcn-based frontend library with its own variable names. And a custom semantic bridge built in between, so a designer, an engineer, and an AI agent all speak the same language without a meeting to translate.</p>
+    <p class="doc-sub2">"You are not building for AI. You are building for legibility. AI is just the most demanding reader you will ever have."</p>
   </header>
 
   <!-- ── Meta ── -->
   <div class="meta-grid reveal">
     <div>
-      <div class="meta-lbl">Company</div>
-      <div class="meta-val">Synaptic</div>
-    </div>
-    <div>
-      <div class="meta-lbl">Year</div>
-      <div class="meta-val">2026</div>
-    </div>
-    <div>
       <div class="meta-lbl">Role</div>
-      <div class="meta-val">Design System Lead</div>
-    </div>
-    <div>
-      <div class="meta-lbl">Type</div>
-      <div class="meta-val">Design Infrastructure</div>
+      <div class="meta-val">Staff Product Designer</div>
     </div>
     <div>
       <div class="meta-lbl">Duration</div>
-      <div class="meta-val">4 months</div>
+      <div class="meta-val">13 weeks</div>
     </div>
     <div>
       <div class="meta-lbl">Team</div>
-      <div class="meta-val">Solo designer, 2 engineering collaborators</div>
+      <div class="meta-val">2 Designers, 3 Frontend Engineers</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Tools</div>
+      <div class="meta-val">Figma, CSS, Claude Code</div>
     </div>
   </div>
 
@@ -270,775 +226,420 @@
   <div class="sblk reveal">
     <h2 class="sblk-head">Introduction</h2>
     <div class="sblk-body muted">
-      <p>Most design systems are built for human consistency. This one was built to serve humans and AI agents equally — from the token naming conventions to the component API contracts. The benchmark I held every decision to: could an engineer build a new page correctly without me in the room, and could an AI agent do the same thing from a Figma frame alone.</p>
-      <p>PortfolioIQ is a multi-surface product spanning an investor dashboard, a portfolio company submission portal, LP reporting views, and a growing set of data ingestion tools. Each surface had accumulated its own design decisions independently. Spacing values were copy-pasted from screenshots. Colours were hardcoded. Button styles existed in five slightly different forms across the codebase. What presented as a design inconsistency problem was actually a systems infrastructure problem — one that required a solution any collaborator, human or AI, could consume without a designer in the loop.</p>
-      <p>I led the system from the ground up: token architecture, component library, Figma library governance, Code Connect mapping, and the documentation contract with engineering.</p>
+      <p>When I joined the team, attention·ui existed in name only. There was a Figma file called "Design System," a <code>components/</code> folder in the codebase, and a mutual understanding between designers and engineers that had never been written down.</p>
+      <p>Designers named tokens by visual appearance. Developers named variables by position. Neither was wrong. But when an AI coding agent sat between them, and by 2025, there was always an AI coding agent, it had to pick one language. And it guessed. Badly. Consistently.</p>
+      <p><strong>The brief I gave myself: build a design system that a new engineer, a new designer, or an AI agent could read on day one and produce correct output. No tribal knowledge required.</strong></p>
     </div>
   </div>
 
-  <!-- ── The Problem ── -->
+  <!-- ── The core challenge ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">The Problem</h2>
+    <h2 class="sblk-head">The Core Challenge</h2>
     <div class="sblk-body">
-      <p>Without a shared system, each feature was a negotiation. Engineers made spacing decisions because there was no rule to follow. Designers hand-crafted components that already existed three screens away. Every design review surfaced inconsistencies that slowed shipping and eroded trust in the product's visual quality.</p>
-      <p>The problem compounded with scale: as the product grew from two surfaces to five, the cost of inconsistency grew with it. A button change had to happen in 12 places. A border radius decision was different on every page.</p>
+      <p>Every colour decision lived in three places simultaneously: a Figma shared library that used a foreground/background mental model, a frontend component library built on shadcn with its own CSS variable conventions, and, in between, whatever tribal knowledge the team had developed to reconcile them. That middle layer was entirely in our heads. When an AI agent joined the workflow, it had no access to it.</p>
+      <p>shadcn has no concept of <code>text-tertiary</code>, <code>icon-secondary</code>, or <code>color-sidebar-canvas</code>. Figma's foreground/background model doesn't distinguish text from icon. The project was to make the middle layer explicit, systematic, and documented, to name every element role explicitly, giving both the designer and the AI agent the vocabulary they needed.</p>
     </div>
   </div>
 
-  <!-- ── Research & Discovery ── -->
+  <!-- ── Phase 01: Audit ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Research & Discovery</h2>
+    <h2 class="sblk-head">Phase 01: Audit &amp; Discovery <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 1–3</span></h2>
     <div class="sblk-body">
-      <p>Before writing a single token, I ran an audit. I needed to understand not just what was inconsistent, but why — because a system that doesn't address the root cause just adds another layer of inconsistency on top.</p>
-    </div>
-    <div class="num-list">
-      <div class="num-item">
-        <div class="num-n">01</div>
-        <div class="num-body">
-          <h4>Codebase audit: 43 colour values for 5 visual intents</h4>
-          <p>I extracted every unique colour value from the CSS codebase. The result was 43 distinct hex values. When I grouped them by visual intent — primary text, secondary text, border, brand, surface — they collapsed to 5 or 6 meaningful categories. The product looked inconsistent not because of taste differences between engineers, but because there was no shared vocabulary for the same visual intent. Everyone was solving the same problem independently.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>12 button implementations across 5 surfaces</h4>
-          <p>The Button is the simplest component in any product. Ours had 12 implementations. Some used <code>background: #312DFD</code> directly. Others overrode Ant Design's default via CSS class. One used an inline style block. None were the same component. Every inconsistency had a logical reason — a deadline, a missing spec, a "I'll clean this up later." The system had to make those workarounds unnecessary, not just deprecated.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
-        <div class="num-body">
-          <h4>Engineers weren't careless — consistency was just expensive</h4>
-          <p>I spoke with four engineers about their process. The common answer: "I'd use the right spacing if I knew what it was." The problem wasn't attitude — it was friction. Opening Figma to check a spacing value took longer than guessing <code>12px</code> and moving on. This changed how I framed the system's job: not documentation for the diligent, but path-of-least-resistance for the busy.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">04</div>
-        <div class="num-body">
-          <h4>Key insight: the right choice must be cheaper than the wrong one</h4>
-          <p>Every system decision that followed came back to this question: is the correct choice also the easiest choice? If using the design system required more steps than writing custom CSS, the system would fail regardless of its quality. This reframing changed what I optimised for — not the Figma library, but the developer experience of consuming it.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Before / After -->
-  <div class="ba-grid reveal">
-    <div class="ba-cell ba-cell--before">
-      <div class="ba-cell__label">Before</div>
-      <div class="ba-cell__list">
-        <div class="ba-cell__item">Button styles defined per page</div>
-        <div class="ba-cell__item">Spacing values copied from screenshots</div>
-        <div class="ba-cell__item">Colour values hardcoded in CSS</div>
-        <div class="ba-cell__item">No shared type scale</div>
-        <div class="ba-cell__item">Design handoff as annotated screenshots</div>
-        <div class="ba-cell__item">New engineer spends days understanding visual logic</div>
-      </div>
-    </div>
-    <div class="ba-cell ba-cell--after">
-      <div class="ba-cell__label">After</div>
-      <div class="ba-cell__list">
-        <div class="ba-cell__item">Single Button component with variant props</div>
-        <div class="ba-cell__item">4-step spacing scale applied everywhere</div>
-        <div class="ba-cell__item">Semantic colour tokens, one change propagates everywhere</div>
-        <div class="ba-cell__item">Type scale with named roles, not arbitrary sizes</div>
-        <div class="ba-cell__item">Handoff is a Figma component with linked code</div>
-        <div class="ba-cell__item">New engineer builds a page in hours, not days</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Principles ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Design Principles</h2>
-    <div class="sblk-body">
-      <p>Three principles shaped every decision in the system, from token naming to component API design.</p>
+      <p>The first three weeks were not glamorous. I spent them in spreadsheets, not Figma. The job was to count, every unique colour value, every spacing inconsistency, every component that existed in the design file but not in code, and vice versa.</p>
+      <p>What I found was a system that had grown organically from the outside in. The result was a codebase where the same border colour appeared under fourteen different variable names, and the Figma file had twice as many component variants as the frontend had implementations.</p>
     </div>
     <div class="principle-grid">
       <div class="principle-cell">
-        <div class="principle-cell__n">01</div>
-        <div class="principle-cell__title">Tokens before components</div>
-        <div class="principle-cell__desc">Every visual decision lives in a token first. Components consume tokens, never raw values. This means a single token change propagates correctly everywhere, with no hunting for hardcoded colours or spacing values.</div>
+        <div class="principle-cell__n">847</div>
+        <div class="principle-cell__title">Unique hex values</div>
+        <div class="principle-cell__desc">Counted directly in the codebase, with no semantic grouping behind any of them.</div>
       </div>
       <div class="principle-cell">
-        <div class="principle-cell__n">02</div>
-        <div class="principle-cell__title">Components as contracts</div>
-        <div class="principle-cell__desc">A component encodes more than visual properties. It encodes intent: when to use it, when not to, what states it supports, what it should never do. A component without that contract is just a picture — unusable by an engineer and unreadable by an AI agent.</div>
+        <div class="principle-cell__n">14</div>
+        <div class="principle-cell__title">Names for one border colour</div>
+        <div class="principle-cell__desc">The same hex value, referenced by fourteen different variable names across the codebase.</div>
       </div>
       <div class="principle-cell">
-        <div class="principle-cell__n">03</div>
-        <div class="principle-cell__title">Intent over description</div>
-        <div class="principle-cell__desc">Tokens are named for what they mean, not what they look like. <code>color-text-secondary</code>, not <code>color-grey-500</code>. This makes the system adaptable: you can retheme or adjust values without breaking the naming contract with the engineers using it.</div>
+        <div class="principle-cell__n">0</div>
+        <div class="principle-cell__title">Semantic token layer</div>
+        <div class="principle-cell__desc">Neither Figma nor code had one. Every translation between them happened in someone's head.</div>
       </div>
+    </div>
+    <div class="sblk-body" style="margin-top: 24px;">
+      <p>The most revealing finding was not the number of hard-coded values. It was that the Figma file and the codebase had diverged so far that no one could say with confidence which was correct. The audit produced one output that mattered: a decision to treat this as a naming problem, not a visual problem. What was broken was the contract, the shared vocabulary that would let both sides of the team, and eventually AI tools, speak precisely about the same things.</p>
+    </div>
+    <div class="quote-blk reveal" style="margin-top: 28px;">
+      <p>"The problem is not the components. It is the contract. Fixing the visuals without fixing the naming is painting over structural damp."</p>
     </div>
   </div>
 
-  <!-- ── Foundation Decision ── -->
+  <!-- ── Phase 02: Token Architecture ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Foundation Decision</h2>
+    <h2 class="sblk-head">Phase 02: Token Architecture <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 4–7</span></h2>
     <div class="sblk-body">
-      <p>The decision whether to build components from scratch or build on an existing library was the most consequential one in the project. I chose Ant Design as the foundation — not because it was the obvious choice, but because it was the right tradeoff for this team at this stage.</p>
-    </div>
-    <div class="num-list">
-      <div class="num-item">
-        <div class="num-n">01</div>
-        <div class="num-body">
-          <h4>What Ant Design gave us</h4>
-          <p>Complete component behaviour, tested at scale. Accessible interactions built in. Data table sorting, form validation patterns, date pickers, modal focus traps — all solved, all maintained by a large open-source community. Building that from scratch would have taken months and created a maintenance burden with no design value. The engineering team already understood the Ant Design React API, which removed the learning curve of adopting a new system entirely.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>The problem: Ant Design has its own visual opinions</h4>
-          <p>Ant Design is opinionated. Its default language — rounded corners, specific blue hues, dense spacing, rounded badges — was not PortfolioIQ's visual language. Adopting it without control would mean shipping a product that looked like a slightly customised Ant Design app. That was the risk I needed to solve architecturally before writing a single component.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
-        <div class="num-body">
-          <h4>Solution: own the token layer, delegate the behaviour layer</h4>
-          <p>Ant Design exposes its entire visual language through a theme token system — <code>colorPrimary</code>, <code>borderRadius</code>, <code>fontSize</code>, and roughly 60 others. I mapped every Ant Design token to our semantic token values, overriding them through the <code>theme.token</code> configuration. The visual layer was ours. The behaviour layer was Ant Design's. The result: a distinct product identity built on production-grade component behaviour — without rebuilding what already worked.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">04</div>
-        <div class="num-body">
-          <h4>Why not Material UI, Radix, or Shadcn</h4>
-          <p>Material UI carries too strong a visual fingerprint — its default language is Google's, and fighting that in a rebrand costs more than the component quality saves. Radix UI is headless and unstyled, which means you own all the CSS; that eliminates the accessibility benefit if you're writing every interaction state from scratch. Shadcn is not a library at all — you copy the component code into your repo, which means no central update source and no upgrade path. Ant Design was the one option that offered fully built, accessible, opinionated components with a clean override contract at the theme level. The behaviour comes for free. The visual identity stays ours.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Token Architecture ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Token Architecture</h2>
-    <div class="sblk-body">
-        <p>I chose a two-tier model deliberately over the common three-tier (global → alias → component) approach. A three-tier system adds expressive power, but for a product at this scale it also adds cognitive overhead for every engineer referencing the system. Two tiers — primitive values and semantic intent — covers every use case we had without the maintenance complexity.</p>
-      <p>Tokens are authored in Figma Variables, exported via Style Dictionary, and consumed as CSS custom properties in the codebase. One change in Figma propagates to every component and every surface through the sync pipeline. Engineers never touch the primitive layer directly.</p>
+      <p>The token architecture was the load-bearing decision of the entire project. Get this wrong and every component built on top would inherit the mistake. We settled on three layers, each with a different audience: primitives are for designers reasoning about the raw palette, semantics are for the system itself, and component tokens are the public API that engineers and AI agents actually consume.</p>
     </div>
 
     <div class="num-list" style="margin-top: 28px;">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>Collapse: group by intent, not by value</h4>
-          <p>For each of the 43 colour values found in the audit, I asked: what is this visually for? They collapsed to 6 semantic intents. Spacing values collapsed to a 4-step scale — 4, 8, 16, 24px — which covered roughly 90% of all spacing decisions in the codebase. Everything outside that scale became a candidate for removal.</p>
+          <h4>Figma's foreground/background model</h4>
+          <p>The Figma shared library organises everything around a single conceptual axis: what is behind the element (background) and what is above it (foreground). Elegant for a small team that shares a mental model. Ambiguous the moment a second designer joins, or an AI agent tries to distinguish a card surface from a page canvas.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
-          <h4>Name: intent first, value never</h4>
-          <p><code>color-text-secondary</code>, not <code>grey-400</code>. This was non-negotiable. Value-named tokens create a hidden dependency between the name and the raw value — rename the colour and the token name becomes incorrect. Intent-named tokens stay true even if the underlying value changes in a rebrand. It also makes tokens readable to engineers and AI agents alike.</p>
+          <h4>One Figma token expands into four attention·ui tokens</h4>
+          <p>Figma's <code>foreground</code> covers everything from headlines to icon fills to placeholder text. attention·ui needed to distinguish all of these explicitly, because a component spec that says "use foreground" gives an AI agent no guidance on which sub-role to apply. We expanded every major Figma token category into a 3–5 level semantic hierarchy, text, icon, and border all followed the same pattern.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
-          <h4>Map: Figma Variables → CSS properties → Ant Design tokens</h4>
-          <p>Tokens authored in Figma Variables. Exported via Style Dictionary into CSS custom properties. Each CSS property then mapped to its Ant Design theme counterpart: <code>colorText</code> → <code>color-text-primary</code>, <code>colorBorder</code> → <code>color-border</code>, <code>borderRadius</code> → <code>0</code>. One Figma change, one export run, and every component across every surface updates.</p>
+          <h4>shadcn's gaps became deliberate extensions</h4>
+          <p>shadcn has no <code>icon</code> token, no <code>text-tertiary</code>. It treats text and icon as the same <code>--foreground</code>. Every role with no shadcn equivalent was added as a documented CSS variable extension, never papered over with a hard-coded value.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">04</div>
         <div class="num-body">
-          <h4>Document: not just what it is, but what it is not</h4>
-          <p>Every token ships with a "not for" rule alongside its intended use. <code>color-text-secondary</code> is for labels, captions, and metadata — not for body text that carries meaning. <code>color-border</code> is for dividers and input borders — not for section backgrounds. Without explicit exclusions, tokens get used wherever they look right, which defeats the intent of naming them in the first place.</p>
+          <h4>Naming convention: role first, always</h4>
+          <p>The hardest session in the entire project was a two-hour naming workshop with the frontend lead that produced 23 naming rules. The answer we landed on: a token's name starts with what it does, <code>color-action-primary</code>, not <code>primary-color-action</code>. Figma uses forward-slash group notation (<code>color/action/primary</code>); CSS uses hyphens (<code>--color-action-primary</code>). Same segments, same order, different separator, an AI reading either side can translate directly.</p>
         </div>
       </div>
     </div>
 
-  <!-- Token layer diagram -->
-  <div class="tok-arch reveal">
-    <div class="tok-layer tok-layer--comp">
-      <div class="tok-layer__head">
-        <span class="tok-layer__badge">Layer 3</span>
-        <span class="tok-layer__note">Components — consume semantic tokens, never raw values</span>
+    <!-- Token layer diagram -->
+    <div class="tok-arch reveal">
+      <div class="tok-layer tok-layer--comp">
+        <div class="tok-layer__head">
+          <span class="tok-layer__badge">Component</span>
+          <span class="tok-layer__note">Scoped to one component, the AI-facing API</span>
+        </div>
+        <div class="tok-chips">
+          <span class="tok-chip">btn-bg-default</span>
+          <span class="tok-chip">btn-text-default</span>
+          <span class="tok-chip">btn-radius</span>
+          <span class="tok-chip">sidebar-bg</span>
+          <span class="tok-chip">card-border</span>
+          <span class="tok-chip">input-focus-ring</span>
+        </div>
       </div>
-      <div class="tok-chips">
-        <span class="tok-chip">Button</span>
-        <span class="tok-chip">Input</span>
-        <span class="tok-chip">Badge</span>
-        <span class="tok-chip">Metric Card</span>
-        <span class="tok-chip">Data Table</span>
-        <span class="tok-chip">Page Header</span>
-        <span class="tok-chip">Step Wizard</span>
+      <div class="tok-arch__connector"><span>↓ consumes</span></div>
+      <div class="tok-layer tok-layer--sem">
+        <div class="tok-layer__head">
+          <span class="tok-layer__badge">Semantic</span>
+          <span class="tok-layer__note">Intent-named. Alias to primitives, what designers, engineers, and AI work with.</span>
+        </div>
+        <div class="tok-chips">
+          <span class="tok-chip">color-action-primary</span>
+          <span class="tok-chip">color-sidebar-canvas</span>
+          <span class="tok-chip">color-surface-default</span>
+          <span class="tok-chip">color-border-subtle</span>
+          <span class="tok-chip">color-text-secondary</span>
+          <span class="tok-chip">space-component-gap</span>
+        </div>
       </div>
-    </div>
-    <div class="tok-arch__connector"><span>↓ consumes</span></div>
-    <div class="tok-layer tok-layer--sem">
-      <div class="tok-layer__head">
-        <span class="tok-layer__badge">Layer 2</span>
-        <span class="tok-layer__note">Semantic tokens — named for intent. What engineers, designers, and AI work with.</span>
-      </div>
-      <div class="tok-chips">
-        <span class="tok-chip">color-text-primary</span>
-        <span class="tok-chip">color-text-secondary</span>
-        <span class="tok-chip">color-border</span>
-        <span class="tok-chip">color-brand-primary</span>
-        <span class="tok-chip">space-4</span>
-        <span class="tok-chip">space-8</span>
-        <span class="tok-chip">space-16</span>
-        <span class="tok-chip">space-24</span>
-        <span class="tok-chip">font-size-body</span>
-        <span class="tok-chip">font-size-label</span>
-      </div>
-    </div>
-    <div class="tok-arch__connector"><span>↓ references</span></div>
-    <div class="tok-layer tok-layer--prim">
-      <div class="tok-layer__head">
-        <span class="tok-layer__badge">Layer 1</span>
-        <span class="tok-layer__note">Primitive tokens — raw values. Internal only, never used directly in code or components.</span>
-      </div>
-      <div class="tok-chips">
-        <span class="tok-chip">#121212</span>
-        <span class="tok-chip">#A5A5A5</span>
-        <span class="tok-chip">#EBEAEF</span>
-        <span class="tok-chip">#312DFD</span>
-        <span class="tok-chip">#CBFF52</span>
-        <span class="tok-chip">#FFFFFF</span>
-        <span class="tok-chip">4px</span>
-        <span class="tok-chip">8px</span>
-        <span class="tok-chip">16px</span>
-        <span class="tok-chip">24px</span>
-        <span class="tok-chip">14px</span>
-        <span class="tok-chip">12px</span>
+      <div class="tok-arch__connector"><span>↓ references</span></div>
+      <div class="tok-layer tok-layer--prim">
+        <div class="tok-layer__head">
+          <span class="tok-layer__badge">Primitive</span>
+          <span class="tok-layer__note">Raw values. Never used directly in components.</span>
+        </div>
+        <div class="tok-chips">
+          <span class="tok-chip">blue-500</span>
+          <span class="tok-chip">navy-900</span>
+          <span class="tok-chip">emerald-400</span>
+          <span class="tok-chip">amber-500</span>
+          <span class="tok-chip">white-soft</span>
+          <span class="tok-chip">4 · 8 · 12 · 16 · 24 · 32 · 48</span>
+        </div>
       </div>
     </div>
-  </div>
 
-    <!-- Ant Design bridge -->
+    <!-- Mapping table -->
     <div class="sblk-body" style="margin-top: 40px; max-width: 680px;">
-      <p>The table below shows the direct bridge between Ant Design's internal theme tokens and our semantic layer. Every visual decision Ant Design makes internally — text colour, border, corner radius, spacing — is overridden at this level. The components stay intact. The visual language becomes ours.</p>
+      <p>The table below is the artefact that made collaboration work. It lives in the design system repository alongside the Figma file and the CSS variables, the document I shared with the frontend team, new designers, and ultimately the AI coding agent as part of the system spec.</p>
     </div>
     <div class="map-table reveal">
       <div class="map-row map-row--header">
-        <span>Ant Design Token</span>
-        <span>Our Semantic Token</span>
-        <span>Value</span>
-        <span>Controls</span>
+        <span>Figma variable</span>
+        <span>attention·ui token</span>
+        <span>Hex</span>
+        <span>shadcn / CSS var</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">colorText</span>
+        <span class="map-cell--ant">background-canvas</span>
+        <span class="map-cell--ours">color-surface-canvas</span>
+        <span class="map-cell--val">#f8fafc</span>
+        <span class="map-cell--intent">--background</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">background</span>
+        <span class="map-cell--ours">color-surface-default</span>
+        <span class="map-cell--val">#ffffff</span>
+        <span class="map-cell--intent">--card</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">foreground</span>
         <span class="map-cell--ours">color-text-primary</span>
-        <span class="map-cell--val">#121212</span>
-        <span class="map-cell--intent">Primary text in all Ant Design components — labels, values, headings</span>
+        <span class="map-cell--val">#0f172a</span>
+        <span class="map-cell--intent">--foreground</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">colorTextSecondary</span>
+        <span class="map-cell--ant">foreground-muted</span>
         <span class="map-cell--ours">color-text-secondary</span>
-        <span class="map-cell--val">#A5A5A5</span>
-        <span class="map-cell--intent">Placeholder text, helper text, supporting captions</span>
+        <span class="map-cell--val">#475569</span>
+        <span class="map-cell--intent">--muted-foreground</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">colorBorder</span>
-        <span class="map-cell--ours">color-border</span>
-        <span class="map-cell--val">#EBEAEF</span>
-        <span class="map-cell--intent">Input borders, table dividers, card outlines</span>
+        <span class="map-cell--ant">foreground-subtle</span>
+        <span class="map-cell--ours">color-text-tertiary</span>
+        <span class="map-cell--val">#94a3b8</span>
+        <span class="map-cell--intent">--text-tertiary (extension)</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">colorPrimary</span>
-        <span class="map-cell--ours">color-brand-primary</span>
-        <span class="map-cell--val">#312DFD</span>
-        <span class="map-cell--intent">Primary buttons, active states, focus rings, selected items</span>
+        <span class="map-cell--ant">icon-muted</span>
+        <span class="map-cell--ours">color-icon-secondary</span>
+        <span class="map-cell--val">#64748b</span>
+        <span class="map-cell--intent">--icon-muted (extension)</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">borderRadius</span>
-        <span class="map-cell--ours">radius-none</span>
-        <span class="map-cell--val">0px</span>
-        <span class="map-cell--intent">All component corner radii — overridden to sharp, no rounding</span>
+        <span class="map-cell--ant">border</span>
+        <span class="map-cell--ours">color-border-default</span>
+        <span class="map-cell--val">#e2e8f0</span>
+        <span class="map-cell--intent">--border</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">fontSize</span>
-        <span class="map-cell--ours">font-size-body</span>
-        <span class="map-cell--val">14px</span>
-        <span class="map-cell--intent">Base font size applied across all component text</span>
+        <span class="map-cell--ant">background-sidebar</span>
+        <span class="map-cell--ours">color-surface-sidebar</span>
+        <span class="map-cell--val">#1f3c25</span>
+        <span class="map-cell--intent">--sidebar (extension)</span>
       </div>
       <div class="map-row">
-        <span class="map-cell--ant">colorBgContainer</span>
-        <span class="map-cell--ours">color-white</span>
-        <span class="map-cell--val">#FFFFFF</span>
-        <span class="map-cell--intent">Component backgrounds, dropdown surfaces, modal backgrounds</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">colorFillSecondary</span>
-        <span class="map-cell--ours">color-surface-subtle</span>
-        <span class="map-cell--val">#F5F5F5</span>
-        <span class="map-cell--intent">Table row hover, subtle fill states, disabled backgrounds</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">fontFamily</span>
-        <span class="map-cell--ours">font-base</span>
-        <span class="map-cell--val">'Switzer'</span>
-        <span class="map-cell--intent">Font used in all components — replaces Ant Design's default system stack</span>
+        <span class="map-cell--ant">primary</span>
+        <span class="map-cell--ours">color-action-primary</span>
+        <span class="map-cell--val">#065f46</span>
+        <span class="map-cell--intent">--primary</span>
       </div>
     </div>
 
-    <div class="token-table">
-      <div class="token-row token-row--header">
-        <span>Token</span>
-        <span>Value</span>
-        <span>Usage</span>
+    <!-- Text token expansion as intent chain -->
+    <div class="sblk-body" style="margin-top: 40px; max-width: 680px;">
+      <p>Text tokens were the clearest example of the expansion problem: one Figma category, five distinct AI-facing roles.</p>
+    </div>
+    <div class="intent-chain reveal">
+      <div class="intent-row intent-row--head">
+        <span></span>
+        <span>Hex</span>
+        <span>attention·ui token</span>
+        <span>Used for</span>
       </div>
-      <div class="token-row">
-        <span class="token-name">color-text-primary</span>
-        <span class="token-value">#121212</span>
-        <span class="token-desc">All primary text, headings, active states</span>
+      <div class="intent-row">
+        <div class="intent-swatch" style="background:#0f172a;"></div>
+        <div class="intent-raw">#0f172a</div>
+        <div class="intent-name">color-text-primary</div>
+        <div class="intent-use">Headlines, body copy, content that carries primary meaning.</div>
       </div>
-      <div class="token-row">
-        <span class="token-name">color-text-secondary</span>
-        <span class="token-value">#A5A5A5</span>
-        <span class="token-desc">Labels, captions, supporting information</span>
+      <div class="intent-row">
+        <div class="intent-swatch" style="background:#475569;"></div>
+        <div class="intent-raw">#475569</div>
+        <div class="intent-name">color-text-secondary</div>
+        <div class="intent-use">Descriptions, supporting copy below a headline.</div>
       </div>
-      <div class="token-row">
-        <span class="token-name">color-border</span>
-        <span class="token-value">#EBEAEF</span>
-        <span class="token-desc">All dividers, card borders, input borders</span>
+      <div class="intent-row">
+        <div class="intent-swatch" style="background:#94a3b8;"></div>
+        <div class="intent-raw">#94a3b8</div>
+        <div class="intent-name">color-text-tertiary</div>
+        <div class="intent-use">Captions, hints, never for primary or interactive content.</div>
       </div>
-      <div class="token-row">
-        <span class="token-name">color-brand-primary</span>
-        <span class="token-value">#312DFD</span>
-        <span class="token-desc">CTAs, active nav items, links</span>
+      <div class="intent-row">
+        <div class="intent-swatch" style="background:#cbd5e1;"></div>
+        <div class="intent-raw">#cbd5e1</div>
+        <div class="intent-name">color-text-disabled</div>
+        <div class="intent-use">Inactive state text only.</div>
       </div>
-      <div class="token-row">
-        <span class="token-name">color-brand-secondary</span>
-        <span class="token-value">#CBFF52</span>
-        <span class="token-desc">Accent highlights, status indicators</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">space-4</span>
-        <span class="token-value">4px</span>
-        <span class="token-desc">Tight internal padding, icon gaps</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">space-8</span>
-        <span class="token-value">8px</span>
-        <span class="token-desc">Component internal spacing</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">space-16</span>
-        <span class="token-value">16px</span>
-        <span class="token-desc">Card padding, section gaps</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">space-24</span>
-        <span class="token-value">24px</span>
-        <span class="token-desc">Layout breathing room, row padding</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">font-size-body</span>
-        <span class="token-value">14px</span>
-        <span class="token-desc">All body copy, table cells, descriptions</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">font-size-label</span>
-        <span class="token-value">12px</span>
-        <span class="token-desc">All uppercase labels, meta text, tags</span>
-      </div>
-      <div class="token-row">
-        <span class="token-name">color-surface-subtle</span>
-        <span class="token-value">#F5F5F5</span>
-        <span class="token-desc">Table row hover, disabled backgrounds, subtle fill states</span>
+      <div class="intent-row">
+        <div class="intent-swatch" style="background:#065f46;"></div>
+        <div class="intent-raw">#065f46</div>
+        <div class="intent-name">color-text-link</div>
+        <div class="intent-use">Anchor text, the only text role that is also interactive.</div>
       </div>
     </div>
   </div>
 
-  <!-- ── Component Library ── -->
+  <!-- ── Phase 03: Component Contracts ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Component Library</h2>
+    <h2 class="sblk-head">Phase 03: Component Contracts <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 8–10</span></h2>
     <div class="sblk-body">
-      <p>Each component ships with a defined API: typed props, supported variants, interaction states, and explicit non-supported cases documented as well as supported ones. If an engineer has to open the source file to understand how to use a component, the documentation has failed. That was the standard I held every component to.</p>
-      <p>Components are mapped to their Figma counterparts via Code Connect, so Figma's Dev Mode shows the real code reference alongside the design properties. No more inspecting paddings from a screenshot — the link from design to code is direct and maintained as part of the component lifecycle.</p>
+      <p>The token architecture gave us a shared vocabulary. Component contracts gave us shared grammar. A component contract is not a Figma spec, and it is not a Storybook story. It is a document that answers three questions for every component: what states does it have, what tokens does it consume, and when should it not be used.</p>
+      <p>We ran three-hour component sessions, me, the frontend lead, and sometimes a second engineer. I shared my screen with the Figma file. They shared theirs with the code. We went component by component, resolving every case where what I thought a component was doing and what the code was actually doing were different things. There were more of those cases than either of us expected.</p>
     </div>
-    <div class="comp-grid">
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Atoms</div>
-        <div class="comp-cell__name">Button</div>
-        <div class="comp-cell__desc">Primary, secondary, ghost, destructive. Size variants: sm, md, lg. Full loading and disabled states documented.</div>
+
+    <!-- Component anatomy -->
+    <div class="anatomy reveal">
+      <div class="anatomy__stage">
+        <button class="demo-btn">Add company</button>
+        <button class="demo-btn demo-btn--ghost">Cancel</button>
+        <span class="demo-badge" style="color: #065f46; border-color: #065f46;">Active</span>
+        <span class="demo-badge" style="color: #92400e; border-color: #92400e;">Pending</span>
       </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Atoms</div>
-        <div class="comp-cell__name">Input</div>
-        <div class="comp-cell__desc">Text, number, password, search. Error, focus, disabled states. Label, helper text, and error message slots.</div>
+      <div class="anatomy__grid">
+        <div class="anatomy__prop">
+          <div class="anatomy__prop-key">Background</div>
+          <div class="anatomy__prop-token">color-action-primary</div>
+          <div class="anatomy__prop-val">→ #065f46</div>
+        </div>
+        <div class="anatomy__prop">
+          <div class="anatomy__prop-key">Text color</div>
+          <div class="anatomy__prop-token">color-text-on-dark</div>
+          <div class="anatomy__prop-val">→ #ffffff</div>
+        </div>
+        <div class="anatomy__prop">
+          <div class="anatomy__prop-key">Border radius</div>
+          <div class="anatomy__prop-token">radius-md</div>
+          <div class="anatomy__prop-val">→ 6px</div>
+        </div>
+        <div class="anatomy__prop">
+          <div class="anatomy__prop-key">Height</div>
+          <div class="anatomy__prop-token">size-control-md</div>
+          <div class="anatomy__prop-val">→ 40px</div>
+        </div>
+        <div class="anatomy__prop">
+          <div class="anatomy__prop-key">Ghost border</div>
+          <div class="anatomy__prop-token">color-border-default</div>
+          <div class="anatomy__prop-val">→ #e2e8f0</div>
+        </div>
+        <div class="anatomy__prop">
+          <div class="anatomy__prop-key">Ghost text</div>
+          <div class="anatomy__prop-token">color-action-primary</div>
+          <div class="anatomy__prop-val">→ #065f46</div>
+        </div>
       </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Atoms</div>
-        <div class="comp-cell__name">Badge</div>
-        <div class="comp-cell__desc">Status badges used across request states: Draft, Scheduled, Delivered, Responded, Verified. Colour-coded with semantic tokens.</div>
-      </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Molecules</div>
-        <div class="comp-cell__name">Data Table</div>
-        <div class="comp-cell__desc">Sortable columns, column visibility control, row selection, and pagination. Used across portfolio, metrics, and collection views.</div>
-      </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Molecules</div>
-        <div class="comp-cell__name">Dropdown Select</div>
-        <div class="comp-cell__desc">Single and multi-select with search. Checkbox variant for bulk selection. Used in request builder and filter panels.</div>
-      </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Molecules</div>
-        <div class="comp-cell__name">Metric Card</div>
-        <div class="comp-cell__desc">Displays a single KPI with period-over-period trend, sparkline option, and empty state. Composes from token values only.</div>
-      </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Organisms</div>
-        <div class="comp-cell__name">Page Header</div>
-        <div class="comp-cell__desc">Title, subtitle, breadcrumb, and action slot. Consistent across all product surfaces with no per-page overrides.</div>
-      </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Organisms</div>
-        <div class="comp-cell__name">Step Wizard</div>
-        <div class="comp-cell__desc">Multi-step flow with progress indicator, back navigation, and validation gating. Used in the Data Collection request builder.</div>
-      </div>
-      <div class="comp-cell">
-        <div class="comp-cell__tag">Patterns</div>
-        <div class="comp-cell__name">Empty States</div>
-        <div class="comp-cell__desc">Consistent illustration + copy pattern for zero-data views. Prevents each engineer from inventing their own blank-state layout.</div>
-      </div>
+    </div>
+
+    <div class="sblk-body" style="margin-top: 28px;">
+      <p><strong>When not to use:</strong> for destructive actions, use Button/danger. For secondary actions, use Button/secondary. Never more than one primary button per view region. The "when not to use" section turned out to be the most valuable part of every component contract, the knowledge that lives in a designer's head and nowhere else. An AI agent given a button without this guidance will use it everywhere. With it, the agent applies restraint, because the constraint is written into the spec.</p>
+    </div>
+
+    <div class="quote-blk reveal" style="margin-top: 28px;">
+      <p>"I finally understand why you made that button decision from two years ago. It's in the spec file now. I stopped getting questions about it in Slack."</p>
+      <p style="font-size: 13px; font-style: normal; color: var(--color-text-secondary); margin-top: 16px;">Frontend Lead, after the component contract sessions</p>
     </div>
   </div>
 
-  <!-- ── Built for AI ── -->
+  <!-- ── Phase 04: AI Integration ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Built for AI</h2>
+    <h2 class="sblk-head">Phase 04: AI Integration Testing <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 11–13</span></h2>
     <div class="sblk-body">
-      <p>The next generation of design systems will not be judged by how many components they have. They will be judged by how well an AI agent can read them, reason with them, and act on them correctly. A system that only serves human eyes is already half-obsolete.</p>
-      <p>This system was structured so an AI agent can connect to Figma, read a frame, and generate production-ready code in a single prompt — using real components with real props and real tokens. No pixel-measuring. No guessing. No manual inspection. Three things make that possible working together: semantic design tokens, Figma Code Connect, and the Figma MCP server. The design system becomes the lingua franca between design intent and AI output.</p>
+      <p>The final phase was deliberate AI stress-testing. Before shipping the system, I wanted to answer one question: can a coding agent, given nothing but the design system documentation, produce a component that matches the Figma spec to a degree that needs no correction?</p>
+      <p>We tested against Claude Code, feeding it the token spec files, component contracts, and a written CLAUDE.md describing naming conventions and composition rules. Then we gave it 12 component prompts, ranging from "create a primary button" to "build a data table with alternating row colours and a sticky header", scored against the Figma spec on token accuracy, spacing, state handling, composition rules, and accessibility.</p>
     </div>
-  </div>
 
-  <!-- AI: three mechanisms illustrated -->
-  <div class="ai-pillars reveal">
-    <div class="ai-pillar">
-      <div class="ai-pillar__n">Mechanism 01</div>
-      <div class="ai-pillar__title">Semantic tokens give AI a vocabulary</div>
-      <div class="ai-pillar__body">AI reads a hex value and gets nothing. It reads a token name and gets intent — what the value is for, when to use it, and when not to. Without named tokens, AI guesses. With them, AI reasons. The same value that an engineer uses by convention becomes something AI can apply by rule.</div>
-      <div class="ai-pillar__demo">
-        <div class="ai-pillar__demo-row">
-          <span class="ai-pillar__demo-bad">#312DFD</span>
-          <span class="ai-pillar__demo-arr">→</span>
-          <span class="ai-pillar__demo-good">color-brand-primary</span>
+    <div class="compare-table reveal">
+      <div class="compare-row compare-row--header">
+        <div class="compare-cell">Dimension</div>
+        <div class="compare-cell">Before system docs</div>
+        <div class="compare-cell">After system docs</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Token accuracy</div>
+        <div class="compare-cell compare-cell--bad">31%</div>
+        <div class="compare-cell compare-cell--good">94%</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Spacing precision</div>
+        <div class="compare-cell compare-cell--bad">44%</div>
+        <div class="compare-cell compare-cell--good">91%</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">State handling</div>
+        <div class="compare-cell compare-cell--bad">52%</div>
+        <div class="compare-cell compare-cell--good">88%</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Composition rules</div>
+        <div class="compare-cell compare-cell--bad">22%</div>
+        <div class="compare-cell compare-cell--good">87%</div>
+      </div>
+    </div>
+
+    <div class="sblk-body" style="margin-top: 24px;">
+      <p>The composition rules score, jumping from 22% to 87%, surprised us most. This dimension tested whether the AI applied the "when not to use" guidance: would it reach for a primary button when a secondary was correct, would it nest components in ways the spec prohibited. Before the contracts, it almost always got this wrong. After, it almost always got it right.</p>
+      <p><strong>The insight: AI coding agents are not limited by creativity or capability. They are limited by documentation. Give them a clear contract and they execute it faithfully. The bottleneck was never the model. It was always us.</strong></p>
+    </div>
+
+    <!-- What AI sees -->
+    <div class="ai-sees reveal">
+      <div class="ai-sees__col">
+        <div class="ai-sees__head">
+          <span class="ai-sees__head-label">Without the system</span>
+          <div class="ai-sees__head-title">AI generates from scratch</div>
         </div>
-        <div class="ai-pillar__demo-caption">AI now knows: primary actions only. Not borders, not text, not decoration.</div>
-      </div>
-    </div>
-    <div class="ai-pillar">
-      <div class="ai-pillar__n">Mechanism 02</div>
-      <div class="ai-pillar__title">Code Connect resolves design to real code</div>
-      <div class="ai-pillar__body">Without Code Connect, every Figma component becomes a new component AI invents from scratch — custom CSS, hardcoded values, no type safety. With it, a Figma Button resolves directly to <code>Button.tsx</code> with the exact props already typed. AI reuses; it doesn't recreate.</div>
-      <div class="ai-pillar__demo">
-        <div class="ai-pillar__demo-row">
-          <span class="ai-pillar__demo-bad">Button (Figma)</span>
-          <span class="ai-pillar__demo-arr">→</span>
-          <span class="ai-pillar__demo-good">&lt;Button variant="primary" /&gt;</span>
+        <div class="ai-sees__code">
+          <span class="dim">// AI sees a green rectangle<br></span>
+          <span class="key">background:</span> <span class="bad">#065f46</span>;<br>
+          <span class="key">color:</span> <span class="bad">#ffffff</span>;<br>
+          <span class="key">padding:</span> <span class="bad">10px 16px</span>;<br>
+          <span class="key">border-radius:</span> <span class="bad">6px</span>;<br>
+          <span class="dim"><br>// Invents a new component</span><br>
+          <span class="bad">const NewButton = () =&gt; (</span><br>
+          <span class="bad">&nbsp;&nbsp;&lt;button style={{...}}&gt;</span><br>
+          <span class="bad">&nbsp;&nbsp;&nbsp;&nbsp;{children}</span><br>
+          <span class="bad">&nbsp;&nbsp;&lt;/button&gt;</span><br>
+          <span class="bad">)</span>
         </div>
-        <div class="ai-pillar__demo-caption">Real component. Real props. Production-ready, not a recreation.</div>
-      </div>
-    </div>
-    <div class="ai-pillar">
-      <div class="ai-pillar__n">Mechanism 03</div>
-      <div class="ai-pillar__title">MCP server turns a frame into structured data</div>
-      <div class="ai-pillar__body">Without MCP, AI looks at a screenshot and guesses pixel values. With the Figma MCP server, AI reads component names, variable bindings, and layout hierarchy as structured JSON — the same information a developer reads in the inspect panel, but machine-consumable.</div>
-      <div class="ai-pillar__demo">
-        <div class="ai-pillar__demo-row">
-          <span class="ai-pillar__demo-bad">screenshot.png</span>
-          <span class="ai-pillar__demo-arr">→</span>
-          <span class="ai-pillar__demo-good">{ name: "Button", fill: "color-brand-primary" }</span>
+        <div class="ai-sees__result">
+          <strong>Output: throwaway code</strong>
+          Hardcoded values, a new component that duplicates Button.tsx, breaks on theme change.
         </div>
-        <div class="ai-pillar__demo-caption">Design intent as structured data, not pixels to guess from.</div>
+      </div>
+      <div class="ai-sees__col">
+        <div class="ai-sees__head">
+          <span class="ai-sees__head-label">With the system</span>
+          <div class="ai-sees__head-title">AI reads intent, reuses real code</div>
+        </div>
+        <div class="ai-sees__code">
+          <span class="dim">// Token mapping applied<br></span>
+          <span class="dim">// Component contract: Button (primary)<br><br></span>
+          <span class="key">import</span> <span class="ok">{ Button }</span> <span class="key">from</span> <span class="ok">'@/components/ui'</span>;<br><br>
+          <span class="ok">&lt;Button</span><br>
+          <span class="ok">&nbsp;&nbsp;variant=<span class="dim">"primary"</span></span><br>
+          <span class="ok">&gt;</span><br>
+          <span class="ok">&nbsp;&nbsp;Add company</span><br>
+          <span class="ok">&lt;/Button&gt;</span>
+        </div>
+        <div class="ai-sees__result">
+          <strong>Output: shippable code</strong>
+          Reuses the existing component, tokens resolve automatically, works across themes.
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Token → AI intent chain -->
-  <div class="intent-chain reveal">
-    <div class="intent-row intent-row--head">
-      <span></span>
-      <span>Raw value</span>
-      <span>Semantic token</span>
-      <span>What AI understands</span>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:#121212;"></div>
-      <div class="intent-raw">#121212</div>
-      <div class="intent-name">color-text-primary</div>
-      <div class="intent-use">Full-weight text — headings, body copy, active states. AI applies this where content carries primary meaning.</div>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:#A5A5A5;"></div>
-      <div class="intent-raw">#A5A5A5</div>
-      <div class="intent-name">color-text-secondary</div>
-      <div class="intent-use">Supporting information — labels, captions, placeholder text. Never for primary content or any interactive element.</div>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:#312DFD;"></div>
-      <div class="intent-raw">#312DFD</div>
-      <div class="intent-name">color-brand-primary</div>
-      <div class="intent-use">Brand assertion — primary buttons, active nav, focus rings. Only where the brand needs to assert itself visually.</div>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:#EBEAEF;"></div>
-      <div class="intent-raw">#EBEAEF</div>
-      <div class="intent-name">color-border</div>
-      <div class="intent-use">Structural edges — card outlines, table dividers, input borders. Not for tinting backgrounds or decorative lines.</div>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:#F5F5F5;"></div>
-      <div class="intent-raw">#F5F5F5</div>
-      <div class="intent-name">color-surface-subtle</div>
-      <div class="intent-use">Recessed surfaces — table row hover, disabled states, background fills. Never the default container background.</div>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:#CBFF52; border-color:rgba(0,0,0,.12);"></div>
-      <div class="intent-raw">#CBFF52</div>
-      <div class="intent-name">color-brand-secondary</div>
-      <div class="intent-use">Accent signals — status highlights, success indicators, callouts. Sparingly; never as a dominant surface or background colour.</div>
-    </div>
-    <div class="intent-row">
-      <div class="intent-swatch" style="background:transparent; border: 1.5px solid #121212;"></div>
-      <div class="intent-raw">0px</div>
-      <div class="intent-name">radius-none</div>
-      <div class="intent-use">All corners, everywhere — buttons, inputs, cards, modals. No rounding. Brand identity is built on sharp geometry.</div>
-    </div>
-  </div>
-
-  <!-- AI pipeline flow -->
-  <div class="ai-flow reveal">
-    <div class="ai-step">
-      <div class="ai-step__tag">Step 1</div>
-      <div class="ai-step__label">Figma MCP Server</div>
-      <div class="ai-step__note">AI agent connects to Figma and reads the frame: components, variables, spacing, hierarchy — all as structured data, not a screenshot.</div>
-    </div>
-    <div class="ai-step">
-      <div class="ai-step__tag">Step 2</div>
-      <div class="ai-step__label">Semantic tokens</div>
-      <div class="ai-step__note">Variables are named for intent. The agent reads <code>color-text-secondary</code> and knows exactly when and where to apply it — no guessing from a hex value.</div>
-    </div>
-    <div class="ai-step">
-      <div class="ai-step__tag">Step 3</div>
-      <div class="ai-step__label">Code Connect mapping</div>
-      <div class="ai-step__note">Every Figma component is linked to its FE counterpart. The agent sees a Button in Figma and knows it maps to <code>Button.tsx</code> with the exact props.</div>
-    </div>
-    <div class="ai-step ai-step--highlight">
-      <div class="ai-step__tag">Result</div>
-      <div class="ai-step__label">One prompt, production code</div>
-      <div class="ai-step__note">The agent generates code using real components and real tokens. No recreation, no inspection, no handoff bottleneck.</div>
-    </div>
-  </div>
-
-  <!-- What AI sees -->
-  <div class="ai-sees reveal">
-    <div class="ai-sees__col">
-      <div class="ai-sees__head">
-        <span class="ai-sees__head-label">Without this system</span>
-        <div class="ai-sees__head-title">AI generates from scratch</div>
-      </div>
-      <div class="ai-sees__code">
-        <span class="dim">// AI sees a blue rectangle<br></span>
-        <span class="key">background:</span> <span class="bad">#312DFD</span>;<br>
-        <span class="key">color:</span> <span class="bad">#ffffff</span>;<br>
-        <span class="key">padding:</span> <span class="bad">10px 14px</span>;<br>
-        <span class="key">border-radius:</span> <span class="bad">4px</span>;<br>
-        <span class="key">font-size:</span> <span class="bad">14px</span>;<br>
-        <span class="dim"><br>// Invents a new component</span><br>
-        <span class="bad">const NewButton = () =&gt; (</span><br>
-        <span class="bad">&nbsp;&nbsp;&lt;button style={{...}}&gt;</span><br>
-        <span class="bad">&nbsp;&nbsp;&nbsp;&nbsp;{children}</span><br>
-        <span class="bad">&nbsp;&nbsp;&lt;/button&gt;</span><br>
-        <span class="bad">)</span>
-      </div>
-      <div class="ai-sees__result">
-        <strong>Output: throwaway code</strong>
-        Hardcoded values, new component that duplicates Button.tsx, breaks on theme change.
-      </div>
-    </div>
-    <div class="ai-sees__col">
-      <div class="ai-sees__head">
-        <span class="ai-sees__head-label">With this system</span>
-        <div class="ai-sees__head-title">AI reads intent, reuses real code</div>
-      </div>
-      <div class="ai-sees__code">
-        <span class="dim">// Figma → MCP → Code Connect<br></span>
-        <span class="dim">// Component: Button (primary)<br></span>
-        <span class="dim">// Token mapping applied<br><br></span>
-        <span class="key">import</span> <span class="ok">{ Button }</span> <span class="key">from</span> <span class="ok">'@/components/ui'</span>;<br><br>
-        <span class="dim">// Props resolved from Figma<br></span>
-        <span class="ok">&lt;Button</span><br>
-        <span class="ok">&nbsp;&nbsp;variant=<span class="dim">"primary"</span></span><br>
-        <span class="ok">&nbsp;&nbsp;size=<span class="dim">"md"</span></span><br>
-        <span class="ok">&gt;</span><br>
-        <span class="ok">&nbsp;&nbsp;Create Request</span><br>
-        <span class="ok">&lt;/Button&gt;</span>
-      </div>
-      <div class="ai-sees__result">
-        <strong>Output: shippable code</strong>
-        Reuses existing component, tokens resolve automatically, works across all themes.
-      </div>
-    </div>
-  </div>
-
-  <!-- Comparison table -->
-  <div class="compare-table reveal">
-    <div class="compare-row compare-row--header">
-      <div class="compare-cell"></div>
-      <div class="compare-cell">Without this system</div>
-      <div class="compare-cell">With this system</div>
-    </div>
-    <div class="compare-row">
-      <div class="compare-cell">AI reads a button</div>
-      <div class="compare-cell compare-cell--bad">Generates a new button component with hardcoded styles</div>
-      <div class="compare-cell compare-cell--good">Reuses Button.tsx with correct variant prop</div>
-    </div>
-    <div class="compare-row">
-      <div class="compare-cell">AI reads a colour</div>
-      <div class="compare-cell compare-cell--bad">Outputs raw hex value — breaks on theme changes</div>
-      <div class="compare-cell compare-cell--good">Outputs token reference — updates everywhere automatically</div>
-    </div>
-    <div class="compare-row">
-      <div class="compare-cell">AI reads spacing</div>
-      <div class="compare-cell compare-cell--bad">Measures pixels from the frame, invents arbitrary values</div>
-      <div class="compare-cell compare-cell--good">Applies space-16 or space-24 from the token scale</div>
-    </div>
-    <div class="compare-row">
-      <div class="compare-cell">New page</div>
-      <div class="compare-cell compare-cell--bad">Designer required to spec every detail, developer re-implements</div>
-      <div class="compare-cell compare-cell--good">Single prompt generates a shippable starting point</div>
-    </div>
-  </div>
-
-  <!-- Component anatomy -->
-  <div class="anatomy reveal">
-    <div class="anatomy__stage">
-      <button class="demo-btn">Create Request</button>
-      <button class="demo-btn demo-btn--ghost">Cancel</button>
-      <span class="demo-badge">Quarterly</span>
-      <span class="demo-badge" style="color: #27ae60; border-color: #27ae60;">Verified</span>
-      <span class="demo-badge" style="color: #8e44ad; border-color: #8e44ad;">New</span>
-    </div>
-    <div class="anatomy__grid">
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Background</div>
-        <div class="anatomy__prop-token">color-text-primary</div>
-        <div class="anatomy__prop-val">→ #121212</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Text color</div>
-        <div class="anatomy__prop-token">color-white</div>
-        <div class="anatomy__prop-val">→ #FFFFFF</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Font size</div>
-        <div class="anatomy__prop-token">font-size-body</div>
-        <div class="anatomy__prop-val">→ 14px</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Padding (H)</div>
-        <div class="anatomy__prop-token">space-16</div>
-        <div class="anatomy__prop-val">→ 16px</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Padding (V)</div>
-        <div class="anatomy__prop-token">space-8</div>
-        <div class="anatomy__prop-val">→ 8px</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Border radius</div>
-        <div class="anatomy__prop-token">radius-none</div>
-        <div class="anatomy__prop-val">→ 0px</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Ghost border</div>
-        <div class="anatomy__prop-token">color-border</div>
-        <div class="anatomy__prop-val">→ #EBEAEF</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Ghost text</div>
-        <div class="anatomy__prop-token">color-text-primary</div>
-        <div class="anatomy__prop-val">→ #121212</div>
-      </div>
-      <div class="anatomy__prop">
-        <div class="anatomy__prop-key">Label size</div>
-        <div class="anatomy__prop-token">font-size-label</div>
-        <div class="anatomy__prop-val">→ 12px</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Quote ── -->
-  <div class="quote-blk reveal">
-    <p>"The component and token structure is so well mapped that anyone — engineer, PM, or AI agent — can build a page without asking a designer."</p>
-    <p style="font-size: 13px; font-style: normal; color: var(--color-text-secondary); margin-top: 16px;">— Senior Engineer, Synaptic</p>
-  </div>
-
-  <!-- ── Impact ── -->
+  <!-- ── Results ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Impact</h2>
+    <h2 class="sblk-head">Results</h2>
     <div class="sblk-body">
-      <p>The clearest signal wasn't the Figma file or the documentation — it was the rate at which engineers started shipping UIs that didn't need a design review. When the system is doing its job, new screens look right without anyone checking them against a design spec.</p>
+      <p>The number that mattered most was not the AI accuracy score. It was that the first new engineer to join after the system shipped, three weeks into their role, opened a component contract, read it, and built a new table component that needed zero revisions in design review. That had never happened before. It happened because the knowledge was written down.</p>
     </div>
-    <div class="num-list">
-      <div class="num-item">
-        <div class="num-n">01</div>
-        <div class="num-body">
-          <h4>3 new product surfaces shipped without a design review cycle</h4>
-          <p>Within the first 6 weeks of the system being live, three new views — a portfolio company activity log, a metrics export modal, and a LP-facing summary page — were built entirely by engineers without a Figma spec. Each passed visual QA on the first review. The system's constraints made consistency the default, not the result of a correction loop.</p>
-        </div>
+    <div class="principle-grid">
+      <div class="principle-cell">
+        <div class="principle-cell__n">90%</div>
+        <div class="principle-cell__title">First-prompt AI accuracy</div>
+        <div class="principle-cell__desc">Up from a 31–52% range depending on component type, before the system existed.</div>
       </div>
-      <div class="num-item">
-        <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>One token change, zero CSS edits</h4>
-          <p>When the brand primary colour shifted from <code>#312DFD</code> to a slightly warmer blue during a visual refresh, the update was made in Figma Variables, exported via Style Dictionary, and propagated through the <code>colorPrimary</code> Ant Design override. Every button, active state, focus ring, and selected item updated across all surfaces in a single pipeline run. Previously the same change required searching and replacing a hex value in 14 CSS files.</p>
-        </div>
+      <div class="principle-cell">
+        <div class="principle-cell__n">3×</div>
+        <div class="principle-cell__title">Faster engineer onboarding</div>
+        <div class="principle-cell__desc">First component shipped by a new hire without a design review.</div>
       </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
-        <div class="num-body">
-          <h4>Design reviews reduced from 3 rounds to 1</h4>
-          <p>Before the system, design reviews averaged 2–3 cycles per feature — the first two rounds correcting spacing, colour, and component inconsistencies; the third finally addressing experience quality. After adoption, the first-round correction pass disappeared almost entirely. Reviews became conversations about UX and edge cases, not pixel policing. Engineers stopped needing design QA for implementation correctness.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">04</div>
-        <div class="num-body">
-          <h4>Submission portal brought to visual parity in one sprint</h4>
-          <p>The portfolio company-facing submission portal had the longest history of design debt — built fast, iterated rarely, and visually the furthest from the core product. Once it was migrated to consume the shared component library and token layer, it reached visual parity with the investor dashboard in a single two-week sprint. No new design work was required — the system did it.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Governance ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Governance</h2>
-    <div class="sblk-body">
-      <p>A design system without a governance model is a snapshot, not an infrastructure. The moment the first component ships, the question becomes: how does it change, who decides, and how does old work get retired cleanly?</p>
-    </div>
-    <div class="num-list">
-      <div class="num-item">
-        <div class="num-n">01</div>
-        <div class="num-body">
-          <h4>Proposing a new component</h4>
-          <p>Any team member — engineer, designer, or PM — can propose a component by filing a ticket with three pieces of information: the use case it solves, the proposed API (props, variants, states), and at least three existing places in the product where it would replace current code. A proposal that can't name three existing uses is a pattern, not a component. It goes into the pattern library instead, or gets deferred.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">02</div>
-        <div class="num-body">
-          <h4>Review criteria</h4>
-          <p>A design–engineering pair reviews each proposal within one sprint cycle. The criteria: does it compose cleanly from existing tokens (no new hardcoded values), does it cover the three required use cases without over-engineering for hypothetical ones, and does it have a clear "not for" rule documented alongside the "when to use". A component that can't define what it's not for is not ready to ship.</p>
-        </div>
-      </div>
-      <div class="num-item">
-        <div class="num-n">03</div>
-        <div class="num-body">
-          <h4>Deprecation process</h4>
-          <p>When a component is superseded or retired, it gets a deprecation notice in the docs and a console warning in code for one full sprint — two weeks minimum. Engineering gets that window to migrate. After that, it's removed from the library entirely. No zombie components. No "deprecated but still works" code that new engineers discover and copy. The system stays honest.</p>
-        </div>
+      <div class="principle-cell">
+        <div class="principle-cell__n">0</div>
+        <div class="principle-cell__title">Tribal knowledge required</div>
+        <div class="principle-cell__desc">Every constraint, exception, and composition rule lives in a spec file.</div>
       </div>
     </div>
   </div>
@@ -1047,9 +648,9 @@
   <div class="sblk reveal" style="padding-bottom: 56px;">
     <h2 class="sblk-head">Retrospective</h2>
     <div class="sblk-body">
-      <p>The hardest problem in design systems is adoption, not construction. You can build a perfect library and watch engineers continue to write their own CSS because the barrier to using the system is higher than the barrier to doing it themselves. The thing that moved adoption wasn't documentation — it was making the happy path automatic. Code snippets in every component's docs page. Figma components that auto-populate real code in Dev Mode via Code Connect. An onboarding guide that got a new engineer to their first correct component in under ten minutes.</p>
-      <p>The token naming decision I'd revisit: I named tokens from a designer's perspective, which meant some semantic names were intuitive in Figma but awkward in code. <code>color-text-secondary</code> reads clearly in a component spec; it reads less clearly when you're deciding whether a table cell value or a metadata label counts as "secondary". Involving engineers in the naming contract earlier — treating it as a shared vocabulary, not a designer hand-off — would have closed that gap in the first version instead of the second.</p>
-      <p>The other gap was version discipline. In the first two months the system grew fast enough that components changed their APIs without a clear migration path for existing usages. That created friction the governance model was later designed to prevent — but the governance model came after the pain, not before. If I ran this again I'd write the deprecation process on day one, even before the first component ships.</p>
+      <p>The technical mapping took time, but it was tractable. Every token either had a direct equivalent, a close approximate, or a gap that needed a new extension. The hard part was sitting across from a senior engineer and saying: "The shadcn variable you've been using for this for two years is not semantically accurate, and here's why it matters." Designers and engineers have been working around each other's naming systems since the beginning of collaborative software development. AI doesn't make this easier, it makes the consequences of avoiding it larger. When a machine produces ten components an hour, every ambiguity in the token system multiplies.</p>
+      <p>If I were starting again, I would begin with the naming convention, not the audit. The convention is the foundation everything else is built on. Discovering it in week five, after already doing the audit, meant we had to retroactively rename a significant portion of the work. Build the dictionary first. Then count the words.</p>
+      <p><strong>The mapping document is not finished.</strong> It is now a living file maintained by the design systems team. Every new component adds rows. Every new surface adds tokens. The work is ongoing precisely because it is valuable, and it is valuable precisely because we stopped treating it as admin and started treating it as design.</p>
     </div>
   </div>
 
