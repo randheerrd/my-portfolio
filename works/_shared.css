@@ -242,7 +242,7 @@ body.menu-open .menu-panel {
 
 @media (max-width: 809px) {
   .page { padding: 0 20px 0; }
-  .site-nav { padding: 24px 20px; }
+  .site-nav { height: 80px; padding: 0 20px; }
   .menu-panel { right: 20px; width: calc(100vw - 40px); max-width: 240px; }
   .doc-hero  { padding-top: 120px; }
   .doc-title { font-size: 32px; }
