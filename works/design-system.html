@@ -3,51 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <meta name="description" content="attention·ui | Case Study by Randheer Kumar">
-  <title>attention·ui | Randheer Kumar</title>
+  <meta name="description" content="Attention Design System | Case Study by Randheer Kumar">
+  <title>Attention Design System | Randheer Kumar</title>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
   <style>
     .page { margin: 0 auto; max-width: 960px; }
 
-    /* ── Ant Design mapping table ── */
+    /* ── Body text helpers ── */
+    .sblk-body { line-height: 1.65; }
+    .sblk-body p + p { margin-top: 14px; }
+    .sblk-body.muted { color: var(--color-text-secondary); }
+    .sblk-body.muted strong { color: var(--color-text-primary); font-weight: 500; }
+    .num-body p { color: var(--color-text-secondary); line-height: 1.65; }
+    .num-body strong { color: var(--color-text-primary); font-weight: 500; }
+
+    /* ════════════════════════════════════
+       OUTCOME STRIP — dark, 4 big numbers
+    ════════════════════════════════════ */
+    .outcome-strip { background: var(--color-text-primary); border: 1px solid var(--color-text-primary); margin-top: 28px; display: grid; grid-template-columns: repeat(4,1fr); overflow: hidden; }
+    .outcome-item { padding: 40px 28px; border-right: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 10px; }
+    .outcome-item:last-child { border-right: none; }
+    .outcome-item__n { font-size: 42px; font-weight: 500; color: #fff; line-height: 1; }
+    .outcome-item__label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.35); }
+    .outcome-item__desc { font-size: 11px; color: rgba(255,255,255,.45); line-height: 1.65; }
+
+    /* ════════════════════════════════════
+       MINI PRODUCT MOCKUP
+    ════════════════════════════════════ */
+    .product-mock { border: 1px solid var(--color-border); margin-top: 36px; overflow: hidden; }
+    .product-mock__topbar { background: #022c22; padding: 0 18px; height: 44px; display: flex; align-items: center; gap: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .product-mock__logo { font-size: 13px; font-weight: 500; color: #fff; letter-spacing: -.01em; flex-shrink: 0; }
+    .product-mock__dot { width: 6px; height: 6px; background: #065f46; margin: 0 12px; flex-shrink: 0; }
+    .product-mock__nav { display: flex; gap: 0; }
+    .product-mock__nav-item { font-size: 11px; color: rgba(255,255,255,.35); padding: 0 14px; height: 44px; display: flex; align-items: center; cursor: default; }
+    .product-mock__nav-item--active { color: rgba(255,255,255,.9); border-bottom: 2px solid #10b981; }
+    .product-mock__topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .product-mock__avatar-sm { width: 26px; height: 26px; border-radius: 50%; background: #065f46; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; font-weight: 500; }
+    .product-mock__content { background: #f8fafc; padding: 24px; }
+    .product-mock__page-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+    .product-mock__page-title { font-size: 17px; font-weight: 500; color: #022c22; margin-bottom: 3px; }
+    .product-mock__page-sub { font-size: 12px; color: #64748b; }
+    .product-mock__actions { display: flex; gap: 8px; align-items: center; }
+    .product-mock__btn-primary { font-size: 11px; padding: 7px 14px; background: #065f46; color: #fff; border: none; border-radius: 6px; cursor: default; }
+    .product-mock__btn-secondary { font-size: 11px; padding: 7px 14px; background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 6px; cursor: default; }
+    .product-mock__stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 16px; }
+    .product-mock__stat { background: #fff; border: 1px solid #e2e8f0; padding: 14px 16px; border-radius: 6px; }
+    .product-mock__stat-label { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: #94a3b8; margin-bottom: 8px; display: block; }
+    .product-mock__stat-val { font-size: 22px; font-weight: 500; color: #022c22; font-family: 'SF Mono', 'Fira Code', monospace; line-height: 1; display: block; margin-bottom: 4px; }
+    .product-mock__stat-delta { font-size: 10px; color: #065f46; font-family: 'SF Mono', monospace; }
+    .product-mock__stat-delta--neg { color: #c0392b; }
+    .product-mock__table-wrap { background: #fff; border: 1px solid #e2e8f0; overflow: hidden; border-radius: 6px; }
+    .product-mock__table-head { display: grid; grid-template-columns: 2fr 90px 90px 80px 80px; padding: 9px 16px; background: #f8fafc; border-bottom: 1px solid #f1f5f9; gap: 12px; }
+    .product-mock__table-head span { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: #94a3b8; }
+    .product-mock__table-row { display: grid; grid-template-columns: 2fr 90px 90px 80px 80px; padding: 11px 16px; border-top: 1px solid #f8fafc; gap: 12px; align-items: center; }
+    .product-mock__table-row:hover { background: #f8fafc; }
+    .product-mock__co { display: flex; align-items: center; gap: 9px; }
+    .product-mock__avatar { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; color: #fff; flex-shrink: 0; }
+    .product-mock__co-name { font-size: 12px; font-weight: 500; color: #0f172a; }
+    .product-mock__co-sector { font-size: 10px; color: #94a3b8; }
+    .product-mock__badge { font-size: 9px; padding: 2px 8px; border-radius: 4px; border: 1px solid; display: inline-flex; }
+    .product-mock__badge--active { color: #065f46; border-color: #a7f3d0; background: #ecfdf5; }
+    .product-mock__badge--pending { color: #92400e; border-color: #fde68a; background: #fffbeb; }
+    .product-mock__badge--seed { color: #5b21b6; border-color: #ddd6fe; background: #f5f3ff; }
+    .product-mock__num { font-size: 12px; font-family: 'SF Mono', monospace; color: #0f172a; }
+    .product-mock__num--positive { color: #065f46; }
+    .product-mock__num--muted { color: #94a3b8; }
+    .product-mock__caption { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); text-align: center; padding: 10px; background: #f5f5f5; border-top: 1px solid var(--color-border); }
+
+    /* ════════════════════════════════════
+       DARK INSIGHT CARD
+    ════════════════════════════════════ */
+    .insight { background: var(--color-text-primary); padding: 40px 44px; margin-top: 28px; }
+    .insight__label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.25); margin-bottom: 18px; }
+    .insight__text { font-size: 20px; color: #fff; line-height: 1.6; font-weight: 400; max-width: 600px; }
+    .insight__text strong { color: #34d399; font-weight: 500; }
+
+    /* ════════════════════════════════════
+       TYPE SCALE SPECIMEN
+    ════════════════════════════════════ */
+    .type-scale { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .type-row { display: grid; grid-template-columns: 120px 1fr auto; border-top: 1px solid var(--color-border); align-items: baseline; padding: 16px 20px; gap: 24px; background: #fff; }
+    .type-row:first-child { border-top: none; }
+    .type-row--alt { background: #fafafa; }
+    .type-row__meta { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .type-row__specimen { color: var(--color-text-primary); }
+    .type-row__spec { font-size: 10px; font-family: 'SF Mono', monospace; color: var(--color-text-secondary); white-space: nowrap; text-align: right; }
+
+    /* ════════════════════════════════════
+       BEFORE/AFTER ENTROPY STRIP
+    ════════════════════════════════════ */
+    .chaos-before { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .chaos-before__head { padding: 10px 20px 10px; background: #f5f5f5; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; }
+    .chaos-before__label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .chaos-before__count { font-size: 10px; font-family: 'SF Mono', monospace; color: var(--color-text-secondary); }
+    .chaos-swatches { padding: 16px 20px; background: #fff; display: flex; flex-wrap: wrap; gap: 4px; }
+    .csw { width: 22px; height: 22px; flex-shrink: 0; }
+    .chaos-before__divider { border-top: 1px solid var(--color-border); padding: 10px 20px; background: #f5f5f5; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); display: flex; align-items: center; justify-content: space-between; }
+    .order-swatches { padding: 16px 20px; background: #fff; display: flex; gap: 4px; flex-wrap: wrap; }
+    .osw { height: 48px; flex: 1; min-width: 40px; }
+
+    /* ════════════════════════════════════
+       TOKEN MAPPING TABLE
+    ════════════════════════════════════ */
     .map-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
-    .map-row { display: grid; grid-template-columns: 170px 170px 90px 1fr; align-items: start; padding: 12px 20px; border-top: 1px solid var(--color-border); gap: 16px; }
+    .map-row { display: grid; grid-template-columns: 220px 160px 1fr; align-items: start; padding: 12px 20px; border-top: 1px solid var(--color-border); gap: 16px; }
     .map-row:first-child { border-top: none; }
     .map-row--header { background: #f5f5f5; }
     .map-row--header span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
     .map-cell--ant { font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-secondary); line-height: 1.6; }
     .map-cell--ours { font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-primary); font-weight: 500; line-height: 1.6; }
-    .map-cell--val { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-secondary); line-height: 1.6; }
-    .map-cell--intent { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+    .map-cell--val { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; display: flex; align-items: center; gap: 8px; }
+    .map-swatch { width: 14px; height: 14px; flex-shrink: 0; border: 1px solid rgba(0,0,0,.08); display: inline-block; }
 
-    /* ── Token table ── */
-    .token-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
-    .token-row { display: grid; grid-template-columns: 180px 120px 1fr; align-items: center; padding: 14px 20px; border-top: 1px solid var(--color-border); gap: 24px; }
-    .token-row:first-child { border-top: none; }
-    .token-row--header { background: transparent; }
-    .token-row--header span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
-    .token-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); font-family: 'SF Mono', 'Fira Code', monospace; }
-    .token-swatch { width: 28px; height: 28px; border: 1px solid var(--color-border); flex-shrink: 0; }
-    .token-value { font-size: 12px; color: var(--color-text-secondary); font-family: 'SF Mono', 'Fira Code', monospace; }
-    .token-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
-
-    /* ── Component grid ── */
-    .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
-    .comp-cell { padding: 24px 20px; background: var(--color-white); display: flex; flex-direction: column; gap: 8px; }
-    .comp-cell__name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
-    .comp-cell__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
-    .comp-cell__tag { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
-
-    /* ── Principle / stat cards ── */
+    /* ════════════════════════════════════
+       3-COL STAT GRID
+    ════════════════════════════════════ */
     .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
     .principle-cell { padding: 28px 22px; background: var(--color-white); display: flex; flex-direction: column; gap: 10px; }
     .principle-cell__n { font-size: 32px; font-weight: 500; color: var(--color-border); line-height: 1; }
     .principle-cell__title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
     .principle-cell__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
 
-    /* ── AI pipeline ── */
+    /* ════════════════════════════════════
+       AI PIPELINE FLOW
+    ════════════════════════════════════ */
     .ai-flow { display: flex; align-items: stretch; margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
     .ai-step { flex: 1; padding: 20px 18px; background: var(--color-white); display: flex; flex-direction: column; gap: 6px; }
     .ai-step + .ai-step { border-left: 1px solid var(--color-border); }
@@ -59,17 +140,21 @@
     .ai-step--highlight .ai-step__label { color: #fff; }
     .ai-step--highlight .ai-step__note { color: rgba(255,255,255,.6); }
 
-    /* ── Comparison rows ── */
+    /* ════════════════════════════════════
+       COMPARISON TABLE
+    ════════════════════════════════════ */
     .compare-table { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
-    .compare-row { display: grid; grid-template-columns: 160px 1fr 1fr; border-top: 1px solid var(--color-border); }
+    .compare-row { display: grid; grid-template-columns: 180px 1fr 1fr; border-top: 1px solid var(--color-border); }
     .compare-row:first-child { border-top: none; }
     .compare-row--header .compare-cell { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); padding: 12px 16px; }
     .compare-cell { padding: 14px 16px; font-size: 13px; line-height: 1.5; }
     .compare-cell:first-child { font-size: 12px; color: var(--color-text-secondary); border-right: 1px solid var(--color-border); }
-    .compare-cell--bad { color: var(--color-text-secondary); border-right: 1px solid var(--color-border); }
-    .compare-cell--good { color: var(--color-text-primary); font-weight: 500; }
+    .compare-cell--bad { color: var(--color-text-secondary); border-right: 1px solid var(--color-border); font-size: 13px; }
+    .compare-cell--good { color: var(--color-text-primary); font-weight: 500; font-size: 13px; }
 
-    /* ── Token layer architecture ── */
+    /* ════════════════════════════════════
+       TOKEN LAYER ARCHITECTURE
+    ════════════════════════════════════ */
     .tok-arch { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
     .tok-layer { padding: 20px 24px; }
     .tok-layer + .tok-layer { border-top: 1px solid var(--color-border); }
@@ -93,12 +178,29 @@
     .tok-arch__connector { padding: 6px 24px; background: var(--color-border); display: flex; align-items: center; gap: 8px; }
     .tok-arch__connector span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
 
-    /* ── Component anatomy ── */
+    /* ════════════════════════════════════
+       NAMING CONVENTION BRIDGE
+    ════════════════════════════════════ */
+    .naming-bridge { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .naming-bridge__header { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; background: #f5f5f5; border-bottom: 1px solid var(--color-border); }
+    .naming-bridge__col-head { padding: 10px 16px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .naming-bridge__col-head--arrow { border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; padding: 0; }
+    .naming-bridge__row { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; border-top: 1px solid var(--color-border); align-items: center; }
+    .naming-cell { padding: 13px 16px; font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; line-height: 1.5; }
+    .naming-cell--figma { color: var(--color-text-secondary); background: #fafafa; }
+    .naming-cell--sem { color: var(--color-text-primary); font-weight: 500; background: #fff; }
+    .naming-cell--ant { color: var(--color-text-secondary); background: #fafafa; }
+    .naming-cell--arrow { background: #f5f5f5; border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--color-text-secondary); padding: 0; }
+
+    /* ════════════════════════════════════
+       COMPONENT ANATOMY
+    ════════════════════════════════════ */
     .anatomy { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
     .anatomy__stage { padding: 48px 32px; background: #f7f7f7; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .demo-btn { display: inline-flex; align-items: center; padding: 10px 20px; background: var(--color-text-primary); color: #fff; font-family: 'Switzer',sans-serif; font-size: 14px; font-weight: 400; border: none; cursor: default; }
-    .demo-btn--ghost { background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-text-primary); }
-    .demo-badge { display: inline-flex; align-items: center; padding: 4px 10px; font-family: 'Switzer',sans-serif; font-size: 11px; font-weight: 400; border: 1px solid var(--color-border); color: var(--color-text-secondary); cursor: default; }
+    .demo-btn { display: inline-flex; align-items: center; padding: 8px 20px; background: #065f46; color: #fff; font-family: 'Switzer',sans-serif; font-size: 13px; font-weight: 400; border: none; cursor: default; border-radius: 6px; }
+    .demo-btn--ghost { background: transparent; color: #065f46; border: 1px solid #065f46; }
+    .demo-btn--secondary { background: transparent; color: #0f172a; border: 1px solid #e2e8f0; }
+    .demo-badge { display: inline-flex; align-items: center; padding: 2px 8px; font-family: 'Switzer',sans-serif; font-size: 11px; border: 1px solid #e2e8f0; color: #64748b; cursor: default; border-radius: 4px; }
     .anatomy__grid { display: grid; grid-template-columns: repeat(3,1fr); }
     .anatomy__prop { padding: 16px 20px; border-top: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
     .anatomy__prop:nth-child(3n) { border-right: none; }
@@ -106,7 +208,9 @@
     .anatomy__prop-token { font-size: 12px; font-weight: 500; color: var(--color-text-primary); font-family: 'SF Mono',monospace; margin-bottom: 3px; }
     .anatomy__prop-val { font-size: 11px; color: var(--color-text-secondary); font-family: 'SF Mono',monospace; }
 
-    /* ── What AI sees ── */
+    /* ════════════════════════════════════
+       AI SEES
+    ════════════════════════════════════ */
     .ai-sees { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); overflow: hidden; }
     .ai-sees__col { background: #fff; display: flex; flex-direction: column; }
     .ai-sees__head { padding: 12px 18px; border-bottom: 1px solid var(--color-border); }
@@ -120,36 +224,78 @@
     .ai-sees__result { padding: 14px 18px; border-top: 1px solid var(--color-border); font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
     .ai-sees__result strong { color: var(--color-text-primary); display: block; margin-bottom: 2px; font-size: 12px; }
 
-    /* ── Typography hierarchy: match other case studies ── */
-    .sblk-body { line-height: 1.65; }
-    .sblk-body.muted { color: var(--color-text-secondary); }
-    .sblk-body.muted strong { color: var(--color-text-primary); font-weight: 500; }
-    .num-body p { color: var(--color-text-secondary); line-height: 1.65; }
-    .num-body strong { color: var(--color-text-primary); font-weight: 500; }
-    .lede { font-size: 15px; color: var(--color-text-secondary); line-height: 1.75; margin-top: 24px; }
-    .lede strong { color: var(--color-text-primary); font-weight: 500; }
+    /* ════════════════════════════════════
+       FIDELITY BAR CHART
+    ════════════════════════════════════ */
+    .fidelity-chart { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .fidelity-chart__head { display: grid; grid-template-columns: 140px 1fr 1fr; padding: 10px 20px; background: #f5f5f5; border-bottom: 1px solid var(--color-border); gap: 16px; }
+    .fidelity-chart__head span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .fid-row { display: grid; grid-template-columns: 140px 1fr 1fr; padding: 12px 20px; border-top: 1px solid var(--color-border); gap: 16px; align-items: center; }
+    .fid-label { font-size: 12px; color: var(--color-text-secondary); }
+    .fid-bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .fid-bar-bg { flex: 1; background: #f5f5f5; height: 8px; position: relative; border: 1px solid var(--color-border); }
+    .fid-bar-fill { height: 100%; background: var(--color-border); }
+    .fid-bar-fill--good { background: #065f46; }
+    .fid-pct { font-size: 12px; font-family: 'SF Mono', monospace; color: var(--color-text-secondary); white-space: nowrap; min-width: 36px; text-align: right; }
+    .fid-pct--good { color: var(--color-text-primary); font-weight: 500; }
 
-    /* ── Token → intent chain ── */
-    .intent-chain { margin-top: 28px; border: 1px solid var(--color-border); overflow: hidden; }
-    .intent-row { display: grid; grid-template-columns: 28px 110px 190px 1fr; align-items: center; padding: 12px 20px; border-top: 1px solid var(--color-border); gap: 20px; }
-    .intent-row:first-child { border-top: none; }
-    .intent-row--head { background: #f5f5f5; }
-    .intent-row--head span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
-    .intent-swatch { width: 28px; height: 28px; border: 1px solid rgba(0,0,0,.08); flex-shrink: 0; }
-    .intent-raw { font-size: 11px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-secondary); }
-    .intent-name { font-size: 12px; font-family: 'SF Mono', 'Fira Code', monospace; color: var(--color-text-primary); font-weight: 500; }
-    .intent-use { font-size: 12px; color: var(--color-text-secondary); line-height: 1.55; }
+    /* ════════════════════════════════════
+       GENERATION TIMELINE
+    ════════════════════════════════════ */
+    .gen-timeline { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .gen-node { padding: 28px 22px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+    .gen-node--dead { background: #f5f5f5; }
+    .gen-node--live { background: var(--color-text-primary); }
+    .gen-node__era { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .gen-node--live .gen-node__era { color: rgba(255,255,255,.4); }
+    .gen-node__name { font-size: 20px; font-weight: 500; color: var(--color-text-primary); line-height: 1.2; }
+    .gen-node--dead .gen-node__name { color: #aaa; }
+    .gen-node--live .gen-node__name { color: #fff; }
+    .gen-node__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.65; }
+    .gen-node--live .gen-node__desc { color: rgba(255,255,255,.5); }
+    .gen-node__tag { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; padding: 3px 8px; border: 1px solid; display: inline-flex; align-self: flex-start; margin-top: 4px; }
+    .gen-node .gen-node__tag { border-color: var(--color-border); color: var(--color-text-secondary); }
+    .gen-node--dead .gen-node__tag { border-color: #ddd; color: #bbb; }
+    .gen-node--live .gen-node__tag { border-color: rgba(255,255,255,.18); color: rgba(255,255,255,.45); }
+
+    /* ════════════════════════════════════
+       FOUNDATION PALETTE
+    ════════════════════════════════════ */
+    .palette-spec { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .palette-spec__head { padding: 12px 20px; background: #f5f5f5; border-bottom: 1px solid var(--color-border); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); }
+    .palette-ramp { display: flex; border-bottom: 1px solid var(--color-border); }
+    .palette-ramp:last-child { border-bottom: none; }
+    .pal-chip { flex: 1; }
+    .pal-chip__color { height: 56px; }
+    .pal-chip__meta { padding: 8px; background: #fff; border-top: 1px solid var(--color-border); border-right: 1px solid var(--color-border); }
+    .pal-chip:last-child .pal-chip__meta { border-right: none; }
+    .pal-chip__name { font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-secondary); display: block; margin-bottom: 2px; }
+    .pal-chip__hex { font-size: 9px; font-family: 'SF Mono', monospace; color: var(--color-text-secondary); display: block; }
+
+    /* ════════════════════════════════════
+       2×2 IMPACT GRID
+    ════════════════════════════════════ */
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .impact-cell { padding: 36px 32px; background: var(--color-white); display: flex; flex-direction: column; gap: 12px; }
+    .impact-cell__n { font-size: 48px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+    .impact-cell__title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .impact-cell__desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
+
+    /* ── Button chaos strip ── */
+    .btn-chaos { border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .btn-chaos__head { padding: 10px 20px; background: #f5f5f5; border-bottom: 1px solid var(--color-border); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-secondary); display: flex; justify-content: space-between; }
+    .btn-chaos__stage { padding: 28px 24px; background: #fff; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .chaos-btn { display: inline-flex; align-items: center; padding: 8px 16px; font-family: 'Switzer', sans-serif; font-size: 13px; cursor: default; }
 
     @media (max-width: 809px) {
-      .comp-grid { grid-template-columns: 1fr; }
+      .outcome-strip { grid-template-columns: 1fr 1fr; }
+      .outcome-item:nth-child(2) { border-right: none; }
       .principle-grid { grid-template-columns: 1fr; }
-      .token-row { grid-template-columns: 1fr 80px; }
-      .token-row .token-desc { display: none; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .gen-timeline { grid-template-columns: 1fr; }
       .map-row { grid-template-columns: 1fr 1fr; }
-      .map-row .map-cell--ant { display: none; }
       .map-row .map-cell--val { display: none; }
-      .map-row--header span:first-child { display: none; }
-      .map-row--header span:nth-child(3) { display: none; }
+      .map-row--header span:last-child { display: none; }
       .ai-flow { flex-direction: column; }
       .ai-step + .ai-step { border-left: none; border-top: 1px solid var(--color-border); }
       .compare-row { grid-template-columns: 1fr 1fr; }
@@ -158,9 +304,20 @@
       .anatomy__prop:nth-child(3n) { border-right: 1px solid var(--color-border); }
       .anatomy__prop:nth-child(2n) { border-right: none; }
       .ai-sees { grid-template-columns: 1fr; }
-      .intent-row { grid-template-columns: 28px 1fr; }
-      .intent-row .intent-name { display: none; }
-      .intent-row--head span:nth-child(3) { display: none; }
+      .naming-bridge__header,.naming-bridge__row { grid-template-columns: 1fr 32px 1fr; }
+      .naming-cell--ant,.naming-bridge__col-head:last-child,.naming-bridge__col-head--arrow:last-of-type { display: none; }
+      .fidelity-chart__head,.fid-row { grid-template-columns: 100px 1fr; }
+      .fidelity-chart__head span:last-child,.fid-row .fid-bar-wrap:last-child { display: none; }
+      .palette-ramp { flex-wrap: wrap; }
+      .pal-chip { min-width: 33%; }
+      .product-mock__stats { grid-template-columns: 1fr 1fr; }
+      .product-mock__table-head,.product-mock__table-row { grid-template-columns: 2fr 80px 70px; }
+      .product-mock__table-head span:nth-child(4),.product-mock__table-head span:nth-child(5),
+      .product-mock__table-row > *:nth-child(4),.product-mock__table-row > *:nth-child(5) { display: none; }
+      .insight { padding: 28px 24px; }
+      .insight__text { font-size: 16px; }
+      .type-row { grid-template-columns: 90px 1fr; }
+      .type-row__spec { display: none; }
     }
   </style>
 </head>
@@ -197,403 +354,672 @@
 
   <!-- ── Hero ── -->
   <header class="doc-hero reveal">
-    <h1 class="doc-title">attention·ui</h1>
-    <p class="doc-sub">A Figma shared library that thinks in foreground and background. A shadcn-based frontend library with its own variable names. And a custom semantic bridge built in between, so a designer, an engineer, and an AI agent all speak the same language without a meeting to translate.</p>
-    <p class="doc-sub2">"You are not building for AI. You are building for legibility. AI is just the most demanding reader you will ever have."</p>
+    <h1 class="doc-title">Attention Design System</h1>
+    <p class="doc-sub">From a mobile system stretched onto a web MVP in one month, to a three-layer token architecture connecting Figma Variables to semantic tokens to Ant Design, engineered so that designers, engineers, and AI coding tools all read design intent in one shared language.</p>
+    <p class="doc-sub2">"Build a system that is visually distinct, native to designers in Figma, native to engineers in Ant Design, and unambiguous enough that an AI reading either side reconstructs the same intent."</p>
   </header>
 
   <!-- ── Meta ── -->
   <div class="meta-grid reveal">
     <div>
       <div class="meta-lbl">Role</div>
-      <div class="meta-val">Staff Product Designer</div>
+      <div class="meta-val">Staff Product Designer, System Owner</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Company</div>
+      <div class="meta-val">Synaptic / PortfolioIQ</div>
     </div>
     <div>
       <div class="meta-lbl">Duration</div>
-      <div class="meta-val">13 weeks</div>
+      <div class="meta-val">2 years, 3 generations</div>
     </div>
     <div>
       <div class="meta-lbl">Team</div>
-      <div class="meta-val">2 Designers, 3 Frontend Engineers</div>
-    </div>
-    <div>
-      <div class="meta-lbl">Tools</div>
-      <div class="meta-val">Figma, CSS, Claude Code</div>
+      <div class="meta-val">3 Designers, DM, FE Engineers, PMs</div>
     </div>
   </div>
 
-  <!-- ── Introduction ── -->
+  <!-- ★ GRAPHIC: Outcome strip -->
+  <div class="outcome-strip reveal">
+    <div class="outcome-item">
+      <div class="outcome-item__n">95–98%</div>
+      <div class="outcome-item__label">AI generation fidelity</div>
+      <div class="outcome-item__desc">Design-accurate pages from a single Claude Code prompt</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-item__n">1 day</div>
+      <div class="outcome-item__label">Feature build time</div>
+      <div class="outcome-item__desc">Down from multi-day engineering builds</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-item__n">3 → 1</div>
+      <div class="outcome-item__label">Libraries consolidated</div>
+      <div class="outcome-item__desc">One governed system replacing three competing ones</div>
+    </div>
+    <div class="outcome-item">
+      <div class="outcome-item__n">100%</div>
+      <div class="outcome-item__label">Designers shipping code</div>
+      <div class="outcome-item__desc">Every designer and analyst, direct to production</div>
+    </div>
+  </div>
+
+  <!-- ── TL;DR ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Introduction</h2>
+    <h2 class="sblk-head">TL;DR</h2>
     <div class="sblk-body muted">
-      <p>When I joined the team, attention·ui existed in name only. There was a Figma file called "Design System," a <code>components/</code> folder in the codebase, and a mutual understanding between designers and engineers that had never been written down.</p>
-      <p>Designers named tokens by visual appearance. Developers named variables by position. Neither was wrong. But when an AI coding agent sat between them, and by 2025, there was always an AI coding agent, it had to pick one language. And it guessed. Badly. Consistently.</p>
-      <p><strong>The brief I gave myself: build a design system that a new engineer, a new designer, or an AI agent could read on day one and produce correct output. No tribal knowledge required.</strong></p>
+      <p>I inherited a mobile-only design system stretched onto a web product under a one-month MVP deadline, watched it collapse under its own inconsistency, and rebuilt it three times. Each failure taught something the next version used. The final version connects Figma Variables through a semantic contract layer to Ant Design, with one unambiguous vocabulary that both humans and AI coding tools consume directly.</p>
+      <p><strong>The bottleneck shifted from implementation to product thinking. That is what a design system is supposed to buy an organisation.</strong></p>
     </div>
   </div>
 
-  <!-- ── The core challenge ── -->
+  <!-- ── Part 1: The Problem ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">The Core Challenge</h2>
+    <h2 class="sblk-head">The Problem</h2>
     <div class="sblk-body">
-      <p>Every colour decision lived in three places simultaneously: a Figma shared library that used a foreground/background mental model, a frontend component library built on shadcn with its own CSS variable conventions, and, in between, whatever tribal knowledge the team had developed to reconcile them. That middle layer was entirely in our heads. When an AI agent joined the workflow, it had no access to it.</p>
-      <p>shadcn has no concept of <code>text-tertiary</code>, <code>icon-secondary</code>, or <code>color-sidebar-canvas</code>. Figma's foreground/background model doesn't distinguish text from icon. The project was to make the middle layer explicit, systematic, and documented, to name every element role explicitly, giving both the designer and the AI agent the vocabulary they needed.</p>
+      <p>Tuxedo, Synaptic's design system, began as a mobile-only system. There was never a web product on the roadmap when I built it. Then an EIR pitched PortfolioIQ and leadership committed to a working MVP at SuperReturn in London, roughly one month away. Three designers, one month, zero review capacity. We made the right call: speed over consistency. Four months later, the debt came due from three directions simultaneously.</p>
     </div>
-  </div>
 
-  <!-- ── Phase 01: Audit ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Phase 01: Audit &amp; Discovery <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 1–3</span></h2>
-    <div class="sblk-body">
-      <p>The first three weeks were not glamorous. I spent them in spreadsheets, not Figma. The job was to count, every unique colour value, every spacing inconsistency, every component that existed in the design file but not in code, and vice versa.</p>
-      <p>What I found was a system that had grown organically from the outside in. The result was a codebase where the same border colour appeared under fourteen different variable names, and the Figma file had twice as many component variants as the frontend had implementations.</p>
-    </div>
-    <div class="principle-grid">
-      <div class="principle-cell">
-        <div class="principle-cell__n">847</div>
-        <div class="principle-cell__title">Unique hex values</div>
-        <div class="principle-cell__desc">Counted directly in the codebase, with no semantic grouping behind any of them.</div>
+    <!-- ★ GRAPHIC: Button chaos -->
+    <div class="btn-chaos reveal">
+      <div class="btn-chaos__head">
+        <span>Before: 8+ button variants in production — no canonical answer</span>
+        <span>every feature added one more</span>
       </div>
-      <div class="principle-cell">
-        <div class="principle-cell__n">14</div>
-        <div class="principle-cell__title">Names for one border colour</div>
-        <div class="principle-cell__desc">The same hex value, referenced by fourteen different variable names across the codebase.</div>
+      <div class="btn-chaos__stage">
+        <button class="chaos-btn" style="background:#0f172a;color:#fff;border:none;">Primary</button>
+        <button class="chaos-btn" style="background:transparent;color:#0f172a;border:1px solid #0f172a;">Secondary</button>
+        <button class="chaos-btn" style="background:transparent;color:#0f172a;border:none;text-decoration:underline;padding-left:0;">Link</button>
+        <button class="chaos-btn" style="background:transparent;color:#0f172a;border:1px solid #cbd5e1;">Outline</button>
+        <button class="chaos-btn" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;">Ghost</button>
+        <button class="chaos-btn" style="background:transparent;color:#64748b;border:none;font-size:12px;">Borderless</button>
+        <button class="chaos-btn" style="background:#0f172a;color:#fff;border:none;font-size:11px;padding:6px 12px;">Small primary</button>
+        <button class="chaos-btn" style="background:transparent;color:#0f172a;border:2px solid #0f172a;">Outline heavy</button>
+        <button class="chaos-btn" style="background:#e2e8f0;color:#0f172a;border:none;">Subtle</button>
       </div>
-      <div class="principle-cell">
-        <div class="principle-cell__n">0</div>
-        <div class="principle-cell__title">Semantic token layer</div>
-        <div class="principle-cell__desc">Neither Figma nor code had one. Every translation between them happened in someone's head.</div>
-      </div>
-    </div>
-    <div class="sblk-body" style="margin-top: 24px;">
-      <p>The most revealing finding was not the number of hard-coded values. It was that the Figma file and the codebase had diverged so far that no one could say with confidence which was correct. The audit produced one output that mattered: a decision to treat this as a naming problem, not a visual problem. What was broken was the contract, the shared vocabulary that would let both sides of the team, and eventually AI tools, speak precisely about the same things.</p>
-    </div>
-    <div class="quote-blk reveal" style="margin-top: 28px;">
-      <p>"The problem is not the components. It is the contract. Fixing the visuals without fixing the naming is painting over structural damp."</p>
-    </div>
-  </div>
-
-  <!-- ── Phase 02: Token Architecture ── -->
-  <div class="sblk reveal">
-    <h2 class="sblk-head">Phase 02: Token Architecture <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 4–7</span></h2>
-    <div class="sblk-body">
-      <p>The token architecture was the load-bearing decision of the entire project. Get this wrong and every component built on top would inherit the mistake. We settled on three layers, each with a different audience: primitives are for designers reasoning about the raw palette, semantics are for the system itself, and component tokens are the public API that engineers and AI agents actually consume.</p>
     </div>
 
     <div class="num-list" style="margin-top: 28px;">
       <div class="num-item">
         <div class="num-n">01</div>
         <div class="num-body">
-          <h4>Figma's foreground/background model</h4>
-          <p>The Figma shared library organises everything around a single conceptual axis: what is behind the element (background) and what is above it (foreground). Elegant for a small team that shares a mental model. Ambiguous the moment a second designer joins, or an AI agent tries to distinguish a card surface from a page canvas.</p>
+          <h4>Engineering debt</h4>
+          <p>Two separate libraries to maintain. <strong>Eight-plus button variants</strong> in production with no canonical answer. Every feature handoff produced new local components. Typography in three sizes — 12px, 13px, and 14px — coexisting with no governing rule.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">02</div>
         <div class="num-body">
-          <h4>One Figma token expands into four attention·ui tokens</h4>
-          <p>Figma's <code>foreground</code> covers everything from headlines to icon fills to placeholder text. attention·ui needed to distinguish all of these explicitly, because a component spec that says "use foreground" gives an AI agent no guidance on which sub-role to apply. We expanded every major Figma token category into a 3–5 level semantic hierarchy, text, icon, and border all followed the same pattern.</p>
+          <h4>Designer friction</h4>
+          <p>The component library was too narrow for web feature work, so building local variants felt justified at the time. Handoffs required long clarification cycles. Design intent did not survive the trip to code because there was no shared vocabulary to carry it.</p>
         </div>
       </div>
       <div class="num-item">
         <div class="num-n">03</div>
         <div class="num-body">
-          <h4>shadcn's gaps became deliberate extensions</h4>
-          <p>shadcn has no <code>icon</code> token, no <code>text-tertiary</code>. It treats text and icon as the same <code>--foreground</code>. Every role with no shadcn equivalent was added as a documented CSS variable extension, never papered over with a hard-coded value.</p>
+          <h4>Product perception</h4>
+          <p>The UI read as primitive: stark black-on-white, chunky forms, tables that failed basic scannability. Every page behaved differently. Founders, users, and stakeholders were all saying the same thing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ GRAPHIC: Dark insight -->
+    <div class="insight reveal">
+      <div class="insight__label">The reframe</div>
+      <p class="insight__text">A design system is a product, and its users are designers and engineers. Ours was failing both. Every previous fix attempt treated this as a design problem or an engineering problem. <strong>The failure was in the bridge.</strong></p>
+    </div>
+  </div>
+
+  <!-- ── Part 2: Folio ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Folio: The System That Never Shipped</h2>
+    <div class="sblk-body">
+      <p>Before Attention, there was Folio: my first serious attempt at a replacement. Full tokenization, complete component mapping, deep theming capability. The team loved it when I presented it. Then I was pulled onto an urgent investor-facing project. Folio never entered implementation. It quietly died in Figma's junk files. This honest failure belongs in the case study — it is where I actually learned how token systems work.</p>
+    </div>
+
+    <!-- ★ GRAPHIC: Generation timeline -->
+    <div class="gen-timeline reveal">
+      <div class="gen-node">
+        <div class="gen-node__era">Gen 1 — 2022–23</div>
+        <div class="gen-node__name">Tuxedo</div>
+        <div class="gen-node__desc">Mobile-only system stretched onto web. Shipped the MVP in one month. Planted the seed of every problem that followed.</div>
+        <span class="gen-node__tag">Shipped, then outgrown</span>
+      </div>
+      <div class="gen-node gen-node--dead">
+        <div class="gen-node__era">Gen 2 — 2023</div>
+        <div class="gen-node__name">Folio</div>
+        <div class="gen-node__desc">Full tokenization, deep theming, complete component mapping. Team loved it. I got pulled off the project. It never entered implementation.</div>
+        <span class="gen-node__tag">Designed, never shipped</span>
+      </div>
+      <div class="gen-node gen-node--live">
+        <div class="gen-node__era">Gen 3 — 2024–25</div>
+        <div class="gen-node__name">Attention</div>
+        <div class="gen-node__desc">Three-layer token architecture. Figma to theme.ts to Ant Design. Built for humans and AI tools alike. Adopted org-wide.</div>
+        <span class="gen-node__tag">Shipped, adopted, governed</span>
+      </div>
+    </div>
+
+    <div class="num-list" style="margin-top: 28px;">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Flexibility without engineering buy-in is prettier chaos</h4>
+          <p>Folio was designed for designers, in isolation from the people who would implement it. A system that engineering has no stake in is a presentation, not infrastructure.</p>
         </div>
       </div>
       <div class="num-item">
-        <div class="num-n">04</div>
+        <div class="num-n">02</div>
         <div class="num-body">
-          <h4>Naming convention: role first, always</h4>
-          <p>The hardest session in the entire project was a two-hour naming workshop with the frontend lead that produced 23 naming rules. The answer we landed on: a token's name starts with what it does, <code>color-action-primary</code>, not <code>primary-color-action</code>. Figma uses forward-slash group notation (<code>color/action/primary</code>); CSS uses hyphens (<code>--color-action-primary</code>). Same segments, same order, different separator, an AI reading either side can translate directly.</p>
+          <h4>A system without an owner dies</h4>
+          <p>The moment I left, Folio had no champion and no adoption path. The foundation was still wrong, so the product barely moved.</p>
         </div>
       </div>
-    </div>
-
-    <!-- Token layer diagram -->
-    <div class="tok-arch reveal">
-      <div class="tok-layer tok-layer--comp">
-        <div class="tok-layer__head">
-          <span class="tok-layer__badge">Component</span>
-          <span class="tok-layer__note">Scoped to one component, the AI-facing API</span>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>Keep the tuition receipts</h4>
+          <p>Folio never shipped, and Folio is why Attention did. Staff-level work is not a highlight reel, it is compounding judgment.</p>
         </div>
-        <div class="tok-chips">
-          <span class="tok-chip">btn-bg-default</span>
-          <span class="tok-chip">btn-text-default</span>
-          <span class="tok-chip">btn-radius</span>
-          <span class="tok-chip">sidebar-bg</span>
-          <span class="tok-chip">card-border</span>
-          <span class="tok-chip">input-focus-ring</span>
-        </div>
-      </div>
-      <div class="tok-arch__connector"><span>↓ consumes</span></div>
-      <div class="tok-layer tok-layer--sem">
-        <div class="tok-layer__head">
-          <span class="tok-layer__badge">Semantic</span>
-          <span class="tok-layer__note">Intent-named. Alias to primitives, what designers, engineers, and AI work with.</span>
-        </div>
-        <div class="tok-chips">
-          <span class="tok-chip">color-action-primary</span>
-          <span class="tok-chip">color-sidebar-canvas</span>
-          <span class="tok-chip">color-surface-default</span>
-          <span class="tok-chip">color-border-subtle</span>
-          <span class="tok-chip">color-text-secondary</span>
-          <span class="tok-chip">space-component-gap</span>
-        </div>
-      </div>
-      <div class="tok-arch__connector"><span>↓ references</span></div>
-      <div class="tok-layer tok-layer--prim">
-        <div class="tok-layer__head">
-          <span class="tok-layer__badge">Primitive</span>
-          <span class="tok-layer__note">Raw values. Never used directly in components.</span>
-        </div>
-        <div class="tok-chips">
-          <span class="tok-chip">blue-500</span>
-          <span class="tok-chip">navy-900</span>
-          <span class="tok-chip">emerald-400</span>
-          <span class="tok-chip">amber-500</span>
-          <span class="tok-chip">white-soft</span>
-          <span class="tok-chip">4 · 8 · 12 · 16 · 24 · 32 · 48</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mapping table -->
-    <div class="sblk-body" style="margin-top: 40px; max-width: 680px;">
-      <p>The table below is the artefact that made collaboration work. It lives in the design system repository alongside the Figma file and the CSS variables, the document I shared with the frontend team, new designers, and ultimately the AI coding agent as part of the system spec.</p>
-    </div>
-    <div class="map-table reveal">
-      <div class="map-row map-row--header">
-        <span>Figma variable</span>
-        <span>attention·ui token</span>
-        <span>Hex</span>
-        <span>shadcn / CSS var</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">background-canvas</span>
-        <span class="map-cell--ours">color-surface-canvas</span>
-        <span class="map-cell--val">#f8fafc</span>
-        <span class="map-cell--intent">--background</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">background</span>
-        <span class="map-cell--ours">color-surface-default</span>
-        <span class="map-cell--val">#ffffff</span>
-        <span class="map-cell--intent">--card</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">foreground</span>
-        <span class="map-cell--ours">color-text-primary</span>
-        <span class="map-cell--val">#0f172a</span>
-        <span class="map-cell--intent">--foreground</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">foreground-muted</span>
-        <span class="map-cell--ours">color-text-secondary</span>
-        <span class="map-cell--val">#475569</span>
-        <span class="map-cell--intent">--muted-foreground</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">foreground-subtle</span>
-        <span class="map-cell--ours">color-text-tertiary</span>
-        <span class="map-cell--val">#94a3b8</span>
-        <span class="map-cell--intent">--text-tertiary (extension)</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">icon-muted</span>
-        <span class="map-cell--ours">color-icon-secondary</span>
-        <span class="map-cell--val">#64748b</span>
-        <span class="map-cell--intent">--icon-muted (extension)</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">border</span>
-        <span class="map-cell--ours">color-border-default</span>
-        <span class="map-cell--val">#e2e8f0</span>
-        <span class="map-cell--intent">--border</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">background-sidebar</span>
-        <span class="map-cell--ours">color-surface-sidebar</span>
-        <span class="map-cell--val">#1f3c25</span>
-        <span class="map-cell--intent">--sidebar (extension)</span>
-      </div>
-      <div class="map-row">
-        <span class="map-cell--ant">primary</span>
-        <span class="map-cell--ours">color-action-primary</span>
-        <span class="map-cell--val">#065f46</span>
-        <span class="map-cell--intent">--primary</span>
-      </div>
-    </div>
-
-    <!-- Text token expansion as intent chain -->
-    <div class="sblk-body" style="margin-top: 40px; max-width: 680px;">
-      <p>Text tokens were the clearest example of the expansion problem: one Figma category, five distinct AI-facing roles.</p>
-    </div>
-    <div class="intent-chain reveal">
-      <div class="intent-row intent-row--head">
-        <span></span>
-        <span>Hex</span>
-        <span>attention·ui token</span>
-        <span>Used for</span>
-      </div>
-      <div class="intent-row">
-        <div class="intent-swatch" style="background:#0f172a;"></div>
-        <div class="intent-raw">#0f172a</div>
-        <div class="intent-name">color-text-primary</div>
-        <div class="intent-use">Headlines, body copy, content that carries primary meaning.</div>
-      </div>
-      <div class="intent-row">
-        <div class="intent-swatch" style="background:#475569;"></div>
-        <div class="intent-raw">#475569</div>
-        <div class="intent-name">color-text-secondary</div>
-        <div class="intent-use">Descriptions, supporting copy below a headline.</div>
-      </div>
-      <div class="intent-row">
-        <div class="intent-swatch" style="background:#94a3b8;"></div>
-        <div class="intent-raw">#94a3b8</div>
-        <div class="intent-name">color-text-tertiary</div>
-        <div class="intent-use">Captions, hints, never for primary or interactive content.</div>
-      </div>
-      <div class="intent-row">
-        <div class="intent-swatch" style="background:#cbd5e1;"></div>
-        <div class="intent-raw">#cbd5e1</div>
-        <div class="intent-name">color-text-disabled</div>
-        <div class="intent-use">Inactive state text only.</div>
-      </div>
-      <div class="intent-row">
-        <div class="intent-swatch" style="background:#065f46;"></div>
-        <div class="intent-raw">#065f46</div>
-        <div class="intent-name">color-text-link</div>
-        <div class="intent-use">Anchor text, the only text role that is also interactive.</div>
       </div>
     </div>
   </div>
 
-  <!-- ── Phase 03: Component Contracts ── -->
+  <!-- ── Part 3: Research ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Phase 03: Component Contracts <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 8–10</span></h2>
+    <h2 class="sblk-head">Research: Two Tracks in Parallel</h2>
     <div class="sblk-body">
-      <p>The token architecture gave us a shared vocabulary. Component contracts gave us shared grammar. A component contract is not a Figma spec, and it is not a Storybook story. It is a document that answers three questions for every component: what states does it have, what tokens does it consume, and when should it not be used.</p>
-      <p>We ran three-hour component sessions, me, the frontend lead, and sometimes a second engineer. I shared my screen with the Figma file. They shared theirs with the code. We went component by component, resolving every case where what I thought a component was doing and what the code was actually doing were different things. There were more of those cases than either of us expected.</p>
+      <p>I benchmarked 10 to 15 well-regarded products: Linear, Causal, Mercury, Notion, and leading fintech interfaces. The dominant 2024–25 trend was unmissable — black-and-white minimalism, near-zero chroma. I built exploration rounds and presented them. The founders rejected it immediately. "Every SaaS product looks like this now. Where is our essence?" That pushed the brief from "look modern" to "look unmistakably ours." After four to five unconstrained exploration rounds, the direction that won was <strong>emerald on white</strong>: trust, growth, and financial stability at a glance.</p>
+    </div>
+
+    <!-- ★ GRAPHIC: Foundation palette -->
+    <div class="palette-spec reveal">
+      <div class="palette-spec__head">Foundation palette — Emerald × Slate</div>
+      <div class="palette-ramp">
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#022c22;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-950</span><span class="pal-chip__hex">#022c22</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#065f46;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-800</span><span class="pal-chip__hex">#065f46</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#047857;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-700</span><span class="pal-chip__hex">#047857</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#059669;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-600</span><span class="pal-chip__hex">#059669</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#10b981;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-500</span><span class="pal-chip__hex">#10b981</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#34d399;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-400</span><span class="pal-chip__hex">#34d399</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#6ee7b7;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-300</span><span class="pal-chip__hex">#6ee7b7</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#a7f3d0;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-200</span><span class="pal-chip__hex">#a7f3d0</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#d1fae5;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-100</span><span class="pal-chip__hex">#d1fae5</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#ecfdf5;"></div><div class="pal-chip__meta"><span class="pal-chip__name">E-50</span><span class="pal-chip__hex">#ecfdf5</span></div></div>
+      </div>
+      <div class="palette-ramp">
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#0f172a;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-900</span><span class="pal-chip__hex">#0f172a</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#1e293b;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-800</span><span class="pal-chip__hex">#1e293b</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#334155;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-700</span><span class="pal-chip__hex">#334155</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#475569;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-600</span><span class="pal-chip__hex">#475569</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#64748b;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-500</span><span class="pal-chip__hex">#64748b</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#94a3b8;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-400</span><span class="pal-chip__hex">#94a3b8</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#cbd5e1;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-300</span><span class="pal-chip__hex">#cbd5e1</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#e2e8f0;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-200</span><span class="pal-chip__hex">#e2e8f0</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#f1f5f9;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-100</span><span class="pal-chip__hex">#f1f5f9</span></div></div>
+        <div class="pal-chip"><div class="pal-chip__color" style="background:#f8fafc; border-bottom: 1px solid #e2e8f0;"></div><div class="pal-chip__meta"><span class="pal-chip__name">S-50</span><span class="pal-chip__hex">#f8fafc</span></div></div>
+      </div>
+    </div>
+
+    <!-- ★ GRAPHIC: Type scale specimen -->
+    <div class="type-scale reveal">
+      <div class="type-row">
+        <div class="type-row__meta">Display</div>
+        <div class="type-row__specimen" style="font-size:32px;font-weight:500;line-height:1.2;color:#022c22;">Portfolio Overview</div>
+        <div class="type-row__spec">32px / 500 / emerald-950</div>
+      </div>
+      <div class="type-row type-row--alt">
+        <div class="type-row__meta">Heading</div>
+        <div class="type-row__specimen" style="font-size:20px;font-weight:500;line-height:1.3;">Section Heading</div>
+        <div class="type-row__spec">20px / 500 / slate-900</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">Body</div>
+        <div class="type-row__specimen" style="font-size:13px;line-height:1.54;color:#0f172a;">The quick performance of the portfolio across six active investments this quarter shows consistent margin expansion across the core software holdings.</div>
+        <div class="type-row__spec">13px / 400 / 20px LH</div>
+      </div>
+      <div class="type-row type-row--alt">
+        <div class="type-row__meta">Secondary</div>
+        <div class="type-row__specimen" style="font-size:13px;line-height:1.54;color:#64748b;">Last updated 14 minutes ago · Series B · FinTech</div>
+        <div class="type-row__spec">13px / 400 / slate-500</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__meta">Label</div>
+        <div class="type-row__specimen" style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;">Total AUM</div>
+        <div class="type-row__spec">10px / 400 / UPPERCASE</div>
+      </div>
+      <div class="type-row type-row--alt">
+        <div class="type-row__meta">Numeric</div>
+        <div class="type-row__specimen" style="font-size:22px;font-weight:500;font-family:'SF Mono','Fira Code',monospace;color:#022c22;">$248.6M</div>
+        <div class="type-row__spec">IBM Plex Mono / 22px</div>
+      </div>
+    </div>
+
+    <!-- ★ GRAPHIC: Mini product UI mockup -->
+    <div class="product-mock reveal" style="margin-top:36px;">
+      <div class="product-mock__topbar">
+        <span class="product-mock__logo">PortfolioIQ</span>
+        <div class="product-mock__dot"></div>
+        <nav class="product-mock__nav">
+          <span class="product-mock__nav-item product-mock__nav-item--active">Portfolio</span>
+          <span class="product-mock__nav-item">Sourcing</span>
+          <span class="product-mock__nav-item">Reports</span>
+          <span class="product-mock__nav-item">Settings</span>
+        </nav>
+        <div class="product-mock__topbar-right">
+          <div class="product-mock__avatar-sm">RK</div>
+        </div>
+      </div>
+      <div class="product-mock__content">
+        <div class="product-mock__page-head">
+          <div>
+            <div class="product-mock__page-title">Portfolio Overview</div>
+            <div class="product-mock__page-sub">Q2 2025 · 12 active investments</div>
+          </div>
+          <div class="product-mock__actions">
+            <button class="product-mock__btn-secondary">Export CSV</button>
+            <button class="product-mock__btn-primary">Add company</button>
+          </div>
+        </div>
+        <div class="product-mock__stats">
+          <div class="product-mock__stat">
+            <span class="product-mock__stat-label">Total AUM</span>
+            <span class="product-mock__stat-val">$248.6M</span>
+            <span class="product-mock__stat-delta">+12.4% QoQ</span>
+          </div>
+          <div class="product-mock__stat">
+            <span class="product-mock__stat-label">Active portfolio</span>
+            <span class="product-mock__stat-val">12</span>
+            <span class="product-mock__stat-delta">+2 this quarter</span>
+          </div>
+          <div class="product-mock__stat">
+            <span class="product-mock__stat-label">Avg. IRR</span>
+            <span class="product-mock__stat-val">31.2%</span>
+            <span class="product-mock__stat-delta">+4.1pp vs. vintage</span>
+          </div>
+          <div class="product-mock__stat">
+            <span class="product-mock__stat-label">MOIC</span>
+            <span class="product-mock__stat-val">3.4×</span>
+            <span class="product-mock__stat-delta--neg" style="font-size:10px;color:#c0392b;">-0.2× vs. last Q</span>
+          </div>
+        </div>
+        <div class="product-mock__table-wrap">
+          <div class="product-mock__table-head">
+            <span>Company</span>
+            <span>Status</span>
+            <span>Stage</span>
+            <span>IRR</span>
+            <span>MOIC</span>
+          </div>
+          <div class="product-mock__table-row">
+            <div class="product-mock__co">
+              <div class="product-mock__avatar" style="background:#065f46;">CL</div>
+              <div><div class="product-mock__co-name">Clarity Health</div><div class="product-mock__co-sector" style="font-size:10px;color:#94a3b8;">HealthTech</div></div>
+            </div>
+            <span><span class="product-mock__badge product-mock__badge--active">Active</span></span>
+            <span class="product-mock__num product-mock__num--muted">Series B</span>
+            <span class="product-mock__num product-mock__num--positive">41.3%</span>
+            <span class="product-mock__num">4.1×</span>
+          </div>
+          <div class="product-mock__table-row" style="background:#f8fafc;">
+            <div class="product-mock__co">
+              <div class="product-mock__avatar" style="background:#5b21b6;">FW</div>
+              <div><div class="product-mock__co-name">Flowwork</div><div class="product-mock__co-sector" style="font-size:10px;color:#94a3b8;">SaaS / Productivity</div></div>
+            </div>
+            <span><span class="product-mock__badge product-mock__badge--active">Active</span></span>
+            <span class="product-mock__num product-mock__num--muted">Series A</span>
+            <span class="product-mock__num product-mock__num--positive">28.7%</span>
+            <span class="product-mock__num">2.8×</span>
+          </div>
+          <div class="product-mock__table-row">
+            <div class="product-mock__co">
+              <div class="product-mock__avatar" style="background:#92400e;">TR</div>
+              <div><div class="product-mock__co-name">Trackelio</div><div class="product-mock__co-sector" style="font-size:10px;color:#94a3b8;">Logistics</div></div>
+            </div>
+            <span><span class="product-mock__badge product-mock__badge--pending">Pending</span></span>
+            <span class="product-mock__num product-mock__num--muted">Seed</span>
+            <span class="product-mock__num product-mock__num--muted">—</span>
+            <span class="product-mock__num product-mock__num--muted">1.2×</span>
+          </div>
+          <div class="product-mock__table-row" style="background:#f8fafc;">
+            <div class="product-mock__co">
+              <div class="product-mock__avatar" style="background:#1e40af;">NS</div>
+              <div><div class="product-mock__co-name">NovaStar</div><div class="product-mock__co-sector" style="font-size:10px;color:#94a3b8;">Climate / Energy</div></div>
+            </div>
+            <span><span class="product-mock__badge product-mock__badge--seed">Seed</span></span>
+            <span class="product-mock__num product-mock__num--muted">Pre-Seed</span>
+            <span class="product-mock__num product-mock__num--muted">—</span>
+            <span class="product-mock__num product-mock__num--muted">1.0×</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-mock__caption">The system rendered — emerald tokens, slate neutrals, IBM Plex Mono numerics, all resolved through theme.ts → antd-theme.ts</div>
+    </div>
+
+    <div class="sblk-body" style="margin-top: 28px;">
+      <p><strong>Designers preferred shadcn.</strong> Fewer exposed tokens, high control, natural Figma mapping. <strong>Engineers preferred Ant Design.</strong> Every component ships complete with all states built in. When Ant Design improves a component, the team inherits the fix for free. I did not win this debate by choosing a side. I dissolved it with an architecture where the debate stopped mattering.</p>
+      <p>While this research was underway, AI-assisted coding crossed the adoption threshold. I sat with our engineering manager to understand how AI tools consumed our codebase. The insight: <strong>design tokens are already structured data, and AI is the missing translator between design and code.</strong> The fourth requirement became explicit: build a system unambiguous enough that an AI reading either side reconstructs the same intent.</p>
+    </div>
+  </div>
+
+  <!-- ── Part 4: Architecture ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">The Architecture</h2>
+    <div class="sblk-body">
+      <p>Attention Design System is a three-layer token architecture. Each layer has a different audience; together they form one unambiguous chain from design intent to rendered output.</p>
+    </div>
+
+    <div class="tok-arch reveal">
+      <div class="tok-layer tok-layer--prim">
+        <div class="tok-layer__head">
+          <span class="tok-layer__badge">Layer 1: Figma Variables</span>
+          <span class="tok-layer__note">Designer-native. A curated set of semantic variables. No raw hex values in daily work.</span>
+        </div>
+        <div class="tok-chips">
+          <span class="tok-chip">$primary.primary</span>
+          <span class="tok-chip">$muted.foreground</span>
+          <span class="tok-chip">$border</span>
+          <span class="tok-chip">$background</span>
+          <span class="tok-chip">gap[4] gap[8] gap[16]</span>
+          <span class="tok-chip">radius-md</span>
+          <span class="tok-chip">controlHeight.medium</span>
+        </div>
+      </div>
+      <div class="tok-arch__connector"><span>generated / governed mapping</span></div>
+      <div class="tok-layer tok-layer--sem">
+        <div class="tok-layer__head">
+          <span class="tok-layer__badge">Layer 2: Semantic Tokens — theme.ts</span>
+          <span class="tok-layer__note">The shared contract. Names intent, not appearance. The single source of truth for humans and AI alike.</span>
+        </div>
+        <div class="tok-chips">
+          <span class="tok-chip">primary</span>
+          <span class="tok-chip">primaryHover</span>
+          <span class="tok-chip">strongPrimary</span>
+          <span class="tok-chip">foreground</span>
+          <span class="tok-chip">mutedForeground</span>
+          <span class="tok-chip">border</span>
+          <span class="tok-chip">destructiveHover</span>
+          <span class="tok-chip">ring</span>
+        </div>
+      </div>
+      <div class="tok-arch__connector"><span>explicit mapping in antd-theme.ts</span></div>
+      <div class="tok-layer tok-layer--comp">
+        <div class="tok-layer__head">
+          <span class="tok-layer__badge">Layer 3: Ant Design Tokens — antd-theme.ts</span>
+          <span class="tok-layer__note">Engineer-native. Maps semantics onto Ant Design's token API, plus 19+ per-component overrides.</span>
+        </div>
+        <div class="tok-chips">
+          <span class="tok-chip">colorPrimary</span>
+          <span class="tok-chip">colorPrimaryHover</span>
+          <span class="tok-chip">colorTextHeading</span>
+          <span class="tok-chip">colorText</span>
+          <span class="tok-chip">colorTextSecondary</span>
+          <span class="tok-chip">colorBorder</span>
+          <span class="tok-chip">fontSize</span>
+          <span class="tok-chip">controlHeight</span>
+          <span class="tok-chip">borderRadius</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Naming bridge -->
+    <div class="sblk-body" style="margin-top: 36px;">
+      <p>The naming convention was the load-bearing decision. Figma uses slash groups; CSS uses hyphens. Same segments, same order, different separator — an AI reading either side can translate directly.</p>
+    </div>
+    <div class="naming-bridge reveal">
+      <div class="naming-bridge__header">
+        <div class="naming-bridge__col-head">Figma Variable</div>
+        <div class="naming-bridge__col-head--arrow"></div>
+        <div class="naming-bridge__col-head">Semantic (theme.ts)</div>
+        <div class="naming-bridge__col-head--arrow"></div>
+        <div class="naming-bridge__col-head">Ant Design Token</div>
+      </div>
+      <div class="naming-bridge__row">
+        <div class="naming-cell naming-cell--figma">$primary.primary</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--sem">primary</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--ant">colorPrimary</div>
+      </div>
+      <div class="naming-bridge__row">
+        <div class="naming-cell naming-cell--figma">$primary.hover</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--sem">primaryHover</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--ant">colorPrimaryHover</div>
+      </div>
+      <div class="naming-bridge__row">
+        <div class="naming-cell naming-cell--figma">$foreground</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--sem">foreground</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--ant">colorText</div>
+      </div>
+      <div class="naming-bridge__row">
+        <div class="naming-cell naming-cell--figma">$muted.foreground</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--sem">mutedForeground</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--ant">colorTextSecondary</div>
+      </div>
+      <div class="naming-bridge__row">
+        <div class="naming-cell naming-cell--figma">$border</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--sem">border</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--ant">colorBorder</div>
+      </div>
+      <div class="naming-bridge__row">
+        <div class="naming-cell naming-cell--figma">$primary.strong</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--sem">strongPrimary</div>
+        <div class="naming-cell--arrow">→</div>
+        <div class="naming-cell naming-cell--ant">colorTextHeading</div>
+      </div>
+    </div>
+
+    <!-- Token mapping table -->
+    <div class="map-table reveal" style="margin-top:36px;">
+      <div class="map-row map-row--header">
+        <span>Ant Design token</span>
+        <span>Semantic token</span>
+        <span>Resolved value</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorPrimary</span>
+        <span class="map-cell--ours">primary</span>
+        <span class="map-cell--val"><span class="map-swatch" style="background:#065f46;"></span>emerald-800 #065f46</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorPrimaryHover</span>
+        <span class="map-cell--ours">primaryHover</span>
+        <span class="map-cell--val"><span class="map-swatch" style="background:#047857;"></span>emerald-700 #047857</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorTextHeading</span>
+        <span class="map-cell--ours">strongPrimary</span>
+        <span class="map-cell--val"><span class="map-swatch" style="background:#022c22;"></span>emerald-950 #022c22</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorText</span>
+        <span class="map-cell--ours">foreground</span>
+        <span class="map-cell--val"><span class="map-swatch" style="background:#0f172a;"></span>slate-900 #0f172a</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorTextSecondary</span>
+        <span class="map-cell--ours">mutedForeground</span>
+        <span class="map-cell--val"><span class="map-swatch" style="background:#64748b;"></span>slate-500 #64748b</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">colorBorder</span>
+        <span class="map-cell--ours">border</span>
+        <span class="map-cell--val"><span class="map-swatch" style="background:#e2e8f0;border:1px solid #cbd5e1;"></span>slate-200 #e2e8f0</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">fontSize (base)</span>
+        <span class="map-cell--ours">fontSize.sm</span>
+        <span class="map-cell--val">13px, line-box 20px</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">controlHeight</span>
+        <span class="map-cell--ours">controlHeight.medium</span>
+        <span class="map-cell--val">32px</span>
+      </div>
+      <div class="map-row">
+        <span class="map-cell--ant">borderRadius</span>
+        <span class="map-cell--ours">radius (Figma)</span>
+        <span class="map-cell--val">6px</span>
+      </div>
     </div>
 
     <!-- Component anatomy -->
+    <div class="sblk-body" style="margin-top: 40px;">
+      <p>I rebuilt each component in Figma in our visual language, matching Ant Design's states one to one. The Figma library and the code library became two renderings of the same contract, rather than two opinions.</p>
+    </div>
     <div class="anatomy reveal">
       <div class="anatomy__stage">
         <button class="demo-btn">Add company</button>
         <button class="demo-btn demo-btn--ghost">Cancel</button>
-        <span class="demo-badge" style="color: #065f46; border-color: #065f46;">Active</span>
-        <span class="demo-badge" style="color: #92400e; border-color: #92400e;">Pending</span>
+        <button class="demo-btn demo-btn--secondary">Export</button>
+        <span class="demo-badge" style="color:#065f46;border-color:#a7f3d0;background:#ecfdf5;">Active</span>
+        <span class="demo-badge" style="color:#92400e;border-color:#fde68a;background:#fffbeb;">Pending</span>
+        <span class="demo-badge">Archived</span>
       </div>
       <div class="anatomy__grid">
         <div class="anatomy__prop">
-          <div class="anatomy__prop-key">Background</div>
-          <div class="anatomy__prop-token">color-action-primary</div>
-          <div class="anatomy__prop-val">→ #065f46</div>
+          <div class="anatomy__prop-key">Primary background</div>
+          <div class="anatomy__prop-token">colorPrimary</div>
+          <div class="anatomy__prop-val">primary → #065f46</div>
         </div>
         <div class="anatomy__prop">
-          <div class="anatomy__prop-key">Text color</div>
-          <div class="anatomy__prop-token">color-text-on-dark</div>
-          <div class="anatomy__prop-val">→ #ffffff</div>
+          <div class="anatomy__prop-key">Primary text</div>
+          <div class="anatomy__prop-token">colorTextLightSolid</div>
+          <div class="anatomy__prop-val">#ffffff</div>
         </div>
         <div class="anatomy__prop">
           <div class="anatomy__prop-key">Border radius</div>
-          <div class="anatomy__prop-token">radius-md</div>
-          <div class="anatomy__prop-val">→ 6px</div>
+          <div class="anatomy__prop-token">borderRadius</div>
+          <div class="anatomy__prop-val">radius → 6px</div>
         </div>
         <div class="anatomy__prop">
-          <div class="anatomy__prop-key">Height</div>
-          <div class="anatomy__prop-token">size-control-md</div>
-          <div class="anatomy__prop-val">→ 40px</div>
+          <div class="anatomy__prop-key">Control height</div>
+          <div class="anatomy__prop-token">controlHeight</div>
+          <div class="anatomy__prop-val">controlHeight.medium → 32px</div>
         </div>
         <div class="anatomy__prop">
           <div class="anatomy__prop-key">Ghost border</div>
-          <div class="anatomy__prop-token">color-border-default</div>
-          <div class="anatomy__prop-val">→ #e2e8f0</div>
+          <div class="anatomy__prop-token">colorPrimary</div>
+          <div class="anatomy__prop-val">primary → #065f46</div>
         </div>
         <div class="anatomy__prop">
-          <div class="anatomy__prop-key">Ghost text</div>
-          <div class="anatomy__prop-token">color-action-primary</div>
-          <div class="anatomy__prop-val">→ #065f46</div>
+          <div class="anatomy__prop-key">Font size</div>
+          <div class="anatomy__prop-token">fontSize</div>
+          <div class="anatomy__prop-val">fontSize.sm → 13px</div>
         </div>
       </div>
-    </div>
-
-    <div class="sblk-body" style="margin-top: 28px;">
-      <p><strong>When not to use:</strong> for destructive actions, use Button/danger. For secondary actions, use Button/secondary. Never more than one primary button per view region. The "when not to use" section turned out to be the most valuable part of every component contract, the knowledge that lives in a designer's head and nowhere else. An AI agent given a button without this guidance will use it everywhere. With it, the agent applies restraint, because the constraint is written into the spec.</p>
-    </div>
-
-    <div class="quote-blk reveal" style="margin-top: 28px;">
-      <p>"I finally understand why you made that button decision from two years ago. It's in the spec file now. I stopped getting questions about it in Slack."</p>
-      <p style="font-size: 13px; font-style: normal; color: var(--color-text-secondary); margin-top: 16px;">Frontend Lead, after the component contract sessions</p>
     </div>
   </div>
 
-  <!-- ── Phase 04: AI Integration ── -->
+  <!-- ── Part 5: Adoption ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Phase 04: AI Integration Testing <span style="font-size:12px;font-weight:400;color:var(--color-text-secondary);">Weeks 11–13</span></h2>
+    <h2 class="sblk-head">Adoption: The 70 Percent Story</h2>
     <div class="sblk-body">
-      <p>The final phase was deliberate AI stress-testing. Before shipping the system, I wanted to answer one question: can a coding agent, given nothing but the design system documentation, produce a component that matches the Figma spec to a degree that needs no correction?</p>
-      <p>We tested against Claude Code, feeding it the token spec files, component contracts, and a written CLAUDE.md describing naming conventions and composition rules. Then we gave it 12 component prompts, ranging from "create a primary button" to "build a data table with alternating row colours and a sticky header", scored against the Figma spec on token accuracy, spacing, state handling, composition rules, and accessibility.</p>
+      <p>The front-end team built a real product page from the new Figma library on Ant Design, unassisted. They landed at roughly 70 percent visual and behavioral fidelity. Most teams would call that a win and ship. I treated it as a diagnostic. I paired with a front-end engineer on a dense screen and watched exactly how he worked: he consumed whole Ant Design components and changed nothing except the token mapping. The remaining 30 percent gap was not skill. It was ambiguity: undocumented paddings, focus-ring values, line-box math, casing mismatches. I eliminated the ambiguity at the source.</p>
     </div>
 
-    <div class="compare-table reveal">
-      <div class="compare-row compare-row--header">
-        <div class="compare-cell">Dimension</div>
-        <div class="compare-cell">Before system docs</div>
-        <div class="compare-cell">After system docs</div>
+    <!-- Fidelity bar chart -->
+    <div class="fidelity-chart reveal">
+      <div class="fidelity-chart__head">
+        <span>Dimension</span>
+        <span>Before (unassisted)</span>
+        <span>After (ambiguity purge)</span>
       </div>
-      <div class="compare-row">
-        <div class="compare-cell">Token accuracy</div>
-        <div class="compare-cell compare-cell--bad">31%</div>
-        <div class="compare-cell compare-cell--good">94%</div>
+      <div class="fid-row">
+        <div class="fid-label">Overall fidelity</div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill" style="width:70%;"></div></div><span class="fid-pct">~70%</span></div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill fid-bar-fill--good" style="width:95%;"></div></div><span class="fid-pct fid-pct--good">95%+</span></div>
       </div>
-      <div class="compare-row">
-        <div class="compare-cell">Spacing precision</div>
-        <div class="compare-cell compare-cell--bad">44%</div>
-        <div class="compare-cell compare-cell--good">91%</div>
+      <div class="fid-row">
+        <div class="fid-label">Typography</div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill" style="width:50%;"></div></div><span class="fid-pct">~50%</span></div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill fid-bar-fill--good" style="width:98%;"></div></div><span class="fid-pct fid-pct--good">98%</span></div>
       </div>
-      <div class="compare-row">
-        <div class="compare-cell">State handling</div>
-        <div class="compare-cell compare-cell--bad">52%</div>
-        <div class="compare-cell compare-cell--good">88%</div>
+      <div class="fid-row">
+        <div class="fid-label">Spacing / padding</div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill" style="width:60%;"></div></div><span class="fid-pct">~60%</span></div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill fid-bar-fill--good" style="width:95%;"></div></div><span class="fid-pct fid-pct--good">95%</span></div>
       </div>
-      <div class="compare-row">
-        <div class="compare-cell">Composition rules</div>
-        <div class="compare-cell compare-cell--bad">22%</div>
-        <div class="compare-cell compare-cell--good">87%</div>
+      <div class="fid-row">
+        <div class="fid-label">Focus / ring states</div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill" style="width:10%;"></div></div><span class="fid-pct">~10%</span></div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill fid-bar-fill--good" style="width:100%;"></div></div><span class="fid-pct fid-pct--good">100%</span></div>
+      </div>
+      <div class="fid-row">
+        <div class="fid-label">Heading color</div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill" style="width:0%;"></div></div><span class="fid-pct">0%</span></div>
+        <div class="fid-bar-wrap"><div class="fid-bar-bg"><div class="fid-bar-fill fid-bar-fill--good" style="width:100%;"></div></div><span class="fid-pct fid-pct--good">100%</span></div>
       </div>
     </div>
 
-    <div class="sblk-body" style="margin-top: 24px;">
-      <p>The composition rules score, jumping from 22% to 87%, surprised us most. This dimension tested whether the AI applied the "when not to use" guidance: would it reach for a primary button when a secondary was correct, would it nest components in ways the spec prohibited. Before the contracts, it almost always got this wrong. After, it almost always got it right.</p>
-      <p><strong>The insight: AI coding agents are not limited by creativity or capability. They are limited by documentation. Give them a clear contract and they execute it faithfully. The bottleneck was never the model. It was always us.</strong></p>
+    <!-- Dark insight -->
+    <div class="insight reveal">
+      <div class="insight__label">The lesson</div>
+      <p class="insight__text"><strong>When implementation misses design, the spec is usually the bug.</strong> The 70 to 95 percent jump came entirely from removing ambiguity, not from anyone trying harder.</p>
+    </div>
+  </div>
+
+  <!-- ── Part 6: The AI Layer ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">The AI Layer</h2>
+    <div class="sblk-body">
+      <p>Because the three layers share one unambiguous vocabulary, AI coding tools can traverse the whole chain. An engineer or designer prompts Claude Code with a feature spec referencing our tokens and components. The AI resolves intent through theme.ts and the Ant Design mapping, reuses existing components, and outputs code at 95 to 98 percent fidelity from a single well-scoped prompt. We built for these preconditions before they were common advice, because our own engineer's behavior showed us what an AI would need: he never modified a component, only mapped tokens. He was already working the way an AI works.</p>
     </div>
 
-    <!-- What AI sees -->
+    <div class="ai-flow reveal">
+      <div class="ai-step">
+        <div class="ai-step__tag">Input</div>
+        <div class="ai-step__label">Figma spec + token contract</div>
+        <div class="ai-step__note">Design intent in Figma Variables and the component spec document.</div>
+      </div>
+      <div class="ai-step ai-step--highlight">
+        <div class="ai-step__tag">Prompt</div>
+        <div class="ai-step__label">Claude Code or VS Code</div>
+        <div class="ai-step__note">One scoped prompt. AI resolves tokens through theme.ts, reuses Ant Design components.</div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step__tag">Output</div>
+        <div class="ai-step__label">Ant Design implementation</div>
+        <div class="ai-step__note">No custom CSS invented. All states included. Token mapping applied automatically.</div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step__tag">Result</div>
+        <div class="ai-step__label">95–98% fidelity</div>
+        <div class="ai-step__note">Used by engineers, designers, analysts, and PMs alike.</div>
+      </div>
+    </div>
+
     <div class="ai-sees reveal">
       <div class="ai-sees__col">
         <div class="ai-sees__head">
           <span class="ai-sees__head-label">Without the system</span>
-          <div class="ai-sees__head-title">AI generates from scratch</div>
+          <div class="ai-sees__head-title">AI invents from scratch</div>
         </div>
         <div class="ai-sees__code">
-          <span class="dim">// AI sees a green rectangle<br></span>
-          <span class="key">background:</span> <span class="bad">#065f46</span>;<br>
-          <span class="key">color:</span> <span class="bad">#ffffff</span>;<br>
-          <span class="key">padding:</span> <span class="bad">10px 16px</span>;<br>
-          <span class="key">border-radius:</span> <span class="bad">6px</span>;<br>
-          <span class="dim"><br>// Invents a new component</span><br>
-          <span class="bad">const NewButton = () =&gt; (</span><br>
+          <span class="dim">// No token context available</span><br>
+          <span class="key">style</span>=<span class="bad">{{</span><br>
+          <span class="bad">&nbsp;&nbsp;backgroundColor: '#065f46',</span><br>
+          <span class="bad">&nbsp;&nbsp;color: '#ffffff',</span><br>
+          <span class="bad">&nbsp;&nbsp;padding: '8px 16px',</span><br>
+          <span class="bad">&nbsp;&nbsp;borderRadius: '6px',</span><br>
+          <span class="bad">}}</span><br><br>
+          <span class="dim">// New component invented</span><br>
+          <span class="bad">const CustomButton = () =&gt; (</span><br>
           <span class="bad">&nbsp;&nbsp;&lt;button style={{...}}&gt;</span><br>
           <span class="bad">&nbsp;&nbsp;&nbsp;&nbsp;{children}</span><br>
           <span class="bad">&nbsp;&nbsp;&lt;/button&gt;</span><br>
           <span class="bad">)</span>
         </div>
         <div class="ai-sees__result">
-          <strong>Output: throwaway code</strong>
-          Hardcoded values, a new component that duplicates Button.tsx, breaks on theme change.
+          <strong>Throwaway code</strong>
+          Hardcoded values. Duplicate component. Breaks on theme change. No Ant Design states.
         </div>
       </div>
       <div class="ai-sees__col">
@@ -602,55 +1028,102 @@
           <div class="ai-sees__head-title">AI reads intent, reuses real code</div>
         </div>
         <div class="ai-sees__code">
-          <span class="dim">// Token mapping applied<br></span>
-          <span class="dim">// Component contract: Button (primary)<br><br></span>
-          <span class="key">import</span> <span class="ok">{ Button }</span> <span class="key">from</span> <span class="ok">'@/components/ui'</span>;<br><br>
+          <span class="dim">// theme.ts: primary → #065f46</span><br>
+          <span class="dim">// antd-theme.ts: colorPrimary → primary</span><br><br>
+          <span class="key">import</span> <span class="ok">{ Button }</span> <span class="key">from</span> <span class="ok">'antd'</span>;<br><br>
           <span class="ok">&lt;Button</span><br>
-          <span class="ok">&nbsp;&nbsp;variant=<span class="dim">"primary"</span></span><br>
+          <span class="ok">&nbsp;&nbsp;type=<span class="dim">"primary"</span></span><br>
           <span class="ok">&gt;</span><br>
           <span class="ok">&nbsp;&nbsp;Add company</span><br>
-          <span class="ok">&lt;/Button&gt;</span>
+          <span class="ok">&lt;/Button&gt;</span><br><br>
+          <span class="dim">// All states — loading, disabled,</span><br>
+          <span class="dim">// hover — included at no extra cost</span>
         </div>
         <div class="ai-sees__result">
-          <strong>Output: shippable code</strong>
-          Reuses the existing component, tokens resolve automatically, works across themes.
+          <strong>Production-ready code</strong>
+          Reuses Button from Ant Design. Tokens resolve via theme.ts. All states included. 95%+ fidelity.
         </div>
       </div>
     </div>
+
+    <!-- Dark insight -->
+    <div class="insight reveal">
+      <div class="insight__label">The bottleneck shifted</div>
+      <p class="insight__text">Engineers can now build a feature in a day. I catch myself spending three days on product thinking for a feature that ships in one. <strong>That inversion — thinking as the constraint instead of implementation — is exactly what a design system is supposed to buy an organisation.</strong></p>
+    </div>
   </div>
 
-  <!-- ── Results ── -->
+  <!-- ── Part 7: Impact ── -->
   <div class="sblk reveal">
-    <h2 class="sblk-head">Results</h2>
-    <div class="sblk-body">
-      <p>The number that mattered most was not the AI accuracy score. It was that the first new engineer to join after the system shipped, three weeks into their role, opened a component contract, read it, and built a new table component that needed zero revisions in design review. That had never happened before. It happened because the knowledge was written down.</p>
+    <h2 class="sblk-head">Impact</h2>
+    <div class="impact-grid reveal">
+      <div class="impact-cell">
+        <div class="impact-cell__n">95–98%</div>
+        <div class="impact-cell__title">AI generation fidelity</div>
+        <div class="impact-cell__desc">Design-accurate pages from a single well-scoped Claude Code prompt, measured against the Figma specification.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-cell__n">1 day</div>
+        <div class="impact-cell__title">Feature build time</div>
+        <div class="impact-cell__desc">Collapsed from multi-day engineering builds. Design thinking, not engineering, is now the pace-setter.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-cell__n">3 → 1</div>
+        <div class="impact-cell__title">Libraries consolidated</div>
+        <div class="impact-cell__desc">Legacy Tuxedo, mobile Tuxedo, and ad hoc local components merged into one governed system.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-cell__n">100%</div>
+        <div class="impact-cell__title">Designers shipping code</div>
+        <div class="impact-cell__desc">Every designer and analyst ships production UI changes directly via Claude Code. Zero engineering handoff for UI-level work.</div>
+      </div>
     </div>
-    <div class="principle-grid">
-      <div class="principle-cell">
-        <div class="principle-cell__n">90%</div>
-        <div class="principle-cell__title">First-prompt AI accuracy</div>
-        <div class="principle-cell__desc">Up from a 31–52% range depending on component type, before the system existed.</div>
-      </div>
-      <div class="principle-cell">
-        <div class="principle-cell__n">3×</div>
-        <div class="principle-cell__title">Faster engineer onboarding</div>
-        <div class="principle-cell__desc">First component shipped by a new hire without a design review.</div>
-      </div>
-      <div class="principle-cell">
-        <div class="principle-cell__n">0</div>
-        <div class="principle-cell__title">Tribal knowledge required</div>
-        <div class="principle-cell__desc">Every constraint, exception, and composition rule lives in a spec file.</div>
-      </div>
+    <div class="sblk-body" style="margin-top: 28px;">
+      <p>8+ button variants consolidated to one Button contract. 12/13/14px typography anarchy resolved to a single 13px base with defined line-boxes. Consistent emerald-on-white language across every surface. Direct positive feedback from users and stakeholders — the "primitive" critique is gone.</p>
     </div>
   </div>
 
-  <!-- ── Retrospective ── -->
-  <div class="sblk reveal" style="padding-bottom: 56px;">
-    <h2 class="sblk-head">Retrospective</h2>
+  <!-- ── Part 8: Current Frontier ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head">Current Frontier: Tables</h2>
     <div class="sblk-body">
-      <p>The technical mapping took time, but it was tractable. Every token either had a direct equivalent, a close approximate, or a gap that needed a new extension. The hard part was sitting across from a senior engineer and saying: "The shadcn variable you've been using for this for two years is not semantically accurate, and here's why it matters." Designers and engineers have been working around each other's naming systems since the beginning of collaborative software development. AI doesn't make this easier, it makes the consequences of avoiding it larger. When a machine produces ten components an hour, every ambiguity in the token system multiplies.</p>
-      <p>If I were starting again, I would begin with the naming convention, not the audit. The convention is the foundation everything else is built on. Discovering it in week five, after already doing the audit, meant we had to retroactively rename a significant portion of the work. Build the dictionary first. Then count the words.</p>
-      <p><strong>The mapping document is not finished.</strong> It is now a living file maintained by the design systems team. Every new component adds rows. Every new surface adds tokens. The work is ongoing precisely because it is valuable, and it is valuable precisely because we stopped treating it as admin and started treating it as design.</p>
+      <p>The system is live, adopted, and governed. The problem I am solving now is the hardest one in the space: tables. Our front end uses AG Grid, which covers nearly every capability the product needs, but is deeply complex. Figma has never solved tables well — no native table primitive, and naive component approaches explode combinatorially.</p>
+      <p>I am treating it exactly like the system itself: interview both user groups, write the contract first with precedence rules and pseudocode covering hover overlay compositing, cell fill precedence, and state interactions, then build the Figma layer to match. A system is never done, and neither is the systems designer.</p>
+    </div>
+  </div>
+
+  <!-- ── Part 9: Retrospective ── -->
+  <div class="sblk reveal" style="padding-bottom: 56px;">
+    <h2 class="sblk-head">What I Would Tell Another Designer Doing This</h2>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-n">01</div>
+        <div class="num-body">
+          <h4>Name the system's real users</h4>
+          <p>A design system has two user groups, designers and engineers, and now a third, AI agents. Design for all three or watch the ignored one route around you.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">02</div>
+        <div class="num-body">
+          <h4>Let engineering own the implementation layer</h4>
+          <p>I did not win the shadcn versus Ant Design debate. I dissolved it with an architecture where the debate stopped mattering. The concession bought co-ownership, and co-ownership bought adoption.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">03</div>
+        <div class="num-body">
+          <h4>When code misses design, fix the spec not the engineer</h4>
+          <p>The 70 to 95 percent jump came entirely from removing ambiguity, not from anyone trying harder. The spec was the bug.</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-n">04</div>
+        <div class="num-body">
+          <h4>AI-readiness is mostly discipline, not technology</h4>
+          <p>One vocabulary, mirrored casing, documented exceptions, governed change. Boring rigor is what makes one-prompt generation possible. The model is not the bottleneck. The contract is.</p>
+        </div>
+      </div>
     </div>
   </div>
 
