@@ -497,10 +497,11 @@
 
     <!-- Machine Info Core -->
     <div class="proj-card reveal">
-      <div class="proj-thumb">
-        <img src="https://framerusercontent.com/images/ECfDGdLhf7EsFduNActfQS78c.png"
-             alt="Machine Info Core" loading="lazy">
-        <button class="play-btn" aria-label="Play video">
+      <div class="proj-thumb" id="machineThumb" style="cursor:pointer;" onclick="(function(el){var v=el.querySelector('video');var b=el.querySelector('.play-btn');if(v.paused){v.play();b.style.opacity='0';}else{v.pause();b.style.opacity='1';}})(this)">
+        <video id="machineVideo" src="./media/machineinfo.mp4"
+               poster="https://framerusercontent.com/images/ECfDGdLhf7EsFduNActfQS78c.png"
+               preload="none" playsinline style="width:100%;display:block;"></video>
+        <button class="play-btn" aria-label="Play video" style="pointer-events:none;">
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <circle cx="18" cy="18" r="18" fill="rgba(0,0,0,0.12)"/>
             <polygon points="14,11 27,18 14,25" fill="#fff"/>
@@ -515,36 +516,6 @@
     </div>
   </section>
 
-  <!-- ─── What I'm good at ─────────── -->
-  <section class="skills" aria-label="What I'm good at">
-    <div class="label reveal">WHAT I'M GOOD AT</div>
-    <div class="skills-table">
-      <div class="skill-row reveal">
-        <div class="skill-name">Design systems at scale</div>
-        <div class="skill-desc">Own the design system at Synaptic. Components and tokens are so well structured and mapped that engineers hit about 95% design fidelity from a single prompt, no detailed handoff needed.</div>
-      </div>
-      <div class="skill-row reveal">
-        <div class="skill-name">Zero-to-one ownership</div>
-        <div class="skill-desc">Shipped real products and features from zero to one across four platforms: Naukrigulf, the Jeevansathi iOS app, Synaptic's mobile app, and PortfolioIQ.</div>
-      </div>
-      <div class="skill-row reveal">
-        <div class="skill-name">AI-native building</div>
-        <div class="skill-desc">Direct Claude Code, Codex, Replit, and Lovable to ship real, working software. One self-built product picked up 18 organic signups with zero ad spend.</div>
-      </div>
-      <div class="skill-row reveal">
-        <div class="skill-name">Research before pixels</div>
-        <div class="skill-desc">Start from primary sources, not assumptions, competitive teardowns and persona work grounded in what's actually true, not what's convenient.</div>
-      </div>
-      <div class="skill-row reveal">
-        <div class="skill-name">Brand, illustration, and motion</div>
-        <div class="skill-desc">Trained at NIFT, shaped early by branding and packaging work at Duet Design Studio and Phool.co, still runs Synaptic's marketing design today.</div>
-      </div>
-      <div class="skill-row reveal">
-        <div class="skill-name">Team and cross-functional leadership</div>
-        <div class="skill-desc">Lead a team of three across visual and marketing design, and work closely with engineering through implementation rather than handing off a file.</div>
-      </div>
-    </div>
-  </section>
 
 </main>
 
