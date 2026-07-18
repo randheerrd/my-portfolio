@@ -166,6 +166,7 @@
       object-fit: cover; display: block;
     }
     .project-info { flex: 1; }
+    .play-btn { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:none;border:none;cursor:pointer;padding:0;line-height:0; }
     .project-info h3 { font-size: 14px; line-height: 1.4; color: var(--primary); margin-bottom: 6px; }
     .project-info p { font-size: 14px; line-height: 1.4; color: var(--muted); margin-bottom: 6px; }
     .project-tags { font-size: 14px; line-height: 1.4; color: var(--muted); }
@@ -316,9 +317,15 @@
       </div>
     </a>
 
-    <div class="project-card reveal">
+    <div class="project-card reveal" style="cursor:pointer;" onclick="document.getElementById('videoModal').style.display='flex'">
       <div class="project-thumb">
         <img src="https://framerusercontent.com/images/ECfDGdLhf7EsFduNActfQS78c.png" alt="Machine Info Core" loading="lazy">
+        <button class="play-btn" aria-label="Play video" style="pointer-events:none;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="18" fill="rgba(0,0,0,0.12)"/>
+            <polygon points="14,11 27,18 14,25" fill="#fff"/>
+          </svg>
+        </button>
       </div>
       <div class="project-info">
         <h3>Machine Info Core</h3>
@@ -327,6 +334,23 @@
       </div>
     </div>
   </section>
+
+  <!-- ─── Video Modal ─────────── -->
+  <div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;" onclick="if(event.target===this){closeVideoModal();}">
+    <div style="position:relative;width:90%;max-width:960px;">
+      <button onclick="closeVideoModal()" aria-label="Close" style="position:absolute;top:-44px;right:0;background:none;border:none;cursor:pointer;color:#fff;font-size:24px;line-height:1;padding:8px;">✕</button>
+      <video id="modalVideo" src="./media/machineinfo.mp4" controls playsinline style="width:100%;display:block;border-radius:4px;"></video>
+    </div>
+  </div>
+  <script>
+    function closeVideoModal(){
+      var m=document.getElementById('videoModal');
+      var v=document.getElementById('modalVideo');
+      m.style.display='none';
+      v.pause();
+    }
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVideoModal();});
+  </script>
 
 </main>
 
