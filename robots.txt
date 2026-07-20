@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /works/portfolioiq.html
+
+Sitemap: https://randheerrd.github.io/my-portfolio/sitemap.xml
