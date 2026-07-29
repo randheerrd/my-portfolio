@@ -7,8 +7,6 @@
   <meta name="description" content="PortfolioIQ — case study by Randheer Kumar. B2B portfolio intelligence platform for VC and PE firms, featuring AI extraction, data visualisation, and design system work.">
   <title>PortfolioIQ — Randheer Kumar</title>
   <link rel="canonical" href="https://www.randheerkumar.com/works/portfolioiq.html">
-  <meta name="robots" content="noindex, nofollow">
-
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./_shared.css">
@@ -345,20 +343,6 @@
 </head>
 <body>
 
-<!-- ════ PASSWORD GATE ════ -->
-<div class="gate" id="gate">
-  <div class="gate__inner">
-    <div class="gate__lock">🔒</div>
-    <h2 class="gate__title">PortfolioIQ</h2>
-    <p class="gate__desc">This project is password protected.<br>Enter the password to view the case study.</p>
-    <form class="gate__form" id="gateForm">
-      <input type="password" class="gate__input" id="gateInput" placeholder="Password" autocomplete="off" autofocus>
-      <button type="submit" class="gate__btn">View project →</button>
-    </form>
-    <p class="gate__error" id="gateError">&nbsp;</p>
-    <a class="gate__back" href="../work.html">← Back to work</a>
-  </div>
-</div>
 
 <nav class="site-nav">
   <a href="../" class="nav-logo">
@@ -466,34 +450,6 @@
 </footer>
 
 <script>
-/* ── Password gate ── */
-(function(){
-  var gate = document.getElementById('gate');
-  var form = document.getElementById('gateForm');
-  var input = document.getElementById('gateInput');
-  var error = document.getElementById('gateError');
-  var PW = 'randheerrd';
-
-  function unlock(){
-    gate.classList.add('unlocked');
-    setTimeout(function(){ gate.style.display='none'; }, 350);
-    try { sessionStorage.setItem('piq_unlocked','1'); } catch(e){}
-  }
-
-  try { if(sessionStorage.getItem('piq_unlocked')==='1') { unlock(); return; } } catch(e){}
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(input.value.trim().toLowerCase() === PW){
-      unlock();
-    } else {
-      error.textContent = 'Incorrect password. Try again.';
-      input.value = '';
-      input.classList.add('shake');
-      setTimeout(function(){ input.classList.remove('shake'); }, 400);
-    }
-  });
-}());
 
 /* ── Reveal on scroll ── */
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());

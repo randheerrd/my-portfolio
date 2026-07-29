@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /works/portfolioiq.html
 
 Sitemap: https://www.randheerkumar.com/sitemap.xml
