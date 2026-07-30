@@ -2,6 +2,10 @@
 *.avi
 .DS_Store
 **/.DS_Store
+node_modules/
+package-lock.json
+package.json
+generate-og.js
 
 # Local admin tool — never push to production
 new-project.html
