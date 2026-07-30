@@ -14,66 +14,6 @@
     .page { margin: 0 auto; max-width: 960px; padding: 0 24px; box-sizing: border-box; }
 
     /* ════════════════════════════════════
-       PASSWORD GATE
-    ════════════════════════════════════ */
-    .gate {
-      position: fixed; inset: 0; background: #fff; z-index: 9999;
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity .3s ease;
-    }
-    .gate.unlocked { opacity: 0; pointer-events: none; }
-    .gate__inner {
-      display: flex; flex-direction: column; align-items: center;
-      gap: 0; max-width: 360px; width: 100%; padding: 0 24px;
-    }
-    .gate__lock {
-      font-size: 28px; margin-bottom: 20px; opacity: .35;
-      filter: grayscale(1);
-    }
-    .gate__title {
-      font-size: 22px; font-weight: 500; color: var(--color-text-primary);
-      margin-bottom: 10px; text-align: center;
-    }
-    .gate__desc {
-      font-size: 13px; color: var(--color-text-secondary); line-height: 1.65;
-      text-align: center; margin-bottom: 28px;
-    }
-    .gate__form { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-    .gate__input {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--color-border);
-      font-family: 'Switzer', sans-serif; font-size: 14px;
-      color: var(--color-text-primary); outline: none; background: #fafafa;
-      box-sizing: border-box;
-    }
-    .gate__input:focus { border-color: var(--color-text-primary); background: #fff; }
-    .gate__input.shake {
-      animation: shake .3s ease;
-      border-color: #c0392b;
-    }
-    @keyframes shake {
-      0%,100%{transform:translateX(0)}
-      20%{transform:translateX(-6px)}
-      40%{transform:translateX(6px)}
-      60%{transform:translateX(-4px)}
-      80%{transform:translateX(4px)}
-    }
-    .gate__btn {
-      padding: 12px; background: var(--color-text-primary); color: #fff;
-      font-family: 'Switzer', sans-serif; font-size: 13px; border: none;
-      cursor: pointer; letter-spacing: .02em;
-    }
-    .gate__btn:hover { opacity: .85; }
-    .gate__error {
-      font-size: 12px; color: #c0392b; text-align: center;
-      min-height: 18px; margin-top: 4px;
-    }
-    .gate__back {
-      margin-top: 24px; font-size: 12px; color: var(--color-text-secondary);
-      text-decoration: none;
-    }
-    .gate__back:hover { color: var(--color-text-primary); }
-
-    /* ════════════════════════════════════
        INTRO SPLIT  (full-width 30 / 70)
     ════════════════════════════════════ */
     .intro-split {
