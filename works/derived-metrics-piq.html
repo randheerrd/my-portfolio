@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Case study: designing Derived Metrics for PortfolioIQ, a framework that lets investors build custom metrics like Rule of 40 from arithmetic formulae, plus the V2 computation engine that scaled it org-wide.">
+  <title>Derived Metrics | Randheer Kumar</title>
+  <link rel="canonical" href="https://www.randheerkumar.com/works/derived-metrics-piq.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Derived Metrics | Randheer Kumar">
+  <meta property="og:description" content="Letting VCs build their own metrics on top of existing data, from a V1 formula builder to a V2 org-wide computation engine.">
+  <meta property="og:image" content="https://www.randheerkumar.com/media/og-about.png">
+  <meta property="og:url" content="https://www.randheerkumar.com/works/derived-metrics-piq.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.randheerkumar.com/media/og-about.png">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Derived Metrics",
+    "description": "A framework that lets investors define custom metrics from simple arithmetic formulae, and have them behave exactly like any other metric across PortfolioIQ.",
+    "author": { "@type": "Person", "name": "Randheer Kumar", "url": "https://www.randheerkumar.com/" },
+    "url": "https://www.randheerkumar.com/works/derived-metrics-piq.html",
+    "keywords": ["Derived Metrics", "UX Design", "B2B SaaS", "PortfolioIQ", "System Design", "VC", "PE"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./_shared.css">
+  <style>
+    .page { margin: 0 auto; max-width: 960px; }
+    .sblk-body { max-width: none; }
+
+    /* ── Card grids ── */
+    .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .card-cell { padding: 20px 22px; background: var(--color-white); display: flex; flex-direction: column; }
+    .card-cell__cat  { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 6px; }
+    .card-cell__name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.4; margin-bottom: 8px; }
+    .card-cell__note { font-size: 12.5px; color: var(--color-text-secondary); line-height: 1.7; flex: 1; }
+
+    /* ── Callout ── */
+    .callout { background: #fafafa; border: 1px solid var(--color-border); padding: 18px 22px; margin-top: 20px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+    .callout strong { color: var(--color-text-primary); font-weight: 500; }
+    .callout-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .callout-row .callout { max-width: none; }
+
+    /* ── Tables ── */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .case-table { width: 100%; border-collapse: collapse; margin-top: 28px; border: 1px solid var(--color-border); font-size: 13px; }
+    .case-table th, .case-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--color-border); line-height: 1.6; vertical-align: top; color: var(--color-text-secondary); }
+    .case-table th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); font-weight: 500; background: #fafafa; }
+    .case-table tr:last-child td { border-bottom: none; }
+    .case-table td strong { color: var(--color-text-primary); font-weight: 500; }
+    .verdict-yes { color: var(--color-text-primary); font-weight: 500; }
+    .verdict-no  { color: var(--color-text-secondary); }
+    .case-table--glance td:first-child strong { color: var(--color-text-secondary); font-weight: 500; }
+    .case-table--glance td:not(:first-child) { color: var(--color-text-primary); }
+    .case-table--decisions td:last-child { color: var(--color-text-primary); }
+
+    /* ── Formula blocks ── */
+    .formula-block { background: #f7f6f2; border: 1px solid var(--color-border); border-radius: 4px; padding: 16px 20px; font-family: "SF Mono", "Menlo", "Consolas", monospace; font-size: 12.5px; color: var(--color-text-primary); overflow-x: auto; margin-top: 20px; line-height: 1.7; }
+    .fx { font-family: "SF Mono", "Menlo", "Consolas", monospace; background: #f7f6f2; padding: 1px 6px; border-radius: 3px; font-size: 12.5px; color: var(--color-text-primary); }
+
+    /* ── Two-col ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+    .two-col p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+    .two-col p strong { color: var(--color-text-primary); font-weight: 500; }
+    .two-col p + p { margin-top: 14px; }
+
+    /* ── Plain list ── */
+    ul.plain { list-style: none; padding: 0; margin-top: 16px; }
+    ul.plain li { padding: 14px 0; border-top: 1px solid var(--color-border); font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+    ul.plain li:first-child { border-top: none; }
+    ul.plain li strong { color: var(--color-text-primary); font-weight: 500; }
+
+    /* ── State grid (edge cases) ── */
+    .state-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .state-card { background: var(--color-white); padding: 20px; text-align: center; }
+    .state-glyph { display: inline-block; font-family: "SF Mono", monospace; font-size: 15px; font-weight: 600; color: #8a4a1e; background: #fbeee2; padding: 5px 12px; border-radius: 6px; margin-bottom: 10px; }
+    .state-card p { font-size: 12.5px; color: var(--color-text-primary); margin: 0; }
+    .state-cause { font-size: 11.5px; color: var(--color-text-secondary); margin-top: 4px; }
+
+    /* ── Hero shot ── */
+    .hero-shot { margin: 8px 0 0; }
+    .hero-shot__frame { background: #f7f6f2; border: 1px solid var(--color-border); border-radius: 8px; padding: 20px; overflow: hidden; }
+    .hero-shot__frame img { width: 100%; display: block; border-radius: 4px; }
+    .hero-shot__caption { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-top: 10px; line-height: 1.5; }
+
+    /* ── Hero diagram (HTML/CSS, illustrates the core idea) ── */
+    .hero-fig { margin-top: 8px; background: var(--color-text-primary); border-radius: 10px; padding: 40px; overflow: hidden; }
+    .hero-fig__grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center; }
+    .hero-fig__lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: .14em; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .hero-fig__rows { display: flex; flex-direction: column; gap: 8px; }
+    .hero-fig__row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 11px 14px; background: rgba(255,255,255,.05); border-radius: 5px; }
+    .hero-fig__row span:first-child { font-size: 12.5px; color: rgba(255,255,255,.72); }
+    .hero-fig__row span:last-child { font-family: "SF Mono", "Menlo", monospace; font-size: 12.5px; color: #fff; }
+    .hero-fig__arrow { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hero-fig__formula { font-family: "SF Mono", "Menlo", monospace; font-size: 11.5px; white-space: nowrap; display: flex; align-items: center; gap: 5px; padding: 9px 13px; background: rgba(255,255,255,.07); border-radius: 5px; }
+    .hero-fig__formula .tk-m { color: #8fd4bb; }
+    .hero-fig__formula .tk-t { color: #c3b6f0; }
+    .hero-fig__formula .tk-o { color: #f0a882; }
+    .hero-fig__line { width: 100%; height: 1px; background: rgba(255,255,255,.16); }
+    .hero-fig__out { padding: 20px 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; }
+    .hero-fig__out-name { font-size: 12.5px; color: rgba(255,255,255,.72); margin-bottom: 8px; }
+    .hero-fig__out-val { font-family: "SF Mono", "Menlo", monospace; font-size: 30px; color: #fff; line-height: 1; letter-spacing: -.01em; }
+    .hero-fig__out-note { font-size: 11px; color: rgba(255,255,255,.4); line-height: 1.55; margin-top: 12px; }
+    .hero-fig__caption { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-top: 12px; line-height: 1.5; }
+
+    /* ── Screen blocks ── */
+    .screen-blk { margin-top: 20px; }
+    .screen-blk img { width: 100%; display: block; border: 1px solid var(--color-border); border-radius: 4px; }
+    .screen-blk__caption { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-top: 8px; line-height: 1.5; }
+
+    /* ── Metric grid ── */
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .metric-cell { padding: 24px 20px; background: var(--color-white); }
+    .metric-cell__val { font-size: 28px; font-weight: 500; color: var(--color-text-primary); line-height: 1; margin-bottom: 8px; letter-spacing: -.01em; }
+    .metric-cell__label { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    /* ── Persona grid ── */
+    .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); margin-top: 28px; overflow: hidden; }
+    .persona-card { padding: 22px 24px; background: var(--color-white); }
+    .persona-card--wide { grid-column: 1 / -1; }
+    .persona-card__role { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+    .persona-card__note { font-size: 12.5px; color: var(--color-text-secondary); line-height: 1.7; }
+
+    /* ── Part divider ── */
+    .part-divider { margin: 56px 0 0; padding: 44px 34px; background: var(--color-text-primary); border-radius: 8px; text-align: center; }
+    .part-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: rgba(255,255,255,.55); font-weight: 500; margin-bottom: 12px; }
+    .part-title { font-size: 24px; color: #fff; max-width: 560px; margin: 0 auto; line-height: 1.35; }
+
+    /* ── Section kicker (signposts where we are in the story) ── */
+    .sblk-kicker { display: flex; align-items: center; gap: 10px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--color-text-secondary); font-weight: 500; margin-bottom: 10px; }
+    .sblk-kicker__n { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--color-text-primary); color: #fff; font-size: 9px; font-weight: 600; flex-shrink: 0; }
+    .sblk-kicker--summary .sblk-kicker__n { background: transparent; color: var(--color-text-secondary); width: auto; height: auto; }
+
+    /* Numbered section headings: badge sits inline with the title itself */
+    h2.sblk-head { display: flex; align-items: center; gap: 12px; }
+    h2.sblk-head .sblk-kicker__n { font-size: 11px; }
+
+    /* Section rhythm: generous air between sections so the page scans in blocks */
+    .sblk { padding-top: 104px; }
+    .sblk-head { margin-bottom: 24px; }
+    .sblk-kicker { margin-bottom: 14px; }
+
+    /* Summary band (hero-adjacent TL;DR before the narrative starts): spacing does the grouping, no box */
+    .summary-band .sblk + .sblk { padding-top: 88px; }
+    .part-divider { margin-top: 112px; }
+    .part-divider + .sblk { padding-top: 72px; }
+
+    /* ── Badge ── */
+    .badge { display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 4px; background: #fbeee2; color: #8a4a1e; margin-left: 8px; vertical-align: middle; }
+
+    /* ── Status strip ── */
+    .status-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .status-pill { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 20px; color: var(--color-text-secondary); }
+    .status-pill strong { color: var(--color-text-primary); font-weight: 500; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .status-dot--shipped { background: #0f6e56; }
+    .status-dot--progress { background: #854f0b; }
+
+    /* ── Link cards ── */
+    .link-cards { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+    .link-card { flex: 1 1 240px; background: var(--color-white); border: 1px solid var(--color-border); padding: 18px 20px; text-decoration: none; display: block; transition: background .14s; }
+    .link-card:hover { background: #f8f8f8; }
+    .lc-label { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-bottom: 6px; }
+    .lc-title { font-size: 13px; color: var(--color-text-primary); font-weight: 500; }
+    .lc-url { font-family: "SF Mono", monospace; font-size: 11px; color: var(--color-text-secondary); margin-top: 6px; word-break: break-all; }
+
+    @media (max-width: 809px) {
+      .card-grid-2, .card-grid-3, .two-col, .state-grid, .persona-grid, .metric-grid, .callout-row { grid-template-columns: 1fr; }
+      .hero-shot__frame { padding: 10px; border-radius: 6px; }
+      .hero-fig { padding: 24px 20px; }
+      .hero-fig__grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-fig__formula { white-space: normal; flex-wrap: wrap; }
+      .hero-fig__out-val { font-size: 26px; }
+      .part-divider { padding: 32px 20px; margin-top: 64px; }
+      .part-title { font-size: 20px; }
+      .sblk { padding-top: 64px; }
+      .summary-band .sblk + .sblk { padding-top: 56px; }
+      .part-divider + .sblk { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
+  </a>
+  <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+    <div class="burger-icon"><span></span><span></span></div>
+    <div class="close-icon"></div>
+  </button>
+</nav>
+
+<nav class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-links-row">
+    <div class="nav-links">
+      <a href="../"><p>Home</p></a>
+      <a href="../about.html"><p>About</p></a>
+      <a href="../work.html"><p>Work</p></a>
+      <a href="../playground.html"><p>Playground</p></a>
+    </div>
+    <div class="close-btn-col" id="closeBtn" role="button" aria-label="Close menu">
+      <div class="x-icon"></div>
+    </div>
+  </div>
+  <div class="menu-spacer"></div>
+  <a class="menu-cta" href="../Randheer_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+</nav>
+
+<main class="page">
+
+  <!-- ── Hero ── -->
+  <header class="doc-hero reveal">
+    <h1 class="doc-title">Derived Metrics: letting VCs build their own metrics on top of existing data</h1>
+    <p class="doc-sub" style="color: var(--color-text-primary);">A framework that lets investors define custom metrics, like Rule of 40 or Revenue per Employee, from simple arithmetic formulae, so they behave exactly like any other metric across the tool.</p>
+  </header>
+
+  <!-- ── Hero diagram ── -->
+  <div class="hero-fig reveal">
+    <div class="hero-fig__grid">
+      <div>
+        <div class="hero-fig__lbl">Metrics the company reports</div>
+        <div class="hero-fig__rows">
+          <div class="hero-fig__row"><span>ARR Growth Rate</span><span>28.1%</span></div>
+          <div class="hero-fig__row"><span>Profit Margin</span><span>14.2%</span></div>
+        </div>
+      </div>
+      <div class="hero-fig__arrow">
+        <div class="hero-fig__line"></div>
+        <div class="hero-fig__formula">
+          <span class="tk-m">ARRGrowthRate</span><span class="tk-t">[t]</span><span class="tk-o">+</span><span class="tk-m">ProfitMargin</span><span class="tk-t">[t]</span>
+        </div>
+        <div class="hero-fig__line"></div>
+      </div>
+      <div>
+        <div class="hero-fig__lbl">Metric the investor defines</div>
+        <div class="hero-fig__out">
+          <div class="hero-fig__out-name">Rule of 40</div>
+          <div class="hero-fig__out-val">42.3%</div>
+          <div class="hero-fig__out-note">Charts, rolls up, and benchmarks exactly like a native metric</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-fig__caption">The core idea: user-defined arithmetic over reported metrics, promoted to a first-class metric</div>
+
+  <!-- ── Meta ── -->
+  <div class="meta-grid reveal">
+    <div>
+      <div class="meta-lbl">Role</div>
+      <div class="meta-val">Product &amp; Design</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Company</div>
+      <div class="meta-val">PortfolioIQ (Synaptic)</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Focus</div>
+      <div class="meta-val">0→1 feature, system design, edge-case UX</div>
+    </div>
+    <div>
+      <div class="meta-lbl">Surfaces</div>
+      <div class="meta-val">Customer tool + Admin UI</div>
+    </div>
+  </div>
+
+  <!-- ── Status ── -->
+  <div class="status-strip reveal">
+    <div class="status-pill"><span class="status-dot status-dot--shipped"></span><strong>V1 shipped.</strong>&nbsp;Formula builder, arithmetic engine, edge-case handling</div>
+    <div class="status-pill"><span class="status-dot status-dot--shipped"></span><strong>V2 shipped.</strong>&nbsp;Conditionals, granularity scoping, and org-wide bulk creation (GDMT) all live</div>
+  </div>
+
+  <!-- ── Summary band: at-a-glance + key decisions, read before the narrative ── -->
+  <div class="summary-band">
+  <div class="sblk reveal">
+    <div class="sblk-kicker sblk-kicker--summary"><span>Before you dive in</span></div>
+    <h2 class="sblk-head">At a glance</h2>
+    <div class="sblk-body">
+      <p>Two phases of the same system, built for two different users. V1 let one investor write one formula on one company. V2 scaled that to an internal ops team standardizing metrics across 150+ companies.</p>
+    </div>
+    <div class="table-scroll"><table class="case-table case-table--glance">
+      <thead><tr><th></th><th>V1 (Shipped)</th><th>V2 (Shipped)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Who it's for</strong></td><td>External investor customers</td><td>Internal PortfolioIQ ops teams (ingestion, finance, portfolio ops, admins)</td></tr>
+        <tr><td><strong>Formula language</strong></td><td>Arithmetic only (+, −, ×, ÷), time refs <span class="fx">t-2</span> … <span class="fx">t+2</span></td><td>+ Conditionals (<span class="fx">IF/THEN/ELSE</span>, <span class="fx">EXISTS</span>), granularity-scoped fallbacks, derived-to-derived chaining (depth 5)</td></tr>
+        <tr><td><strong>Computation engine</strong></td><td>Flat evaluation, SUM-default roll-up</td><td>Dependency-graph execution, derived metrics participate in roll-ups, per-period failure diagnostics</td></tr>
+        <tr><td><strong>Trust &amp; edge cases</strong></td><td>Overflow / div-by-zero / unresolvable states, cycle detection</td><td>Cycle detection extended to conditional branches (conservative by design)</td></tr>
+        <tr><td><strong>Rollout</strong></td><td>One formula, one company, one investor</td><td>Bulk creation (GDMT): an admin defines once, then it resolves org-wide across every company</td></tr>
+        <tr><td><strong>Research</strong></td><td>3 independent signals: customer ask, internal usage research, competitive teardown</td><td>Structured stakeholder design sessions, skipping fresh research on purpose since V1 had already validated the need</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ── Key Product Decisions ── -->
+  <div class="sblk reveal">
+    <div class="sblk-kicker sblk-kicker--summary"><span>Before you dive in</span></div>
+    <h2 class="sblk-head">Key product decisions</h2>
+    <div class="sblk-body">
+      <p>Four calls shaped this system more than any single screen, each taking on cost or risk on purpose.</p>
+    </div>
+    <div class="table-scroll"><table class="case-table case-table--decisions">
+      <thead><tr><th>Decision</th><th>Trade-off accepted</th><th>Why it paid off</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Structured metric references, not formula strings</strong></td>
+          <td>Heavier data model at V1, before V2's needs existed</td>
+          <td>The highest-leverage call in the project. Remapping, derived-to-derived chaining, and GDMT resolution were all cheap later instead of redesigns</td>
+        </tr>
+        <tr>
+          <td><strong>Block-based tokens over free text</strong></td>
+          <td>Less flexible than raw text; V2 had to extend the same token model</td>
+          <td>Carried through both versions without a redesign</td>
+        </tr>
+        <tr>
+          <td><strong>Text-based editing over a visual node canvas (V2)</strong></td>
+          <td>Rejected the more novel-looking solution every time it came up</td>
+          <td>Scored across all 23 V2 stories, text won on all three axes: associates are power users, not casual dabblers</td>
+        </tr>
+        <tr>
+          <td><strong>Bulk creation sequenced as its own phase</strong></td>
+          <td>Admins waited longer for V2's highest-leverage capability</td>
+          <td>Shipped once conditionals and graph execution were proven, instead of compounding two kinds of risk at once</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div>
+
+  <!-- ── Part One divider ── -->
+  <div class="part-divider reveal">
+    <div class="part-kicker">Part One</div>
+    <div class="part-title">V1: from spreadsheet math to a native metric</div>
+  </div>
+
+  <!-- ── The problem ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">1</span>Why derived metrics needed to exist</h2>
+    <div class="sblk-body">
+      <p>Analysts and VCs don't just consume the metrics a company reports. They build their own on top of them: <span class="fx">Rule of 40</span>, <span class="fx">Revenue per Employee</span>, sector-specific ratios like <span class="fx">RASM</span> for airlines. PortfolioIQ had no way to let someone define one of these and have it behave like a native metric: chart it, roll it up, trust it. So that math happened in spreadsheets outside the tool, at the exact moment we should have been most useful.</p>
+      <p><strong>Why it mattered:</strong> two signals made this a priority, not a nice-to-have. Greenoaks asked for it directly. Their team was already computing metrics like this outside PortfolioIQ. And internal usage research traced almost every analyst question back to the same root: <em>how is this company actually performing?</em> That question nearly always meant combining two or more raw metrics.</p>
+    </div>
+  </div>
+
+  <!-- ── Research validation ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">2</span>Use cases &amp; research validation</h2>
+    <div class="sblk-body">
+      <p>A customer ask and internal usage research both pointed the same way. The third signal was a competitive teardown, to check whether the market had already converged on a shared mental model, and how much interaction-design risk we were taking on.</p>
+    </div>
+    <div class="callout-row">
+      <div class="callout">
+        <strong>Standard Metrics</strong> ships a calculated-metrics builder with the same primitives we converged on independently (operators, time offsets, metric operands) and uses Rule of 40 as its own canonical example, the same metric Greenoaks asked for. Two unrelated sources landing on the same example told us it's the default use case, not an edge case. It goes further with <span class="fx">CASE</span> logic, which we left out of v1 on purpose.
+      </div>
+      <div class="callout">
+        <strong>Chronograph</strong> ships a similar custom-metric flow, plus a <span class="fx">"Track this metric for all my portfolio companies"</span> toggle, basically a one-click version of what became our V2 bulk-creation system (GDMT), which shipped later with a more explicit admin flow. Its formula input is just a plain text box, though, with no block-based safety or autocomplete. That's where our design carries more rigor.
+      </div>
+    </div>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/chronograph-competitor-reference.png" alt="Chronograph competitor reference: custom metric creation modal, metric selection, formula creation page, and company metrics list grouped by category">
+      <div class="screen-blk__caption">Chronograph: custom metric modal, formula creation page with the "track for all companies" toggle, and category-grouped metrics list</div>
+    </div>
+
+    <div class="sblk-body" style="margin-top: 24px;">
+      <p><strong>Concrete use cases we validated against</strong>, spanning sector-specific and cross-sector needs, so the design targeted a general arithmetic engine rather than a handful of hardcoded formulas.</p>
+    </div>
+    <div class="table-scroll"><table class="case-table">
+      <thead><tr><th>Use case</th><th>Who needs it</th><th>Formula</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rule of 40</strong></td><td>SaaS investors judging growth vs. profitability</td><td><span class="fx">ARRGrowthRate[t] + ProfitMargin[t]</span></td></tr>
+        <tr><td><strong>PEPM</strong> (per employee/month)</td><td>HRMS investors benchmarking unit economics</td><td><span class="fx">Revenue[t] / Headcount[t] / 12</span></td></tr>
+        <tr><td><strong>RASM</strong> (revenue/seat mile)</td><td>Airline investors comparing efficiency</td><td><span class="fx">Revenue[t] / AvailableSeatMiles[t]</span></td></tr>
+        <tr><td><strong>Revenue per employee</strong></td><td>Cross-portfolio efficiency comparisons</td><td><span class="fx">Revenue[t] / Headcount[t]</span></td></tr>
+        <tr><td><strong>Custom growth index</strong></td><td>Firms with proprietary scoring models</td><td><span class="fx">(ARRGrowthRate[t]*0.6) + (HeadcountGrowth[t]*0.4)</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="sblk-body" style="margin-top: 20px;">
+      <p>One story, building analyses on custom metrics, was explicitly descoped for v1. I designed the data model so that door stays open, without paying its cost now.</p>
+    </div>
+  </div>
+
+  <!-- ── Formula builder ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">3</span>What made it hard: designing the formula builder</h2>
+    <div class="sblk-body">
+      <p>The riskiest part of this feature wasn't the math. It was making formula entry feel safe for a non-technical, deadline-driven user. Free-text input invites typos and silent errors, so the design leans on constrained, block-based input instead.</p>
+    </div>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/01-formula-empty-state.png" alt="Derived Metrics creation panel in its empty state: metric name, formula field with a granularity selector, unit dropdown, and optional description">
+      <div class="screen-blk__caption">Where it starts: the empty creation panel, opened over the company's live metrics table</div>
+    </div>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/06-metric-search-dropdown.png" alt="Derived Metrics panel with the inline metric search dropdown open, showing matching metrics like ARPU, ARR, CARR, and GDR while building a Rule of 40 formula">
+      <div class="screen-blk__caption">Inline metric search open mid-formula, matching on partial input while building Rule of 40</div>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card-cell">
+        <div class="card-cell__name">Every token is a block</div>
+        <div class="card-cell__note">Operators, brackets, numbers, and metric references are each inserted and deleted as a single unit. One backspace removes one whole block, which prevents the "half-edited metric name" state common in free-text formula fields.</div>
+      </div>
+      <div class="card-cell">
+        <div class="card-cell__name">Metric search is inline</div>
+        <div class="card-cell__note">Typing 2+ characters opens a dropdown across local and global metric names, each showing its full parent path, so <span class="fx">ARR Growth Rate</span> and <span class="fx">Headcount Growth Rate</span> are distinguishable before committing.</div>
+      </div>
+      <div class="card-cell">
+        <div class="card-cell__name">Time indexing is first-class</div>
+        <div class="card-cell__note">Metrics reference at <span class="fx">t-2 … t+2</span>, making period-over-period formulas expressible in the same system as static ratios.</div>
+      </div>
+      <div class="card-cell">
+        <div class="card-cell__name">Tokens are color-coded by type</div>
+        <div class="card-cell__note">Keywords, metrics, derived metrics, operators, time refs, and numbers each get a distinct color. A formula reads as shape before a user parses a word of it, the same reason code editors syntax-highlight.</div>
+      </div>
+    </div>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/04-formula-controls-and-legend.png" alt="Formula builder controls: time reference picker, granularity dropdown, currency selector, and color-coded token legend">
+      <div class="screen-blk__caption">Time reference picker, per-formula granularity scoping, currency selection, and the token color legend</div>
+    </div>
+
+    <pre class="formula-block">Simple valuation   = ARR[t] * 4
+Rule of 40         = ARRGrowthRate[t] + ProfitMargin[t]</pre>
+
+    <div class="callout"><strong>Design principle:</strong> a derived metric should be indistinguishable from a native one everywhere except where the difference is genuinely useful, like on its detail page, where seeing the formula and its live substitutions builds trust in the number.</div>
+  </div>
+
+  <!-- ── The part I owned: edge cases ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">4</span>The part I owned: edge cases and computational trust</h2>
+    <div class="sblk-body">
+      <p>Once users chain formulae on top of formulae, the real design work stops being about the happy path. I owned the states below, and closing them was a gating item before engineering could build.</p>
+    </div>
+
+    <div class="state-grid">
+      <div class="state-card">
+        <div class="state-glyph">#</div>
+        <p><strong>Overflow</strong></p>
+        <div class="state-cause">Value exceeds ±10 trillion</div>
+      </div>
+      <div class="state-card">
+        <div class="state-glyph">÷0</div>
+        <p><strong>Division by zero</strong></p>
+        <div class="state-cause">Denominator resolves to 0</div>
+      </div>
+      <div class="state-card">
+        <div class="state-glyph">—</div>
+        <p><strong>Unresolvable</strong></p>
+        <div class="state-cause">Input metric missing or deleted</div>
+      </div>
+    </div>
+    <div class="sblk-body" style="margin-top: 20px;">
+      <p>Each state gets its own compact cell plus an explanatory tooltip, so a user scanning a table full of derived metrics can tell "genuinely zero" apart from "broken" apart from "too large to be meaningful," at a glance.</p>
+    </div>
+
+    <h4 style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-top: 32px; margin-bottom: 10px;">Cyclic dependency prevention</h4>
+    <div class="sblk-body">
+      <p>Derived metrics can reference other derived metrics, so the system needs a strict evaluation order and must actively reject formulas that would create a cycle. I treated this as a validation-time problem, not a runtime one: saving a formula runs a dependency check and blocks with a clear explanation, rather than saving it and failing silently at computation time.</p>
+    </div>
+    <pre class="formula-block">A = B + 10
+C = A - 2
+
+// Editing A to reference C creates a cycle:
+A = B + 10 - C     → rejected: A depends on C, which depends on A</pre>
+
+    <h4 style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-top: 32px; margin-bottom: 10px;">Formula integrity under mapping changes</h4>
+    <div class="sblk-body">
+      <p>If <span class="fx">B</span> in <span class="fx">A = B + C</span> gets remapped to <span class="fx">D</span> during tagging, the formula must update to <span class="fx">A = D + C</span> automatically. Otherwise a derived metric silently points at the wrong data. This is the practical payoff of storing formula dependencies as structured references rather than strings: a remap becomes a reference update, not a find-and-replace.</p>
+    </div>
+  </div>
+
+  <!-- ── Where it shows up & Impact ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">5</span>Where it shows up, and what changed</h2>
+    <div class="sblk-body">
+      <p>Derived metrics surface everywhere a native metric does: the all-metrics list, the metric detail page (sibling-metric context plus a live-substitution tooltip), and an equivalent Admin UI. Deliberately excluded from v1: the tagging tool and custom analyses, scoped out to ship faster with a data model built so neither is a rewrite later.</p>
+    </div>
+    <div class="metric-grid">
+      <div class="metric-cell">
+        <div class="metric-cell__val">60%</div>
+        <div class="metric-cell__label">Of customer firms have created at least one derived metric since launch</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell__val">12–13</div>
+        <div class="metric-cell__label">Derived metrics created per organization, on average</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell__val">2</div>
+        <div class="metric-cell__label">Most common formulas: Rule of 40 and Revenue Growth, matching the research prediction</div>
+      </div>
+    </div>
+    <div class="sblk-body" style="margin-top: 20px;">
+      <p>60% adoption in one release with no marketing push means the feature reached past its original requester to become a default workflow. And 12–13 metrics per org means firms aren't creating one-off formulas and stopping, they're standardizing on a set, exactly the behavior the usage research predicted.</p>
+    </div>
+    <div class="callout">
+      <strong>What these numbers don't show:</strong> how much spreadsheet work they actually replaced. I didn't build time-saved or spreadsheet-reduction instrumentation into v1 before shipping. Adoption proves people are using it, not that the underlying pain went away. That's the measurement gap I'd close first in a v1.1.
+    </div>
+  </div>
+
+  <!-- ── Reflection (V1) ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">6</span>What this taught me going into V2</h2>
+    <div class="sblk-body">
+      <p>The hardest part wasn't the formula UX. It was resisting scope creep toward "let users write any function," and constraining hard to arithmetic-only, block-based input instead. That constraint is what made the error states, cycle detection, and mapping-safety guarantees tractable in one release rather than an open-ended research project.</p>
+    </div>
+  </div>
+
+  <!-- ── Part Two divider ── -->
+  <div class="part-divider reveal">
+    <div class="part-kicker">Part Two</div>
+    <div class="part-title">V2: turning a formula field into a computation engine</div>
+  </div>
+
+  <!-- ── Why a V2 ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">1</span>Why a V2: from "one investor, one formula" to an org-wide engine</h2>
+    <div class="sblk-body">
+      <p>V1 answered a narrow question well: can one investor define one arithmetic formula on one company? Usage exposed a harder problem underneath. The teams who ingest and standardize data across 150+ portfolio companies were hitting the same ceiling: one static formula, no conditionals, no per-granularity logic, no way to define a metric once and roll it out everywhere.</p>
+      <p>V2 is a three-pillar upgrade to the same system: a richer <strong>formula language</strong> (conditionals, granularity scoping, derived-to-derived chaining to depth 5), a more capable <strong>computation engine</strong> (roll-up participation, dependency-graph execution, granular error reporting), and a <strong>bulk creation system</strong> sequenced deliberately as a later phase, once the first two hardened. All three have since shipped.</p>
+    </div>
+    <div class="link-cards">
+      <a class="link-card" href="https://ttt-five-pi.vercel.app/derived-metrics-v3.html" target="_blank" rel="noopener">
+        <div class="lc-label">Prototype</div>
+        <div class="lc-title">Derived Metrics V2: interactive build</div>
+        <div class="lc-url">ttt-five-pi.vercel.app/derived-metrics-v3.html</div>
+      </a>
+      <a class="link-card" href="https://www.figma.com/design/QxFf1kMqIkx8cFahKm5yBJ/Derived-Metric-V2?node-id=1-8774&t=rAFP6DA3GqYzDQPs-0" target="_blank" rel="noopener">
+        <div class="lc-label">Design</div>
+        <div class="lc-title">Full Figma spec</div>
+        <div class="lc-url">figma.com/design/…Derived-Metric-V2</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── The problems V1 couldn't solve ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">2</span>The problems V1 couldn't solve</h2>
+    <div class="sblk-body">
+      <p>Five internal personas, one recurring pattern: doing it in Excel because the tool can't. Grouped by who was affected rather than by feature area, since the same missing capability shows up as a different problem depending on who hits it.</p>
+    </div>
+    <div class="table-scroll"><table class="case-table">
+      <thead><tr><th>Persona</th><th>Pain point</th><th>Root cause</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Associates &amp; Analysts</strong><br>Data Ingestion</td><td>Track "which company reports what" in a side spreadsheet; wrong annualization on one granularity; Rule of 40 computed in Excel and re-uploaded</td><td>No conditional fallback (Revenue→ARR); one static formula per granularity</td></tr>
+        <tr><td><strong>Finance Team</strong><br>Middle Office</td><td>Fund/portfolio aggregates rebuilt by hand every reporting cycle</td><td>Derived metrics sit outside the roll-up engine entirely</td></tr>
+        <tr><td><strong>Portfolio Operations</strong><br>KPI Tracking</td><td>Growth metrics and unit-economics ratios live in Excel with manual IF-guards; bespoke formula per company for Gross Margin %</td><td>No conditional logic</td></tr>
+        <tr><td><strong>Partners &amp; Principals</strong><br>Front Office</td><td>See composite benchmarks only in offline board decks, not dashboards; ad-hoc reconciliation requests</td><td>No derived-to-derived chaining; inconsistent per-entity setup</td></tr>
+        <tr><td><strong>Organization Admins</strong></td><td>Standards live in wiki pages with no enforcement; updating a formula means touching every company; no visibility into who's behind</td><td>No way to define a metric once and resolve it everywhere</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ── Opportunity solution tree ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">3</span>Turning problems into a shortlist: the opportunity solution tree</h2>
+    <div class="sblk-body">
+      <p>With five personas and a wide spread of problems, the risk was solving each complaint in isolation. Instead, every user story went through the same discipline: propose 2–3 candidate solutions, score each on feasibility, desirability, and viability, then map survivors back to a small set of outcomes the whole tree needed to serve: eliminate spreadsheet workarounds, make derived metrics trustworthy and debuggable, and scale standardization without per-company toil.</p>
+    </div>
+    <div class="table-scroll"><table class="case-table">
+      <thead><tr><th>Candidate solution (US-007: referencing derived metrics)</th><th>Feasibility</th><th>Desirability</th><th>Viability</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Dependency graph visualizer with cycle warnings</td><td>Medium</td><td>High</td><td>High</td><td class="verdict-yes">Chosen: makes dependencies transparent before save, builds trust</td></tr>
+        <tr><td>Treat derived metrics identically in autocomplete</td><td>High</td><td>High</td><td>High</td><td class="verdict-yes">Chosen: near-zero cost, reuses the existing metric picker</td></tr>
+        <tr><td>Visual node-based composable canvas</td><td>Low (full new editing surface)</td><td>Medium</td><td>Low</td><td class="verdict-no">Rejected: overlaps with the formula editor, high cost for marginal gain</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sblk-body" style="margin-top: 20px;">
+      <p>Run across all 23 stories, this consistently favored text-based editing over visual canvases, and pushed bulk creation out into its own follow-on phase rather than folding it into the core editor.</p>
+    </div>
+  </div>
+
+  <!-- ── The three pillars ── -->
+  <div class="sblk reveal">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">4</span>Three pillars, concretely</h2>
+
+    <h4 style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-top: 8px; margin-bottom: 10px;">1. Formula language expansion</h4>
+    <div class="sblk-body">
+      <p>Conditional logic is the headline addition: <span class="fx">IF...THEN...ELSE</span> with an <span class="fx">EXISTS</span> check for gap-filling.</p>
+    </div>
+    <pre class="formula-block">Revenue (normalized) = IF Revenue[t] EXISTS THEN Revenue[t] ELSE ARR[t]</pre>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/02-conditional-formula.png" alt="A live conditional IF/THEN/ELSE formula shipped in the Derived Metrics panel">
+      <div class="screen-blk__caption">The shipped version: a real conditional formula, not a mockup</div>
+    </div>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/03-help-panel-and-formula.png" alt="An ARR Growth YoY conditional formula beside the in-context help panel documenting operators, time references, and syntax examples">
+      <div class="screen-blk__caption">A bigger language needs teaching: syntax reference sits beside the editor, not in external docs</div>
+    </div>
+
+    <div class="sblk-body" style="margin-top: 20px;">
+      <p>Granularity-scoped fallbacks solve the annualization problem directly. The same fallback chain now carries a different formula per granularity instead of one formula misapplied to all of them. And derived metrics can reference other derived metrics up to a dependency depth of 5, resolved via topological sort, for example <span class="fx">Rule of 40 = RevenueGrowth[t] + EBITDAMargin[t]</span>, where both inputs are themselves derived.</p>
+    </div>
+
+    <div class="screen-blk">
+      <img src="../media/derived-metrics/05-alternate-formula-stack.png" alt="Rule of 40 formula with a second alternate formula being added below it, each independently scoped by granularity">
+      <div class="screen-blk__caption">"Add Alternate Formula" in action: a second formula stacked under the same metric, each scoped to its own granularity</div>
+    </div>
+
+    <h4 style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-top: 32px; margin-bottom: 10px;">2. Computation engine enhancements</h4>
+    <div class="sblk-body">
+      <p>Derived metrics now participate in roll-ups, extending population priority from V1's two steps to three: reported value, rolled-up reported metric, then rolled-up derived value itself. Execution runs as a full dependency-graph traversal, and the three V1 failure states split into distinct, logged reasons per period instead of one blank cell. The "-" state matures into an actual diagnostic.</p>
+    </div>
+
+    <h4 style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-top: 32px; margin-bottom: 10px;">3. Bulk creation system <span class="badge" style="background: #e1f5ee; color: #0f6e56;">Shipped</span></h4>
+    <div class="sblk-body">
+      <p>An admin defines a formula once at the org level (a Global Derived Metric Template, or GDMT), which resolves to every company's local mappings automatically, with a downloadable resolution report, auto-apply to new companies, and a per-company "reset to GDMT" action. This is the piece that turns "define a metric 150 times" into "define a metric once."</p>
+    </div>
+
+    <h4 style="font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-top: 32px; margin-bottom: 10px;">Guardrails</h4>
+    <div class="table-scroll"><table class="case-table">
+      <thead><tr><th>Constraint</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Max 5 formulae per fallback chain; max dependency depth of 5</td><td>Bounds evaluation legibility and how far a topological sort has to go before failing gracefully</td></tr>
+        <tr><td>Bulk creation is admin-only and errors on an existing mapping</td><td>Individual creation stays open to all users; prevents a GDMT from silently overwriting a company's metric</td></tr>
+        <tr><td>Roll-up method appropriateness is the user's responsibility</td><td>The system won't second-guess whether SUM vs. AVERAGE is semantically correct</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ── Reflection on V2 ── -->
+  <div class="sblk reveal" style="padding-bottom: 56px;">
+    <h2 class="sblk-head"><span class="sblk-kicker__n">5</span>What I'd revisit before a V3</h2>
+    <div class="sblk-body">
+      <p>The biggest shift from V1 to V2 wasn't the formula language. It was who the user became. V1 was designed for one investor building one metric; V2 had to hold up for an operations team standardizing hundreds of metrics across a portfolio, where a silently-broken formula doesn't just confuse one person, it corrupts a fund-level number. That's why the guardrails exist as hard limits rather than warnings, and why cycle detection errs conservative even at the cost of occasionally rejecting a formula that would've worked fine.</p>
+    </div>
+    <div class="callout"><strong>What I'd do differently:</strong> two honest gaps, not two vindicated bets. I didn't instrument v1 to measure the actual problem it was meant to solve. I can show adoption, not spreadsheet-hours saved. And skipping fresh research for V2 was a calculated risk under time pressure that I've never gone back to validate with real post-launch signal; it's worked so far, but "hasn't broken yet" isn't the same as "was the right call." Both are the first things I'd fix before a V3.</div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-copy">©2026 randheer kumar</span>
+  <nav class="footer-links" aria-label="Social links">
+    <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GITHUB</a>
+    <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+  </nav>
+</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
+(function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+(function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
+</script>
+<script src="./_toc.js"></script>
+</body>
+</html>
