@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Case study: designing Insights by Synaptic, the mobile app that brings alternative data on 500,000+ private companies to investors on the go. Covers search, company overviews, cheat sheet, and the signals inbox.">
+  <title>Synaptic Mobile App — Randheer Kumar</title>
+  <link rel="canonical" href="https://www.randheerkumar.com/works/synaptic-mobile-app.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Synaptic Mobile App — Randheer Kumar">
+  <meta property="og:description" content="Designing Insights by Synaptic — alternative data on 500,000+ private companies, rebuilt for investors on the move.">
+  <meta property="og:image" content="https://www.randheerkumar.com/media/synaptic-mobile/01-home.png">
+  <meta property="og:url" content="https://www.randheerkumar.com/works/synaptic-mobile-app.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.randheerkumar.com/media/synaptic-mobile/01-home.png">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Synaptic Mobile App",
+    "description": "Design of Insights by Synaptic — an iOS and Android app giving investors alternative data on 500,000+ private companies, with search, company overviews, a pre-meeting cheat sheet, and a personalised signals inbox.",
+    "author": { "@type": "Person", "name": "Randheer Kumar", "url": "https://www.randheerkumar.com/" },
+    "url": "https://www.randheerkumar.com/works/synaptic-mobile-app.html",
+    "keywords": ["UX Design", "UI Design", "Mobile App", "iOS", "Android", "Synaptic", "Alternative Data", "Private Markets", "Investing"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./_shared.css">
+  <style>
+    .page { margin: 0 auto; max-width: 960px; padding: 0 24px; box-sizing: border-box; }
+
+    /* ════════════════════════════════════
+       INTRO SPLIT  (full-width 30 / 70)
+    ════════════════════════════════════ */
+    .intro-split {
+      display: grid;
+      grid-template-columns: 30fr 70fr;
+      align-items: start;
+      width: 100%;
+      margin-top: 80px;
+    }
+    .intro-split__left {
+      position: sticky;
+      top: 80px;
+      min-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 48px 52px 56px;
+    }
+    /* Portrait video centred on the blank 16:9 slide, so it matches the
+       other slides in the grid instead of breaking the rhythm */
+    .intro-split__frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #080a02;   /* matches the black used inside the video + slides */
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--color-border);
+      line-height: 0;
+    }
+    .intro-split__frame > video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    /* 16:9 slides span the full width of the two-up phone grid */
+    .intro-split__wide { grid-column: 1 / -1; }
+    .intro-split__field {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .intro-split__field + .intro-split__field {
+      margin-top: 28px;
+    }
+    .intro-split__field-label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: .14em;
+      color: var(--color-text-secondary);
+    }
+    .intro-split__field-val {
+      font-size: 14px; color: var(--color-text-primary); line-height: 1.6;
+    }
+    .intro-split__field-val a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .intro-split__right {
+      display: flex; flex-direction: column;
+      gap: 40px;
+      padding: 40px;
+      background: transparent;
+    }
+    .intro-split__img-wrap {
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--color-border);
+    }
+    .intro-split__img-wrap img {
+      width: 100%; display: block;
+    }
+
+    /* ── Phone screens sit two-up on wide viewports ── */
+    .intro-split__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .intro-split {
+        grid-template-columns: 1fr;
+        margin-top: 40px;
+      }
+      .intro-split__left {
+        position: static;
+        height: auto;
+        justify-content: flex-start;
+        padding: 40px 24px 32px;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .intro-split__right { order: 2; padding: 24px; gap: 24px; }
+      .intro-split__grid { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../" class="nav-logo">
+    <span class="nav-logo__name">Randheer Kumar</span>
+    <span class="nav-logo__role">Product Designer</span>
+  </a>
+  <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+    <div class="burger-icon"><span></span><span></span></div>
+    <div class="close-icon"></div>
+  </button>
+</nav>
+
+<nav class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-links-row">
+    <div class="nav-links">
+      <a href="../"><p>Home</p></a>
+      <a href="../about.html"><p>About</p></a>
+      <a href="../work.html"><p>Work</p></a>
+      <a href="../playground.html"><p>Playground</p></a>
+    </div>
+    <div class="close-btn-col" id="closeBtn" role="button" aria-label="Close menu">
+      <div class="x-icon"></div>
+    </div>
+  </div>
+  <div class="menu-spacer"></div>
+  <a class="menu-cta" href="../Randheer_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+</nav>
+
+<!-- ── Intro split ── -->
+<div class="intro-split reveal">
+
+  <!-- LEFT 30% -->
+  <div class="intro-split__left">
+
+    <div class="intro-split__field">
+      <span class="intro-split__field-label">Name</span>
+      <span class="intro-split__field-val">Synaptic Mobile App</span>
+    </div>
+
+    <div class="intro-split__field">
+      <span class="intro-split__field-label">Overview</span>
+      <span class="intro-split__field-val">Insights by Synaptic puts alternative data on 500,000+ private companies in an investor's pocket. The desktop platform was built for long research sessions; the app had to work in the ten minutes before a meeting. The design centres on four moves — search across 450,000+ companies, a company overview that organises every dataset into one readable story, a Cheat Sheet that surfaces only what changed since you last looked, and a personalised inbox of signals on the companies you track.</span>
+    </div>
+
+    <div class="intro-split__field">
+      <span class="intro-split__field-label">My Role</span>
+      <span class="intro-split__field-val">UI/UX Design, Interaction Design, Design System</span>
+    </div>
+
+    <div class="intro-split__field">
+      <span class="intro-split__field-label">Platform</span>
+      <span class="intro-split__field-val"><a href="https://apps.apple.com/in/app/insights-by-synaptic/id1671711710" target="_blank" rel="noopener">iOS — App Store ↗</a></span>
+    </div>
+
+  </div>
+
+  <!-- RIGHT 70% — screens -->
+  <div class="intro-split__right">
+    <div class="intro-split__grid">
+
+      <div class="intro-split__frame intro-split__wide">
+        <video src="../media/synaptic-mobile/intro.mp4"
+               autoplay muted loop playsinline controls
+               preload="metadata"
+               aria-label="Insights by Synaptic mobile app intro video"></video>
+      </div>
+
+      <div class="intro-split__img-wrap intro-split__wide">
+        <img src="../media/synaptic-mobile/01-app-store.png" alt="App Store screenshots for Insights by Synaptic: discover from a pool of 500,000+ companies, glimpse and get an overview, get up to speed on changes since your last meeting, and smart signals on your portfolio and followed companies">
+      </div>
+
+      <div class="intro-split__img-wrap"><img src="../media/synaptic-mobile/02-search-empty.png" alt="Search screen empty state, reading your search for the next unicorn ends here" loading="lazy"></div>
+      <div class="intro-split__img-wrap"><img src="../media/synaptic-mobile/03-search-no-results.png" alt="No results found state within a company's Team tab, suggesting the user shorten or rephrase the search" loading="lazy"></div>
+      <div class="intro-split__img-wrap"><img src="../media/synaptic-mobile/04-team-empty.png" alt="No team information available state, explaining that contact data for the company is still being gathered" loading="lazy"></div>
+      <div class="intro-split__img-wrap"><img src="../media/synaptic-mobile/05-funding-partial.png" alt="Funding tab showing total funding across rounds, with one round noting that investor details are unavailable" loading="lazy"></div>
+      <div class="intro-split__img-wrap"><img src="../media/synaptic-mobile/06-briefing-empty.png" alt="Your briefing inbox empty state, prompting the user to follow companies to start seeing updates" loading="lazy"></div>
+      <div class="intro-split__img-wrap"><img src="../media/synaptic-mobile/07-inbox-empty.png" alt="Inbox empty state with suggested companies to follow based on the user's affinity" loading="lazy"></div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <span class="footer-copy">©2026 randheer kumar</span>
+  <nav class="footer-links" aria-label="Social links">
+    <a href="https://github.com/randheerrd" target="_blank" rel="noopener">GITHUB</a>
+    <a href="mailto:randheerkumar149@gmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/randheerrd/" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://dribbble.com/randheerrd" target="_blank" rel="noopener">DRIBBBLE</a>
+  </nav>
+</footer>
+
+<script>
+/* ── Reveal on scroll ── */
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el,i){el.style.transitionDelay=(i%7*50)+'ms';io.observe(el);});}());
+
+/* ── Menu ── */
+(function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+
+/* ── Nav hide on scroll ── */
+(function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
+</script>
+<script src="./_toc.js"></script>
+</body>
+</html>
