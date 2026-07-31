@@ -157,6 +157,63 @@
     .dev__screen img { width: 100%; display: block; }
     /* placeholder until a screen image is dropped in */
     .dev__screen:empty { background: repeating-linear-gradient(45deg,#f2f2f0 0 10px,#f8f8f6 10px 20px); }
+
+    /* ── Scroll affordance ──────────────────────────────────────
+       Added by script only to screens whose content actually
+       overflows, so "has a chip" reliably means "this one scrolls".
+       Sits last in .dev so it paints above the chrome layers.
+    ───────────────────────────────────────────────────────────── */
+    .dev__hint {
+      position: absolute;
+      left: 50%; bottom: 5.5%;
+      width: 26px; height: 26px; margin-left: -13px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; border: none; border-radius: 50%;
+      background: rgba(18,18,18,.58);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0,0,0,.18);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity .3s ease, background .15s ease;
+      animation: devBob 1.7s ease-in-out infinite;
+    }
+    .dev.has-scroll .dev__hint { opacity: 1; }
+    .dev.has-scroll .dev__hint:hover { background: rgba(18,18,18,.82); }
+    /* once the user has scrolled, the chip has done its job */
+    .dev.did-scroll .dev__hint { opacity: 0; pointer-events: none; animation: none; }
+    .dev__hint::after {
+      content: '';
+      width: 7px; height: 7px;
+      margin-top: -3px;
+      border-right: 1.6px solid #fff;
+      border-bottom: 1.6px solid #fff;
+      transform: rotate(45deg);
+    }
+    @keyframes devBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(3px); }
+    }
+
+    /* Slim progress rail down the right edge of a scrollable screen */
+    .dev__rail {
+      position: absolute;
+      top: 1.892%; bottom: 1.812%; right: 5.9%;
+      width: 2px; border-radius: 2px;
+      background: rgba(128,128,128,.16);
+      opacity: 0; transition: opacity .3s ease;
+      pointer-events: none;
+    }
+    .dev.has-scroll .dev__rail { opacity: 1; }
+    .dev__rail i {
+      position: absolute; left: 0; right: 0; top: 0;
+      display: block; border-radius: 2px;
+      background: rgba(60,60,60,.42);
+      transition: transform .08s linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dev__hint { animation: none; }
+    }
     .intro-split__field {
       display: flex; flex-direction: column; gap: 8px;
     }
@@ -492,38 +549,6 @@
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
             <div class="dev__screen">
-              <img src="../media/synaptic-mobile/14-pulse-adwords-traffic.png" alt="Portfolio pulse card tracking AdWords traffic" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/15-pulse-organic-traffic.png" alt="Portfolio pulse card tracking organic traffic" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
               <img src="../media/synaptic-mobile/16-pulse-news-articles.png" alt="Portfolio pulse card tracking news article volume" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
@@ -536,14 +561,6 @@
             <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
             <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
           </div>
-
-        </div>
-        <div class="mock-label">Portfolio pulse</div>
-      </div>
-
-      <!-- ── PORTFOLIO PULSE · TRENDS ── -->
-      <div class="mock-slide">
-        <div class="mock-row mock-row--2">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
@@ -578,7 +595,7 @@
           </div>
 
         </div>
-        <div class="mock-label">Portfolio pulse · trends</div>
+        <div class="mock-label">Portfolio pulse</div>
       </div>
 
       <!-- ── COMPANY OVERVIEW ── -->
@@ -911,6 +928,73 @@
 
 /* ── Menu ── */
 (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
+
+/* ── Scroll affordance on device screens ──────────────────────
+   Only screens whose content overflows get a chip + progress rail,
+   so the presence of the chip is itself the signal. Re-measured on
+   image load and on resize, since device width drives screen height. */
+(function () {
+  var devs = Array.prototype.slice.call(document.querySelectorAll('.dev'));
+  if (!devs.length) return;
+
+  function build(dev, sc) {
+    var hint = document.createElement('button');
+    hint.type = 'button';
+    hint.className = 'dev__hint';
+    hint.setAttribute('aria-label', 'Scroll this screen');
+    hint.addEventListener('click', function (e) {
+      e.preventDefault();
+      sc.scrollBy({ top: sc.clientHeight * 0.7, behavior: 'smooth' });
+    });
+
+    var rail = document.createElement('div');
+    rail.className = 'dev__rail';
+    rail.setAttribute('aria-hidden', 'true');
+    rail.appendChild(document.createElement('i'));
+
+    dev.appendChild(rail);
+    dev.appendChild(hint);
+    return rail.firstChild;
+  }
+
+  devs.forEach(function (dev) {
+    var sc = dev.querySelector('.dev__screen');
+    if (!sc) return;
+    var thumb = null;
+
+    function paint() {
+      if (!thumb) return;
+      var ratio = sc.clientHeight / sc.scrollHeight;
+      var track = sc.clientHeight;
+      thumb.style.height = Math.max(ratio * 100, 8) + '%';
+      thumb.style.transform = 'translateY(' +
+        (sc.scrollTop / sc.scrollHeight) * track + 'px)';
+    }
+
+    function measure() {
+      var scrollable = sc.scrollHeight - sc.clientHeight > 12;
+      dev.classList.toggle('has-scroll', scrollable);
+      if (scrollable && !thumb) thumb = build(dev, sc);
+      paint();
+    }
+
+    sc.addEventListener('scroll', function () {
+      if (sc.scrollTop > 8) dev.classList.add('did-scroll');
+      paint();
+    }, { passive: true });
+
+    // images arrive late, and their height decides scrollability
+    Array.prototype.forEach.call(sc.querySelectorAll('img'), function (img) {
+      if (img.complete) return;
+      img.addEventListener('load', measure);
+      img.addEventListener('error', measure);
+    });
+
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(sc);
+    else window.addEventListener('resize', measure);
+  });
+}());
 
 /* ── Nav hide on scroll ── */
 (function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
