@@ -105,6 +105,7 @@
     }
     /* Slides holding fewer than four devices keep the 4-up device size and
        centre the row — widths derived from the geometry above */
+    .mock-row--3 { grid-template-columns: repeat(3, 1fr); max-width: 74.28%; margin: 0 auto; gap: 3.92%; }
     .mock-row--2 { grid-template-columns: repeat(2, 1fr); max-width: 48.55%; margin: 0 auto; gap: 5.99%; }
     .mock-row--1 { grid-template-columns: 1fr;            max-width: 22.82%; margin: 0 auto; }
     .mock-label {
@@ -175,7 +176,7 @@
       cursor: pointer;
       opacity: 0;
       transition: opacity .3s ease, background .15s ease;
-      animation: devBob 1.7s ease-in-out infinite;
+      animation: devBob 2.4s cubic-bezier(.34,1.56,.64,1) infinite;
     }
     .dev.has-scroll .dev__hint { opacity: 1; }
     .dev.has-scroll .dev__hint:hover { background: rgba(18,18,18,.82); }
@@ -189,30 +190,36 @@
       border-bottom: 1.6px solid #fff;
       transform: rotate(45deg);
     }
+    /* Spring: drop, overshoot back past the start, settle */
     @keyframes devBob {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(3px); }
+      0%   { transform: translateY(0); }
+      22%  { transform: translateY(5px); }
+      44%  { transform: translateY(-2px); }
+      62%  { transform: translateY(2px); }
+      78%  { transform: translateY(-1px); }
+      100% { transform: translateY(0); }
     }
 
-    /* Slim progress rail down the right edge of a scrollable screen */
-    .dev__rail {
-      position: absolute;
-      top: 1.892%; bottom: 1.812%; right: 5.9%;
-      width: 2px; border-radius: 2px;
-      background: rgba(128,128,128,.16);
-      opacity: 0; transition: opacity .3s ease;
-      pointer-events: none;
+    /* One-time spring nudge of the screen content when a scrollable
+       device first comes into view — lifts to reveal what's below,
+       then springs back. Runs on the content, not the container, so
+       the scroll position itself is never disturbed. */
+    .dev__screen > img { will-change: transform; }
+    .dev.nudge .dev__screen > img:first-of-type {
+      animation: devNudge 1.25s cubic-bezier(.22,1,.36,1) both;
     }
-    .dev.has-scroll .dev__rail { opacity: 1; }
-    .dev__rail i {
-      position: absolute; left: 0; right: 0; top: 0;
-      display: block; border-radius: 2px;
-      background: rgba(60,60,60,.42);
-      transition: transform .08s linear;
+    @keyframes devNudge {
+      0%   { transform: translateY(0); }
+      26%  { transform: translateY(-18px); }
+      52%  { transform: translateY(6px); }
+      72%  { transform: translateY(-3px); }
+      88%  { transform: translateY(1px); }
+      100% { transform: translateY(0); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .dev__hint { animation: none; }
+      .dev.nudge .dev__screen > img:first-of-type { animation: none; }
     }
     .intro-split__field {
       display: flex; flex-direction: column; gap: 8px;
@@ -267,6 +274,7 @@
       .intro-split__grid { gap: 24px; }
       .mock-slide { aspect-ratio: auto; display: block; padding: 32px 20px; }
       .mock-row { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .mock-row--3 { max-width: none; gap: 22px; }
       .mock-row--2 { max-width: none; gap: 22px; }
       .mock-row--1 { max-width: 48%; }
       .mock-label { position: static; margin-top: 26px; }
@@ -600,53 +608,13 @@
 
       <!-- ── COMPANY OVERVIEW ── -->
       <div class="mock-slide">
-        <div class="mock-row">
+        <div class="mock-row mock-row--1">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/23-company-overview.png" alt="Company page for Taxfix: header with follow action, growth index, industry, HQ, founded year, employee count and Glassdoor rating, founding team, funding rounds, CRM fields, timeline, news, then charts for growth index, total visits, observed sales, observed customers, employee count, active job count and organic traffic, Glassdoor reviews and similar companies" loading="lazy">
+            </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
             <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
@@ -664,53 +632,13 @@
 
       <!-- ── DATA SOURCES ── -->
       <div class="mock-slide">
-        <div class="mock-row">
+        <div class="mock-row mock-row--1">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/24-data-sources.png" alt="All Datasources sheet listing the datasets behind the app: websites, Semrush, products, credit cards, Glassdoor, employees, job openings, transcripts, SEC filings, Google Trends, notes and events" loading="lazy">
+            </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
             <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
@@ -726,9 +654,9 @@
         <div class="mock-label">Data sources</div>
       </div>
 
-      <!-- ── CHEAT SHEET ── -->
+      <!-- ── CHEAT SHEET · YEAR IN REVIEW ── -->
       <div class="mock-slide">
-        <div class="mock-row mock-row--1">
+        <div class="mock-row mock-row--2">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
@@ -746,8 +674,24 @@
             <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
           </div>
 
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/19-year-in-review.png" alt="Year in Review story: minutes spent in the app, most viewed companies, insights generated, an activity report card, most viewed metric, most viewed sector and a feedback prompt" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
         </div>
-        <div class="mock-label">Cheat sheet</div>
+        <div class="mock-label">Cheat sheet · Year in review</div>
       </div>
 
       <!-- ── INBOX & SIGNALS ── -->
@@ -856,12 +800,44 @@
 
       <!-- ── SETTINGS ── -->
       <div class="mock-slide">
-        <div class="mock-row mock-row--1">
+        <div class="mock-row mock-row--3">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
             <div class="dev__screen">
-              <img src="../media/synaptic-mobile/08-settings.png" alt="Settings screen with profile, followed companies, switch organisation and environment, appearance, and logout" loading="lazy">
+              <img src="../media/synaptic-mobile/20-settings-account.png" alt="Account settings in light mode: profile card, get in touch and appearance shortcuts, connected Google calendar, notifications, followed and portfolio companies, add companies to universe toggle, release log, privacy settings and logout" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/21-settings-followed-companies.png" alt="Your followed companies with a search field and a list of followed companies, each with a Following toggle" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/22-settings-release-log.png" alt="Release log listing each app version with its release date and the changes shipped in it" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
@@ -876,30 +852,6 @@
 
         </div>
         <div class="mock-label">Settings</div>
-      </div>
-
-      <!-- ── YEAR IN REVIEW ── -->
-      <div class="mock-slide">
-        <div class="mock-row mock-row--1">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/19-year-in-review.png" alt="Year in Review story: minutes spent in the app, most viewed companies, insights generated, an activity report card, most viewed metric, most viewed sector and a feedback prompt" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-        </div>
-        <div class="mock-label">Year in review</div>
       </div>
 
       <!-- ── EMPTY STATES ── -->
@@ -930,14 +882,26 @@
 (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
 
 /* ── Scroll affordance on device screens ──────────────────────
-   Only screens whose content overflows get a chip + progress rail,
-   so the presence of the chip is itself the signal. Re-measured on
-   image load and on resize, since device width drives screen height. */
+   Only screens whose content overflows get the chip, so its presence
+   is itself the signal. A scrollable screen also springs once when it
+   first comes into view. Re-measured on image load and on resize,
+   since device width drives screen height. */
 (function () {
   var devs = Array.prototype.slice.call(document.querySelectorAll('.dev'));
   if (!devs.length) return;
 
-  function build(dev, sc) {
+  // fires the one-time spring as each scrollable device scrolls into view
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var dev = e.target;
+      io.unobserve(dev);
+      if (!dev.classList.contains('has-scroll')) return;
+      setTimeout(function () { dev.classList.add('nudge'); }, 260);
+    });
+  }, { threshold: 0.55 }) : null;
+
+  function addHint(dev, sc) {
     var hint = document.createElement('button');
     hint.type = 'button';
     hint.className = 'dev__hint';
@@ -946,41 +910,26 @@
       e.preventDefault();
       sc.scrollBy({ top: sc.clientHeight * 0.7, behavior: 'smooth' });
     });
-
-    var rail = document.createElement('div');
-    rail.className = 'dev__rail';
-    rail.setAttribute('aria-hidden', 'true');
-    rail.appendChild(document.createElement('i'));
-
-    dev.appendChild(rail);
     dev.appendChild(hint);
-    return rail.firstChild;
   }
 
   devs.forEach(function (dev) {
     var sc = dev.querySelector('.dev__screen');
     if (!sc) return;
-    var thumb = null;
-
-    function paint() {
-      if (!thumb) return;
-      var ratio = sc.clientHeight / sc.scrollHeight;
-      var track = sc.clientHeight;
-      thumb.style.height = Math.max(ratio * 100, 8) + '%';
-      thumb.style.transform = 'translateY(' +
-        (sc.scrollTop / sc.scrollHeight) * track + 'px)';
-    }
+    var built = false, watched = false;
 
     function measure() {
       var scrollable = sc.scrollHeight - sc.clientHeight > 12;
       dev.classList.toggle('has-scroll', scrollable);
-      if (scrollable && !thumb) thumb = build(dev, sc);
-      paint();
+      if (scrollable && !built) { addHint(dev, sc); built = true; }
+      if (scrollable && !watched && io) { io.observe(dev); watched = true; }
     }
 
     sc.addEventListener('scroll', function () {
-      if (sc.scrollTop > 8) dev.classList.add('did-scroll');
-      paint();
+      if (sc.scrollTop > 8) {
+        dev.classList.add('did-scroll');
+        dev.classList.remove('nudge');   // don't fight a real scroll
+      }
     }, { passive: true });
 
     // images arrive late, and their height decides scrollability
