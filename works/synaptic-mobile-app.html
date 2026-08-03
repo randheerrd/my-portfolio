@@ -108,6 +108,59 @@
     .mock-row--3 { grid-template-columns: repeat(3, 1fr); max-width: 74.28%; margin: 0 auto; gap: 3.92%; }
     .mock-row--2 { grid-template-columns: repeat(2, 1fr); max-width: 48.55%; margin: 0 auto; gap: 5.99%; }
     .mock-row--1 { grid-template-columns: 1fr;            max-width: 22.82%; margin: 0 auto; }
+    /* Motion slide — tinted to the purple baked into the widget recording so
+       the footage sits on it seamlessly beside an ordinary device frame. */
+    .mock-slide--motion { background: #4F21D5; }
+    .mock-slide--motion .mock-label { color: rgba(255,255,255,.72); }
+    /* The recording already carries its own phone chrome, so it can't go in a
+       .dev frame. Its phone is 455 of 484px wide, so the cell runs 484/455 =
+       106.4% of a .dev cell — that makes the two phones the same width. */
+    .mock-video-cell {
+      position: relative;
+      width: 106.4%;
+      justify-self: center;
+      aspect-ratio: 484 / 960;
+      line-height: 0;
+    }
+    .mock-video-cell > video {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    /* ── Signal card collage ──────────────────────────────────────
+       The inbox is assembled from a library of card types, and they
+       vary a lot in height. Balanced columns let each card keep its
+       own height — a fixed grid would leave ragged gaps under the
+       short ones. Cards flow down one column, then the next. */
+    .card-wall {
+      position: relative;
+      grid-column: 1 / -1;
+      background: #fafaf9;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 40px 4.375% 56px;
+      box-sizing: border-box;
+      column-count: 4;
+      column-gap: 18px;
+    }
+    /* Only one card was exported with its own outline; the rest had none and
+       four carried transparent margins. Margins are trimmed and that card's
+       outline removed, so this one rule frames every card identically.
+       #EAECF0 is the hairline sampled off the original card. */
+    .card-wall > img {
+      display: block;
+      width: 100%;
+      margin: 0 0 18px;
+      break-inside: avoid;
+      background: #fff;
+      border: 1px solid #EAECF0;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .card-wall .mock-label { bottom: 22px; }
+    @media (max-width: 1100px) { .card-wall { column-count: 3; } }
+    @media (max-width: 768px)  { .card-wall { column-count: 2; padding: 32px 20px 30px; } }
+    @media (max-width: 480px)  { .card-wall { column-count: 1; } }
     .mock-label {
       position: absolute;
       left: 1.25%;
@@ -149,56 +202,60 @@
       border-radius: 14% / 6.4%;
       overflow-y: auto;
       overflow-x: hidden;
-      background: #fff;
+      /* Backdrop behind the screenshot. Any part of the aperture the image
+         doesn't cover shows this, so a dark screen sets --screen-bg to its own
+         edge colour — otherwise white peeks out as a line at the edges. */
+      background: var(--screen-bg, #fff);
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       scrollbar-width: none;
     }
     .dev__screen::-webkit-scrollbar { display: none; }
     .dev__screen img { width: 100%; display: block; }
+    /* The aperture is 363.24 × 792.18 of the 400-wide frame — aspect 0.4585,
+       taken from the Figma art. A full-height 390×844 screenshot is 0.4621, so
+       at width:100% it lands ~0.8% short and leaves a band of backdrop under
+       the tab bar. Fill the aperture instead and let cover crop the same 0.8%
+       off the sides. Only for screens exported at the full device height —
+       deliberately short crops (e.g. the login ones) still sit on the backdrop. */
+    .dev__screen--fill > img { height: 100%; object-fit: cover; }
+    /* Bottom-sheet captures. In the app the sheet header stays put while the
+       body scrolls under it, but a flat screenshot scrolls away with it. Each
+       sheet is exported as two crops so the header can be genuinely sticky —
+       it needs its own background or the body would show through. */
+       The sheet also has to sit OVER the screen it was opened from, dimmed,
+       rather than filling the aperture — otherwise it reads as a full page.
+       Inset and scrim match the app's own filter sheet: top at 15.6%. */
+    .dev__screen--overlay { overflow: hidden; }
+    .dev__screen--overlay > .overlay-under {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%; margin: 0;
+      object-fit: cover;
+      filter: brightness(.52) saturate(.85);
+    }
+    .overlay-sheet {
+      position: absolute;
+      left: 0; right: 0; top: 15.6%; bottom: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      background: #fff;
+      border-radius: 9px 9px 0 0;
+    }
+    .overlay-sheet::-webkit-scrollbar { display: none; }
+    .overlay-sheet > .sheet-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--sheet-head-bg, #fff);
+    }
+    /* the backdrop must not ride up with the nudge */
+    .dev.nudge .dev__screen--overlay > img { animation: none; }
+    .dev.nudge .overlay-sheet > .sheet-head { animation: none; }
     /* placeholder until a screen image is dropped in */
     .dev__screen:empty { background: repeating-linear-gradient(45deg,#f2f2f0 0 10px,#f8f8f6 10px 20px); }
-
-    /* ── Scroll affordance ──────────────────────────────────────
-       Added by script only to screens whose content actually
-       overflows, so "has a chip" reliably means "this one scrolls".
-       Sits last in .dev so it paints above the chrome layers.
-    ───────────────────────────────────────────────────────────── */
-    .dev__hint {
-      position: absolute;
-      left: 50%; bottom: 5.5%;
-      width: 26px; height: 26px; margin-left: -13px;
-      display: flex; align-items: center; justify-content: center;
-      padding: 0; border: none; border-radius: 50%;
-      background: rgba(18,18,18,.58);
-      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-      box-shadow: 0 2px 10px rgba(0,0,0,.18);
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity .3s ease, background .15s ease;
-      animation: devBob 2.4s cubic-bezier(.34,1.56,.64,1) infinite;
-    }
-    .dev.has-scroll .dev__hint { opacity: 1; }
-    .dev.has-scroll .dev__hint:hover { background: rgba(18,18,18,.82); }
-    /* once the user has scrolled, the chip has done its job */
-    .dev.did-scroll .dev__hint { opacity: 0; pointer-events: none; animation: none; }
-    .dev__hint::after {
-      content: '';
-      width: 7px; height: 7px;
-      margin-top: -3px;
-      border-right: 1.6px solid #fff;
-      border-bottom: 1.6px solid #fff;
-      transform: rotate(45deg);
-    }
-    /* Spring: drop, overshoot back past the start, settle */
-    @keyframes devBob {
-      0%   { transform: translateY(0); }
-      22%  { transform: translateY(5px); }
-      44%  { transform: translateY(-2px); }
-      62%  { transform: translateY(2px); }
-      78%  { transform: translateY(-1px); }
-      100% { transform: translateY(0); }
-    }
 
     /* One-time spring nudge of the screen content when a scrollable
        device first comes into view — lifts to reveal what's below,
@@ -218,7 +275,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .dev__hint { animation: none; }
       .dev.nudge .dev__screen > img:first-of-type { animation: none; }
     }
     .intro-split__field {
@@ -358,7 +414,39 @@
       </div>
 
       <!-- ── Device mockups · one slide per app surface, each screen scrolls ── -->
-      <!-- ── LOGIN ── -->
+      <!-- ── MOTION · launch animation + home screen widget ── -->
+      <div class="mock-slide mock-slide--motion">
+        <div class="mock-row mock-row--2">
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#000">
+              <img src="../media/synaptic-mobile/logo-animatic-dark.gif" alt="Launch screen animation: the Synaptic mark drawing itself in cyan on black" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="mock-video-cell">
+            <video src="../media/synaptic-mobile/25-walkthrough.mp4"
+                   poster="../media/synaptic-mobile/25-walkthrough-poster.jpg"
+                   muted loop playsinline controls
+                   preload="none"
+                   aria-label="Screen recording: adding the Synaptic Search Company widget to the iOS home screen, from the widget gallery to the placed widget showing recently viewed companies"></video>
+          </div>
+
+        </div>
+        <div class="mock-label">Launch animation · Home screen widget</div>
+      </div>
+
+      <!-- ── LOGIN · ONBOARDING ── -->
       <div class="mock-slide">
         <div class="mock-row">
 
@@ -380,8 +468,8 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/04-login-link-sent.png" alt="Confirmation that the magic link was sent to the inbox, with a resend link" loading="lazy">
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/29-onboarding-fetch-portfolio.png" alt="Onboarding step one: a greeting card confirming the user's organisation with its portfolio and exit counts, and a fetch my portfolio action, sourced from Crunchbase" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
@@ -396,8 +484,8 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/05-login-attempts-remaining.png" alt="Magic link resent, with an amber notice showing four resend attempts remaining" loading="lazy">
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/30-onboarding-follow-companies.png" alt="Onboarding step two: follow companies to see in your inbox, with a search field and suggestions drawn from the portfolio, each with a following toggle" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
@@ -412,8 +500,8 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/06-login-limit-exceeded.png" alt="Magic link resent, with a red error stating the resend limit has been exceeded" loading="lazy">
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/31-onboarding-briefing.png" alt="Onboarding complete: the Your briefing home with a meeting prompt linking to the cheat sheet, an employee-data update, a connect Google Calendar prompt, and the first signal card" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
@@ -427,81 +515,17 @@
           </div>
 
         </div>
-        <div class="mock-label">Login</div>
-      </div>
-
-      <!-- ── ONBOARDING ── -->
-      <div class="mock-slide">
-        <div class="mock-row">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-        </div>
-        <div class="mock-label">Onboarding</div>
+        <div class="mock-label">Login · Onboarding</div>
       </div>
 
       <!-- ── SEARCH ── -->
       <div class="mock-slide">
-        <div class="mock-row mock-row--2">
+        <div class="mock-row mock-row--3">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/09-search-home.png" alt="Search home with recently viewed companies and quick access tiles" loading="lazy">
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/39-search-home-light.png" alt="Search home with recently viewed companies and quick access tiles" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
@@ -516,8 +540,24 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/10-search-add-company.png" alt="Adding a company from search results" loading="lazy">
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/36-search-no-results.png" alt="No results for a company search, with an illustration, the line can't find what you're looking for, and a request this company action" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/40-search-add-company-light.png" alt="Adding a company from search results" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
@@ -534,185 +574,9 @@
         <div class="mock-label">Search</div>
       </div>
 
-      <!-- ── PORTFOLIO PULSE ── -->
-      <div class="mock-slide">
-        <div class="mock-row">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/13-pulse-employee-count.png" alt="Portfolio pulse card tracking employee count over time" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/16-pulse-news-articles.png" alt="Portfolio pulse card tracking news article volume" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/17-pulse-trend.png" alt="Portfolio pulse trend view" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/18-pulse-growth-index.png" alt="Portfolio pulse growth index" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-        </div>
-        <div class="mock-label">Portfolio pulse</div>
-      </div>
-
-      <!-- ── COMPANY OVERVIEW ── -->
-      <div class="mock-slide">
-        <div class="mock-row mock-row--1">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/23-company-overview.png" alt="Company page for Taxfix: header with follow action, growth index, industry, HQ, founded year, employee count and Glassdoor rating, founding team, funding rounds, CRM fields, timeline, news, then charts for growth index, total visits, observed sales, observed customers, employee count, active job count and organic traffic, Glassdoor reviews and similar companies" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-        </div>
-        <div class="mock-label">Company overview</div>
-      </div>
-
-      <!-- ── DATA SOURCES ── -->
-      <div class="mock-slide">
-        <div class="mock-row mock-row--1">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/24-data-sources.png" alt="All Datasources sheet listing the datasets behind the app: websites, Semrush, products, credit cards, Glassdoor, employees, job openings, transcripts, SEC filings, Google Trends, notes and events" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-        </div>
-        <div class="mock-label">Data sources</div>
-      </div>
-
-      <!-- ── CHEAT SHEET · YEAR IN REVIEW ── -->
-      <div class="mock-slide">
-        <div class="mock-row mock-row--2">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/11-cheat-sheet.png" alt="Cheat sheet summarising what changed for a company since the last meeting" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/19-year-in-review.png" alt="Year in Review story: minutes spent in the app, most viewed companies, insights generated, an activity report card, most viewed metric, most viewed sector and a feedback prompt" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
-
-        </div>
-        <div class="mock-label">Cheat sheet · Year in review</div>
-      </div>
-
       <!-- ── INBOX & SIGNALS ── -->
       <div class="mock-slide">
-        <div class="mock-row mock-row--2">
-
-          <div class="dev">
-            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
-              <img src="../media/synaptic-mobile/12-inbox-briefing-top.png" alt="Top of the Your Briefing inbox showing the latest signals" loading="lazy">
-            </div>
-            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
-            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
-            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
-            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
-            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
-            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
-            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
-            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
-            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
-          </div>
+        <div class="mock-row">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
@@ -730,17 +594,101 @@
             <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
           </div>
 
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--overlay">
+              <img class="overlay-under" src="../media/synaptic-mobile/12-inbox-briefing-top.png" alt="" loading="lazy">
+              <div class="overlay-sheet">
+                <img class="sheet-head" src="../media/synaptic-mobile/41-overlay-observed-customers-head.png" alt="" loading="lazy">
+                <img class="sheet-body" src="../media/synaptic-mobile/41-overlay-observed-customers-body.png" alt="Metric sheet opened from a signal: observed customers for Zomato with month-on-month and year-on-year change, a trend chart with the longest downward run highlighted, range selector, links through to the metric and the company, and an explanation of the metric" loading="lazy">
+              </div>
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--overlay">
+              <img class="overlay-under" src="../media/synaptic-mobile/12-inbox-briefing-top.png" alt="" loading="lazy">
+              <div class="overlay-sheet">
+                <img class="sheet-head" src="../media/synaptic-mobile/42-overlay-rating-head.png" alt="" loading="lazy">
+                <img class="sheet-body" src="../media/synaptic-mobile/42-overlay-rating-body.png" alt="Metric sheet for overall rating: rating and review count with year-on-year change, a combined bar and line chart over a year, range selector, and links through to the metric and the company" loading="lazy">
+              </div>
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--overlay">
+              <img class="overlay-under" src="../media/synaptic-mobile/12-inbox-briefing-top.png" alt="" loading="lazy">
+              <div class="overlay-sheet">
+                <img class="sheet-head" src="../media/synaptic-mobile/43-overlay-key-hires-head.png" alt="" loading="lazy">
+                <img class="sheet-body" src="../media/synaptic-mobile/43-overlay-key-hires-body.png" alt="Key hires sheet for Taxfix: seventeen hires in the last six months, each with photo, title and previous employer, flagged where someone left within four months or came from a competitor" loading="lazy">
+              </div>
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
         </div>
         <div class="mock-label">Inbox & signals</div>
       </div>
 
-      <!-- ── MESSAGES & INSIGHTS ── -->
+      <!-- ── SIGNAL CARDS ── -->
+      <div class="card-wall reveal">
+        <img src="../media/synaptic-mobile/44-card-designation-change.png" alt="People card: a design manager promoted to Head of Design, with their photo and new title" loading="lazy">
+        <img src="../media/synaptic-mobile/54-card-longest-upward-trend.png" alt="Trend card: longest upward trend in observed sales in the past two years, with the run shaded on the chart" loading="lazy">
+        <img src="../media/synaptic-mobile/53-card-social-rank.png" alt="Ranking card: beats WhatsApp to take top position in the social apps list in India, with the top three ranked and their movement" loading="lazy">
+        <img src="../media/synaptic-mobile/56-card-milestone-small.png" alt="Compact milestone card: observed customers reach 200k in Australia, with an inline sparkline" loading="lazy">
+        <img src="../media/synaptic-mobile/57-card-affinity-notes.png" alt="CRM card carrying new notes created in Affinity, shown as a swipeable stack" loading="lazy">
+        <img src="../media/synaptic-mobile/45-card-review-sentiments.png" alt="Review sentiment card breaking mentions into salary benefits, job security and working conditions, each with a positive-negative bar" loading="lazy">
+        <img src="../media/synaptic-mobile/59-card-trend-break.png" alt="Trend break card: end of a four month downward trend in organic traffic in the United States, with the break marked on the chart" loading="lazy">
+        <img src="../media/synaptic-mobile/46-card-funding-raised.png" alt="Funding signal card: $248M raised in a series C led by Dragoneer Investment Group" loading="lazy">
+        <img src="../media/synaptic-mobile/55-card-milestone-large.png" alt="Milestone card: observed customers reach 200k in Australia, with the threshold marked on the chart" loading="lazy">
+        <img src="../media/synaptic-mobile/49-card-added-by-teammate.png" alt="Collaboration card: a teammate added a company to your Affinity" loading="lazy">
+        <img src="../media/synaptic-mobile/51-card-crossover.png" alt="Crossover card: surpasses a competitor brand in observed sales, with the crossing point highlighted" loading="lazy">
+        <img src="../media/synaptic-mobile/60-card-affinity-owner-change.png" alt="CRM card: updates in Affinity, showing deal owner changed from one person to another" loading="lazy">
+        <img src="../media/synaptic-mobile/48-card-acquisition.png" alt="Acquisition card: acquires ThoughtSpot for $659M in cash and stock, with the target company's profile attached" loading="lazy">
+        <img src="../media/synaptic-mobile/52-card-falling-behind.png" alt="Comparison card: significantly falling behind a competitor in app downloads, with both series plotted" loading="lazy">
+        <img src="../media/synaptic-mobile/58-card-employee-trend.png" alt="Trend card: seven months of upward trend in employee count, with the run shaded" loading="lazy">
+        <img src="../media/synaptic-mobile/47-card-glassdoor-reviews.png" alt="Glassdoor card: twelve new reviews added, their distribution, and the rating falling from 3.9 to 2.9" loading="lazy">
+        <img src="../media/synaptic-mobile/50-card-app-rank-milestone.png" alt="Milestone card: iOS app bounces back into the utilities top ten in the United States after three months" loading="lazy">
+        <div class="mock-label">Signal cards</div>
+      </div>
+
+      <!-- ── COMPANY PAGE TABS ── -->
       <div class="mock-slide">
         <div class="mock-row">
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/23-company-overview.png" alt="Company page for Taxfix: header with follow action, growth index, industry, HQ, founded year, employee count and Glassdoor rating, founding team, funding rounds, CRM fields, timeline, news, then charts for growth index, total visits, observed sales, observed customers, employee count, active job count and organic traffic, Glassdoor reviews and similar companies" loading="lazy">
+            </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
             <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
@@ -754,7 +702,9 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
+            <div class="dev__screen" style="--screen-bg:#080A02">
+              <img src="../media/synaptic-mobile/38-company-financials.png" alt="Financials tab of the company page: listed price versus volume with a combined bar and line chart, then yearly and quarterly tables of revenue, gross, EBITDA, EBIT, net income, EPS and free cash flow with year-on-year change" loading="lazy">
+            </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
             <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
@@ -768,7 +718,9 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
+            <div class="dev__screen" style="--screen-bg:#080A02">
+              <img src="../media/synaptic-mobile/37-company-crm.png" alt="Affinity tab of the company page, pulling CRM fields through: source of introduction, industry, priority, category, last interaction date, deal status and owner" loading="lazy">
+            </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
             <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
@@ -782,7 +734,9 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen"><!-- drop a screen image here --></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#404040">
+              <img src="../media/synaptic-mobile/24-data-sources.png" alt="All Datasources sheet listing the datasets behind the app: websites, Semrush, products, credit cards, Glassdoor, employees, job openings, transcripts, SEC filings, Google Trends, notes and events" loading="lazy">
+            </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
             <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
             <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
@@ -795,7 +749,247 @@
           </div>
 
         </div>
-        <div class="mock-label">Messages & insights</div>
+        <div class="mock-label">Company page tabs</div>
+      </div>
+
+      <!-- ── DATASETS ── -->
+      <div class="mock-slide">
+        <div class="mock-row">
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/32-source-semrush.png" alt="Semrush dataset for a company: a stack of Adwords traffic charts with the headline figure and year-on-year change, each series in its own colour" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/33-source-glassdoor-reviews.png" alt="Glassdoor dataset on the reviews tab: filter, word count and section controls, a review search, and individual reviews with rating, role, recommendation flags, pros and cons" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/34-source-app-store.png" alt="App store dataset on the info tab: store listing description, overall rating with its distribution across one to five stars, and platform, version, downloads and last-updated details" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#757F8D">
+              <img src="../media/synaptic-mobile/35-source-filters.png" alt="Filter your data sheet over the Glassdoor dataset: location, employment type, employment length, review timing and calculation categories, with a country and city tree part-selected, and a view results action" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+        </div>
+        <div class="mock-label">Datasets</div>
+      </div>
+
+      <!-- ── PEOPLE DATA ── -->
+      <div class="mock-slide">
+        <div class="mock-row mock-row--3">
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill">
+              <img src="../media/synaptic-mobile/26-people-team-tab.png" alt="Team tab of a company page: a person search, key hires and key exits in the last six months with counts and avatars, then founders and executives and senior management with photos, names, titles and hire flags" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/27-people-profile.png" alt="Person profile for a senior product manager: photo, current role and tenure, contact and LinkedIn actions, nine work experiences with dates and descriptions, and five education entries" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen">
+              <img src="../media/synaptic-mobile/28-people-signals.png" alt="Your Briefing scrolled end to end, showing people signals: key hires and exits with previous employers, an engineering director relocating, a director leaving to found a company, plus Glassdoor review counts and role changes" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+        </div>
+        <div class="mock-label">People data</div>
+      </div>
+
+      <!-- ── PORTFOLIO PULSE ── -->
+      <div class="mock-slide">
+        <div class="mock-row">
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#000">
+              <img src="../media/synaptic-mobile/13-pulse-employee-count.png" alt="Portfolio pulse card tracking employee count over time" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#000">
+              <img src="../media/synaptic-mobile/16-pulse-news-articles.png" alt="Portfolio pulse card tracking news article volume" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#000">
+              <img src="../media/synaptic-mobile/17-pulse-trend.png" alt="Portfolio pulse trend view" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen dev__screen--fill" style="--screen-bg:#000">
+              <img src="../media/synaptic-mobile/18-pulse-growth-index.png" alt="Portfolio pulse growth index" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+        </div>
+        <div class="mock-label">Portfolio pulse</div>
+      </div>
+
+      <!-- ── CHEAT SHEET · YEAR IN REVIEW ── -->
+      <div class="mock-slide">
+        <div class="mock-row mock-row--2">
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen" style="--screen-bg:#1a1a1b">
+              <img src="../media/synaptic-mobile/11-cheat-sheet.png" alt="Cheat sheet summarising what changed for a company since the last meeting" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+          <div class="dev">
+            <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
+            <div class="dev__screen" style="--screen-bg:#1d1d1d">
+              <img src="../media/synaptic-mobile/19-year-in-review.png" alt="Year in Review story: minutes spent in the app, most viewed companies, insights generated, an activity report card, most viewed metric, most viewed sector and a feedback prompt" loading="lazy">
+            </div>
+            <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
+            <div class="dev__l dev__inner"><div><img src="../media/device-frame/03-inner.svg" alt=""></div></div>
+            <div class="dev__l dev__edges"><img src="../media/device-frame/04-edges.svg" alt=""></div>
+            <div class="dev__l dev__buttons"><div><img src="../media/device-frame/05-buttons.svg" alt=""></div></div>
+            <div class="dev__l dev__pill"><img src="../media/device-frame/06-island-pill.svg" alt=""></div>
+            <div class="dev__l dev__circle"><img src="../media/device-frame/07-island-circle.svg" alt=""></div>
+            <div class="dev__l dev__lens"><div><img src="../media/device-frame/08-island-lens.svg" alt=""></div></div>
+            <div class="dev__l dev__lens2"><img src="../media/device-frame/09-island-lens2.svg" alt=""></div>
+            <div class="dev__l dev__speaker"><div><img src="../media/device-frame/10-speaker.svg" alt=""></div></div>
+          </div>
+
+        </div>
+        <div class="mock-label">Cheat sheet · Year in review</div>
       </div>
 
       <!-- ── SETTINGS ── -->
@@ -820,7 +1014,7 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
+            <div class="dev__screen dev__screen--fill">
               <img src="../media/synaptic-mobile/21-settings-followed-companies.png" alt="Your followed companies with a search field and a list of followed companies, each with a Following toggle" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
@@ -836,7 +1030,7 @@
 
           <div class="dev">
             <div class="dev__l dev__body"><img src="../media/device-frame/01-body.svg" alt=""></div>
-            <div class="dev__screen">
+            <div class="dev__screen dev__screen--fill">
               <img src="../media/synaptic-mobile/22-settings-release-log.png" alt="Release log listing each app version with its release date and the changes shipped in it" loading="lazy">
             </div>
             <div class="dev__l dev__outline"><img src="../media/device-frame/02-outline.svg" alt=""></div>
@@ -882,10 +1076,9 @@
 (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
 
 /* ── Scroll affordance on device screens ──────────────────────
-   Only screens whose content overflows get the chip, so its presence
-   is itself the signal. A scrollable screen also springs once when it
-   first comes into view. Re-measured on image load and on resize,
-   since device width drives screen height. */
+   A screen whose content overflows springs once when it first comes
+   into view, which is the only hint that it scrolls. Re-measured on
+   image load and on resize, since device width drives screen height. */
 (function () {
   var devs = Array.prototype.slice.call(document.querySelectorAll('.dev'));
   if (!devs.length) return;
@@ -901,33 +1094,19 @@
     });
   }, { threshold: 0.55 }) : null;
 
-  function addHint(dev, sc) {
-    var hint = document.createElement('button');
-    hint.type = 'button';
-    hint.className = 'dev__hint';
-    hint.setAttribute('aria-label', 'Scroll this screen');
-    hint.addEventListener('click', function (e) {
-      e.preventDefault();
-      sc.scrollBy({ top: sc.clientHeight * 0.7, behavior: 'smooth' });
-    });
-    dev.appendChild(hint);
-  }
-
   devs.forEach(function (dev) {
     var sc = dev.querySelector('.dev__screen');
     if (!sc) return;
-    var built = false, watched = false;
+    var watched = false;
 
     function measure() {
       var scrollable = sc.scrollHeight - sc.clientHeight > 12;
       dev.classList.toggle('has-scroll', scrollable);
-      if (scrollable && !built) { addHint(dev, sc); built = true; }
       if (scrollable && !watched && io) { io.observe(dev); watched = true; }
     }
 
     sc.addEventListener('scroll', function () {
       if (sc.scrollTop > 8) {
-        dev.classList.add('did-scroll');
         dev.classList.remove('nudge');   // don't fight a real scroll
       }
     }, { passive: true });
