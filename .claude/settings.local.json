@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open http://localhost:8000/index.html)",
+      "Read(//Users/rd/**)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(/Users/rd/.local/bin/claude --version)",
+      "WebSearch",
+      "Bash(gh auth *)",
+      "Bash(brew install *)"
+    ]
+  }
+}
