@@ -7,7 +7,14 @@
       "Bash(/Users/rd/.local/bin/claude --version)",
       "WebSearch",
       "Bash(gh auth *)",
-      "Bash(brew install *)"
+      "Bash(brew install *)",
+      "Bash(awk '/intro-split/{print NR\": \"$0}' /Users/rd/Documents/my-portfolio-main/works/synaptic-mobile-app.html)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(xxd)",
+      "Bash(python3 -c ' *)",
+      "Bash(pkill -f \"http.server 8000\")"
     ]
   }
 }

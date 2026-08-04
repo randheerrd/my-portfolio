@@ -264,6 +264,28 @@
     .work-role  { font-size: 14px; line-height: 1.4; color: var(--muted); flex: 1; }
     .work-fires { font-size: 13px; flex-shrink: 0; letter-spacing: -1px; }
 
+    /* Load more */
+    .works-more-wrap.is-hidden { display: none; }
+    .works-more-btn {
+      display: none;
+      width: 100%; margin: 0 -64px; padding: 0 64px;
+      height: 48px; border: none; border-top: 1px solid var(--border);
+      background: none; position: relative; overflow: hidden;
+      font-family: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--secondary); cursor: pointer; text-align: left;
+      transition: color .2s ease;
+    }
+    .works-more-btn.is-visible { display: block; }
+    .works-more-btn::before {
+      content: ''; position: absolute; inset: 0; bottom: auto;
+      width: 100%; height: 0;
+      background: var(--border); z-index: 0;
+      transition: height .3s ease;
+    }
+    .works-more-btn:hover { color: var(--primary); }
+    .works-more-btn:hover::before { height: 100%; }
+    .works-more-btn span { position: relative; z-index: 1; }
+
     /* ─── Divider ─────────────── */
     .divider { margin: 32px -64px 0; height: 1px; background: var(--border); }
 
@@ -355,6 +377,7 @@
       .work-row  { margin: 0 -20px; padding: 0 20px; height: 48px; gap: 0; justify-content: space-between; }
       .work-l    { max-width: none; flex: none; }
       .work-r    { flex: none; justify-content: flex-end; }
+      .works-more-btn { margin: 0 -20px; padding: 0 20px; }
       .work-role { display: none; }
 
       .divider { margin: 0 -20px; }
@@ -463,32 +486,10 @@
       </div>
     </a>
 
-    <a class="work-row reveal" href="./works/ai-document-extraction.html">
-      <div class="work-l">
-        <span class="work-num">03</span>
-        <span class="work-name">AI-Document Extraction</span>
-      </div>
-      <div class="work-r">
-        <span class="work-role">UI/UX Design, Product Manager</span>
-        <span class="work-fires">🔥🔥🔥🔥</span>
-      </div>
-    </a>
-
     <a class="work-row reveal" href="./works/automated-data-collection.html">
       <div class="work-l">
-        <span class="work-num">04</span>
+        <span class="work-num">03</span>
         <span class="work-name">Automated Data Collection</span>
-      </div>
-      <div class="work-r">
-        <span class="work-role">UI/UX Design</span>
-        <span class="work-fires">🔥🔥🔥🔥🔥</span>
-      </div>
-    </a>
-
-    <a class="work-row reveal" href="./works/chat-ai.html">
-      <div class="work-l">
-        <span class="work-num">05</span>
-        <span class="work-name">Chat-AI</span>
       </div>
       <div class="work-r">
         <span class="work-role">UI/UX Design</span>
@@ -498,7 +499,7 @@
 
     <a class="work-row reveal" href="./works/mobile-app-jeevansathi.html">
       <div class="work-l">
-        <span class="work-num">06</span>
+        <span class="work-num">04</span>
         <span class="work-name">Jeevansathi Mobile App</span>
       </div>
       <div class="work-r">
@@ -509,12 +510,36 @@
 
     <a class="work-row reveal" href="./works/illustration-for-jeevansathi.html">
       <div class="work-l">
-        <span class="work-num">07</span>
+        <span class="work-num">05</span>
         <span class="work-name">Illustration-Jeevansathi</span>
       </div>
       <div class="work-r">
         <span class="work-role">Visual Design</span>
         <span class="work-fires">🔥🔥🔥</span>
+      </div>
+    </a>
+
+    <div class="works-more-wrap is-hidden" id="worksMoreWrap">
+
+    <a class="work-row reveal" href="./works/ai-document-extraction.html">
+      <div class="work-l">
+        <span class="work-num">06</span>
+        <span class="work-name">AI-Document Extraction</span>
+      </div>
+      <div class="work-r">
+        <span class="work-role">UI/UX Design, Product Manager</span>
+        <span class="work-fires">🔥🔥🔥🔥</span>
+      </div>
+    </a>
+
+    <a class="work-row reveal" href="./works/chat-ai.html">
+      <div class="work-l">
+        <span class="work-num">07</span>
+        <span class="work-name">Chat-AI</span>
+      </div>
+      <div class="work-r">
+        <span class="work-role">UI/UX Design</span>
+        <span class="work-fires">🔥🔥🔥🔥🔥</span>
       </div>
     </a>
 
@@ -528,6 +553,10 @@
         <span class="work-fires">🔥🔥🔥🔥</span>
       </div>
     </a>
+
+    </div>
+
+    <button type="button" class="works-more-btn is-visible" id="worksMoreBtn"><span>Load more</span></button>
 
     <!-- design-system hidden until complete
     <a class="work-row reveal" href="./works/design-system.html">
@@ -696,6 +725,7 @@
   });
 }());
 
+(function(){var btn=document.getElementById('worksMoreBtn');var wrap=document.getElementById('worksMoreWrap');if(!btn||!wrap)return;btn.addEventListener('click',function(){wrap.classList.remove('is-hidden');btn.classList.remove('is-visible');});}());
 (function(){var t=document.getElementById('menuTrigger');var p=document.getElementById('menuPanel');var c=document.getElementById('closeBtn');if(!t||!p)return;function o(){document.body.classList.add('menu-open');p.setAttribute('aria-hidden','false');}function cl(){document.body.classList.remove('menu-open');p.setAttribute('aria-hidden','true');}t.addEventListener('click',function(){document.body.classList.contains('menu-open')?cl():o();});if(c)c.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});}());
 (function(){var nav=document.querySelector('.site-nav');var last=0;window.addEventListener('scroll',function(){var cur=window.scrollY;if(cur>last&&cur>100){nav.classList.add('site-nav--hidden');}else{nav.classList.remove('site-nav--hidden');}last=cur;},{passive:true});}());
 </script>
